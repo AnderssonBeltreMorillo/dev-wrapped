@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src https://api.github.com; img-src 'self' data: blob:;" />
+  <title>Dev Wrapped 2026 — Andersson Beltre × Hard Devs</title>
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121217;
+      --surface-2: #1a1a22;
+      --border: #272730;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --accent: #a3e635;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.45;
+      padding: 16px;
+      min-height: 100vh;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; grid-template-columns: 1fr; }
+    @media (min-width: 900px) { .wrap { grid-template-columns: 400px 1fr; align-items: start; } }
+    header {
+      max-width: 1120px;
+      margin: 0 auto 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+    .brand h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
+    .brand p { font-size: 0.82rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      border: 1px solid rgba(163, 230, 53, 0.4);
+      background: rgba(163, 230, 53, 0.1);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .section-title {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--muted); }
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .btn:active { transform: scale(0.98); }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      padding: 7px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .pill.active { background: rgba(163, 230, 53, 0.16); color: var(--accent); border-color: var(--accent); }
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .canvas-box {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      background: #050507;
+      border-radius: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+    }
+    canvas {
+      max-width: 100%;
+      max-height: 70vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+    }
+    .status {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      min-height: 1.2em;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .check-row input { width: auto; }
+    .hidden-input { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>Dev Wrapped 2026 — Web Studio</h1>
+      <p>Andersson Beltre × Hard Devs · github.com/AnderssonBeltreMorillo/dev-wrapped</p>
+    </div>
+    <span class="badge">100% Client-Side · Cero Servidores</span>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="section-title">1. Tus Datos (Local / GitHub Público)</div>
+      <div style="display:flex; gap:8px;">
+        <input id="ghUser" type="text" value="AnderssonBeltreMorillo" placeholder="Usuario de GitHub" />
+        <button id="btnFetch" class="btn btn-primary" style="white-space:nowrap;">Cargar GH</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button id="btnImport" class="btn" style="flex:1;">Importar summary.json (CLI)</button>
+        <input id="fileJson" class="hidden-input" type="file" accept=".json" />
+      </div>
+      <div id="statusMsg" class="status">Listo. Edita tus datos o carga tu GitHub.</div>
+
+      <div class="section-title">2. Métricas & Stack IA</div>
+      <div class="row-3">
+        <label>Commits<input id="inCommits" type="number" value="842" /></label>
+        <label>Prompts<input id="inPrompts" type="number" value="1420" /></label>
+        <label>Líneas LOC<input id="inLoc" type="number" value="152400" /></label>
+      </div>
+      <div class="row">
+        <label>LLM #1 (Arquitectura)
+          <input id="inLlm" type="text" value="Gemini" />
+        </label>
+        <label>Agente #1 (Código)
+          <input id="inAgent" type="text" value="OpenCode" />
+        </label>
+      </div>
+      <div class="row">
+        <label>IDE Principal
+          <select id="inIde">
+            <option>VS Code</option>
+            <option>Cursor</option>
+            <option>Neovim</option>
+            <option>Zed</option>
+            <option>Windsurf</option>
+            <option>JetBrains</option>
+          </select>
+        </label>
+        <label>Proyecto Obsesión #1
+          <input id="inProject" type="text" value="dev-wrapped" />
+        </label>
+      </div>
+      <label>Frase Comparativa (Tarjeta 2)
+        <select id="inRoast">
+          <option value="apollo">Apollo 11 (~145k líneas) vs centrar un div y CORS</option>
+          <option value="mozart">Más commits que obras de Mozart (600+)</option>
+          <option value="telemann">Más prolífico que Telemann (~3,000 obras)</option>
+          <option value="linux">Kernel Linux v0.01 (Linus rechazaría 80%)</option>
+          <option value="techlead">Tech Lead sin tocar el teclado (Prompts)</option>
+          <option value="doom">Reconstruir DOOM 1993 a menos FPS</option>
+        </select>
+      </label>
+      <label class="check-row">
+        <input id="chkAnon" type="checkbox" />
+        Anonimizar Proyecto #1 ("Proyecto Confidencial #1")
+      </label>
+      <label class="check-row">
+        <input id="chkSafe" type="checkbox" />
+        Mostrar guía Zona Segura (WhatsApp / IG)
+      </label>
+
+      <div class="section-title">3. Estética & Formato</div>
+      <div class="row">
+        <label>Tema
+          <select id="inTheme">
+            <option value="ide-noir">IDE Noir (Oscuro)</option>
+            <option value="blueprint-spec">Blueprint Spec (Claro)</option>
+          </select>
+        </label>
+        <label>Paleta (IDE Noir)
+          <select id="inPalette">
+            <option value="lime">Syntax Lime</option>
+            <option value="indigo">Electric Indigo</option>
+            <option value="coral">Rust Coral</option>
+          </select>
+        </label>
+      </div>
+      <div class="pills" id="formatPills">
+        <button class="pill active" data-fmt="9:16">9:16 Stories</button>
+        <button class="pill" data-fmt="4:5">4:5 Carrusel</button>
+        <button class="pill" data-fmt="16:9">16:9 X / LinkedIn</button>
+      </div>
+    </section>
+
+    <section class="stage">
+      <div class="pills" id="cardPills">
+        <button class="pill active" data-card="0">01 Edad</button>
+        <button class="pill" data-card="1">02 Volumen</button>
+        <button class="pill" data-card="2">03 Obsesión</button>
+        <button class="pill" data-card="3">04 Dream Team</button>
+        <button class="pill" data-card="4">05 Langs/Repos</button>
+        <button class="pill" data-card="5">06 Universo</button>
+        <button class="pill" data-card="6">07 Resumen</button>
+      </div>
+
+      <div class="canvas-box">
+        <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+      </div>
+
+      <div class="row" style="width:100%;">
+        <button id="btnShare" class="btn btn-primary">Compartir / Guardar PNG</button>
+        <button id="btnDownload" class="btn">Descargar PNG</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const ROASTS = {
+      apollo: "Generaste más líneas de código que la computadora que llevó el Apollo 11 a la Luna (~145k líneas). Ellos alunizaron; tú centraste un div y peleaste con CORS.",
+      mozart: "Hiciste más commits este año que obras compuso Mozart en toda su vida (600+), pero Mozart jamás tuvo que resolver un conflicto de merge un viernes.",
+      telemann: "Superaste a Georg Philipp Telemann, el compositor más prolífico de la historia (~3,000 obras) — aunque lo tuyo tuvo menos armonía y más 'fix: ahora sí'.",
+      linux: "Superaste el tamaño del primer kernel de Linux v0.01 (10,239 líneas) — aunque Linus Torvalds habría rechazado el 80% de tus PRs.",
+      techlead: "Enviaste tantos prompts en lenguaje natural que ya calificas oficialmente como Tech Lead sin tocar el teclado.",
+      doom: "Escribiste suficiente código como para reconstruir el DOOM original de 1993 (~45k líneas) — aunque probablemente tu proyecto corre a menos FPS."
+    };
+
+    const DIMS = {
+      "9:16": { w: 1080, h: 1920, safeBottom: 170 },
+      "4:5": { w: 1080, h: 1350, safeBottom: 70 },
+      "16:9": { w: 1200, h: 675, safeBottom: 38 }
+    };
+
+    const ACCENTS = {
+      lime: { primary: "#a3e635", soft: "rgba(163, 230, 53, 0.15)" },
+      indigo: { primary: "#818cf8", soft: "rgba(129, 140, 248, 0.16)" },
+      coral: { primary: "#fb7185", soft: "rgba(251, 113, 133, 0.16)" }
+    };
+
+    let state = {
+      cardIndex: 0,
+      format: "9:16",
+      theme: "ide-noir",
+      palette: "lime",
+      showSafe: false,
+      anonymize: false,
+      summary: {
+        year: 2026,
+        branding: {
+          left: "Andersson Beltre × Hard Devs",
+          right: "github.com/AnderssonBeltreMorillo/dev-wrapped"
+        },
+        developer: {
+          username: "AnderssonBeltreMorillo",
+          tenureYears: 4,
+          achievements: ["Pull Shark", "Quickdraw", "YOLO"],
+          primaryIde: "VS Code",
+          favoriteLlm: "Gemini",
+          primaryCodingAgent: "OpenCode"
+        },
+        devAge: {
+          devAge: "41",
+          title: "El Orquestador",
+          tagline: "No picas piedra línea por línea, pero sí que sabes dirigir agentes y llevar proyectos a producción."
+        },
+        volume: {
+          commits: 842,
+          prompts: 1420,
+          loc: 152400,
+          roast: ROASTS.apollo
+        },
+        obsession: {
+          project: "dev-wrapped",
+          commits: 340,
+          prompts: 590,
+          loc: 61200,
+          peakMonth: "Noviembre",
+          sharePercent: 42
+        },
+        dreamTeam: [
+          { role: "LLM #1", name: "Gemini", tag: "Arquitectura & Consultas" },
+          { role: "Agente #1", name: "OpenCode", tag: "Código & Terminal" },
+          { role: "Tech #1", name: "Next.js", tag: "Stack Principal" },
+          { role: "Tech #2", name: "Docker", tag: "Infraestructura" },
+          { role: "Tech #3", name: "Supabase", tag: "Datos & Auth" }
+        ],
+        topLanguages: [
+          { name: "TypeScript", percent: 44 },
+          { name: "JavaScript", percent: 26 },
+          { name: "Python", percent: 14 },
+          { name: "SQL", percent: 10 },
+          { name: "Bash", percent: 6 }
+        ],
+        topRepos: [
+          { name: "dev-wrapped", percent: 42, commits: 340 },
+          { name: "hard-devs-portal", percent: 24, commits: 195 },
+          { name: "ai-video-skill", percent: 16, commits: 132 },
+          { name: "api-core", percent: 11, commits: 94 },
+          { name: "dotfiles", percent: 7, commits: 58 }
+        ],
+        techUniverse: [
+          "Gemini", "OpenCode", "Codex", "TypeScript", "Node.js", "Next.js",
+          "React", "Docker", "PostgreSQL", "Supabase", "Tailwind CSS", "Git",
+          "GitHub Actions", "Cloudflare", "Playwright", "Linux"
+        ]
+      }
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("cardCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function getPal() {
+      if (state.theme === "blueprint-spec") {
+        return {
+          light: true, bg: "#f4f6fa", grid: "rgba(30,41,59,0.06)", surface: "#ffffff",
+          surfaceAlt: "#e9eff8", border: "#1e293b", borderSoft: "#cbd5e1",
+          text: "#0f172a", muted: "#475569", accent: "#2563eb",
+          accentSoft: "rgba(37,99,235,0.12)", accentText: "#ffffff"
+        };
+      }
+      const ac = ACCENTS[state.palette] || ACCENTS.lime;
+      return {
+        light: false, bg: "#09090b", grid: "rgba(255,255,255,0.04)", surface: "#121217",
+        surfaceAlt: "#1a1a22", border: "#2a2a35", borderSoft: "#23232c",
+        text: "#fafafa", muted: "#a1a1aa", accent: ac.primary,
+        accentSoft: ac.soft, accentText: "#09090b"
+      };
+    }
+
+    function rr(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function fillStrokeBox(x, y, w, h, r, fill, stroke, lw = 2) {
+      rr(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function wrapText(text, x, y, maxW, lineH, align = "left") {
+      ctx.textAlign = align;
+      const words = String(text || "").split(" ");
+      let line = "";
+      let cy = y;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, cy);
+          line = words[i];
+          cy += lineH;
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, cy);
+      return cy + lineH;
+    }
+
+    function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
+
+    function recalcArchetype() {
+      const s = state.summary;
+      const ide = s.developer.primaryIde;
+      const agent = s.developer.primaryCodingAgent.toLowerCase();
+      const prompts = Number(s.volume.prompts) || 0;
+      const tenure = Number(s.developer.tenureYears) || 3;
+
+      if (ide === "Neovim") {
+        s.devAge = {
+          devAge: String(Math.min(70, 56 + tenure * 2)),
+          title: "Leyenda de Terminal",
+          tagline: "Usas Vim, escribes Bash a mano y desconfías de cualquier framework salido después de 2018."
+        };
+      } else if (agent.includes("opencode") || agent.includes("claude") || agent.includes("codex")) {
+        s.devAge = {
+          devAge: String(Math.min(48, 35 + tenure)),
+          title: "El Orquestador",
+          tagline: "No picas piedra línea por línea, pero sí que sabes dirigir agentes y llevar proyectos a producción."
+        };
+      } else if (prompts >= 900 || ide === "Cursor") {
+        s.devAge = {
+          devAge: "21",
+          title: "Vibe Coder Certificado",
+          tagline: "80% código generado con IA, stack de esta semana, velocidad absurda y cero miedo a hacer deploy un viernes."
+        };
+      } else {
+        s.devAge = {
+          devAge: String(26 + tenure),
+          title: "Arquitecto Todoterreno",
+          tagline: "Lo mismo levantas un backend en Docker que peleas con CSS a medianoche — y todo sale andando."
+        };
+      }
+    }
+
+    function syncFromInputs() {
+      const s = state.summary;
+      s.developer.username = $("ghUser").value.trim() || "developer";
+      s.volume.commits = Number($("inCommits").value) || 0;
+      s.volume.prompts = Number($("inPrompts").value) || 0;
+      s.volume.loc = Number($("inLoc").value) || 0;
+      s.developer.favoriteLlm = $("inLlm").value.trim() || "Gemini";
+      s.developer.primaryCodingAgent = $("inAgent").value.trim() || "OpenCode";
+      s.developer.primaryIde = $("inIde").value;
+      const proj = $("inProject").value.trim() || "dev-wrapped";
+      s.obsession.project = state.anonymize ? "Proyecto Confidencial #1" : proj;
+      s.obsession.commits = Math.max(1, Math.round(s.volume.commits * (s.obsession.sharePercent / 100)));
+      s.obsession.prompts = Math.round(s.volume.prompts * (s.obsession.sharePercent / 100));
+      s.obsession.loc = Math.round(s.volume.loc * (s.obsession.sharePercent / 100));
+      s.dreamTeam[0].name = s.developer.favoriteLlm;
+      s.dreamTeam[1].name = s.developer.primaryCodingAgent;
+      if (s.topRepos[0]) s.topRepos[0].name = s.obsession.project;
+      s.volume.roast = ROASTS[$("inRoast").value] || ROASTS.apollo;
+      recalcArchetype();
+      render();
+    }
+
+    function drawShell(dim, pal, tag) {
+      const { w, h, safeBottom } = dim;
+      const isWide = w > h;
+      const padX = isWide ? 56 : 70;
+      const padTop = isWide ? 42 : 76;
+
+      ctx.fillStyle = pal.bg;
+      ctx.fillRect(0, 0, w, h);
+
+      // Subtle technical grid
+      ctx.strokeStyle = pal.grid;
+      ctx.lineWidth = 1;
+      const step = 48;
+      for (let x = 0; x < w; x += step) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+      }
+      for (let y = 0; y < h; y += step) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+      }
+
+      // Top accent bar & glow
+      ctx.fillStyle = pal.accent;
+      ctx.fillRect(0, 0, w, 10);
+      const grad = ctx.createRadialGradient(w * 0.85, h * 0.1, 10, w * 0.85, h * 0.1, w * 0.55);
+      grad.addColorStop(0, pal.accentSoft);
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+
+      // Header tag pill
+      ctx.font = `700 ${isWide ? 18 : 22}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      const tagW = ctx.measureText(tag).width + 38;
+      fillStrokeBox(padX, padTop, tagW, isWide ? 40 : 48, 999, pal.accentSoft, pal.accent, 1.5);
+      ctx.fillStyle = pal.accent;
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.fillText(tag, padX + 19, padTop + (isWide ? 20 : 24));
+
+      // Handle right
+      ctx.fillStyle = pal.muted;
+      ctx.textAlign = "right";
+      ctx.fillText(`@${state.summary.developer.username} · 2026`, w - padX, padTop + (isWide ? 20 : 24));
+
+      // Fixed Footer
+      const footerY = h - safeBottom;
+      ctx.strokeStyle = pal.borderSoft;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, footerY - (isWide ? 28 : 42));
+      ctx.lineTo(w - padX, footerY - (isWide ? 28 : 42));
+      ctx.stroke();
+
+      ctx.font = `700 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.fillStyle = pal.text;
+      ctx.textAlign = "left";
+      ctx.fillText(state.summary.branding.left, padX, footerY);
+
+      ctx.font = `600 ${isWide ? 15 : 19}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.fillStyle = pal.accent;
+      ctx.textAlign = "right";
+      ctx.fillText(state.summary.branding.right, w - padX, footerY);
+
+      if (state.showSafe && state.format === "9:16") {
+        ctx.fillStyle = "rgba(251, 113, 133, 0.18)";
+        ctx.fillRect(0, h - 140, w, 140);
+        ctx.font = "700 20px ui-monospace, monospace";
+        ctx.fillStyle = "#fb7185";
+        ctx.textAlign = "center";
+        ctx.fillText("ZONA SEGURA WHATSAPP / IG (TEXTO DEL ESTADO)", w / 2, h - 70);
+      }
+
+      return { padX, topY: padTop + (isWide ? 68 : 110), bottomY: footerY - (isWide ? 52 : 76), contentW: w - padX * 2, isWide };
+    }
+
+    function render() {
+      const dim = DIMS[state.format];
+      canvas.width = dim.w;
+      canvas.height = dim.h;
+      const pal = getPal();
+      const s = state.summary;
+      const idx = state.cardIndex;
+
+      if (idx === 0) {
+        const box = drawShell(dim, pal, "01 / EDAD DE DEVELOPER");
+        const midY = (box.topY + box.bottomY) / 2;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `700 ${box.isWide ? 22 : 30}px ui-monospace, monospace`;
+        ctx.fillStyle = pal.muted;
+        ctx.fillText("TU EDAD DE INGENIERÍA", dim.w / 2, box.isWide ? box.topY + 42 : midY - 370);
+
+        ctx.font = `800 ${box.isWide ? 150 : 270}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(s.devAge.devAge, dim.w / 2, box.isWide ? box.topY + 155 : midY - 170);
+
+        const cardH = box.isWide ? 210 : 410;
+        const cardY = box.isWide ? box.bottomY - cardH : midY + 40;
+        fillStrokeBox(box.padX, cardY, box.contentW, cardH, 26, pal.surface, pal.border, 2);
+
+        ctx.font = `800 ${box.isWide ? 34 : 50}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.text;
+        ctx.textAlign = "left";
+        ctx.fillText(s.devAge.title, box.padX + 42, cardY + (box.isWide ? 52 : 78));
+
+        ctx.font = `400 ${box.isWide ? 21 : 30}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.muted;
+        wrapText(s.devAge.tagline, box.padX + 42, cardY + (box.isWide ? 98 : 148), box.contentW - 84, box.isWide ? 30 : 42);
+
+        let bx = box.padX + 42;
+        const by = cardY + cardH - (box.isWide ? 56 : 84);
+        ctx.font = `600 ${box.isWide ? 15 : 21}px ui-monospace, monospace`;
+        for (const b of s.developer.achievements.slice(0, 4)) {
+          const txt = `★ ${b}`;
+          const bw = ctx.measureText(txt).width + 28;
+          if (bx + bw > box.padX + box.contentW - 30) break;
+          fillStrokeBox(bx, by, bw, box.isWide ? 34 : 46, 10, pal.surfaceAlt, pal.border, 1.5);
+          ctx.fillStyle = pal.text;
+          ctx.fillText(txt, bx + 14, by + (box.isWide ? 17 : 23));
+          bx += bw + 12;
+        }
+      } else if (idx === 1) {
+        const box = drawShell(dim, pal, "02 / EL VOLUMEN DEL AÑO");
+        let y = box.topY + (box.isWide ? 20 : 80);
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `700 ${box.isWide ? 18 : 26}px ui-monospace, monospace`;
+        ctx.fillStyle = pal.muted;
+        ctx.fillText("COMMITS VERIFICADOS EN 2026", box.padX, y);
+
+        ctx.font = `800 ${box.isWide ? 110 : 185}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(fmt(s.volume.commits), box.padX, y + (box.isWide ? 26 : 38));
+
+        const subY = y + (box.isWide ? 155 : 275);
+        const gap = 22;
+        const colW = (box.contentW - gap) / 2;
+        const colH = box.isWide ? 115 : 195;
+
+        [
+          ["PROMPTS ENVIADOS", fmt(s.volume.prompts)],
+          ["LÍNEAS DE CÓDIGO (LOC)", fmt(s.volume.loc)]
+        ].forEach(([label, val], i) => {
+          const cx = box.padX + i * (colW + gap);
+          fillStrokeBox(cx, subY, colW, colH, 22, pal.surface, pal.border, 2);
+          ctx.font = `600 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(label, cx + 28, subY + (box.isWide ? 22 : 34));
+          ctx.font = `800 ${box.isWide ? 42 : 68}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.text;
+          ctx.fillText(val, cx + 28, subY + (box.isWide ? 54 : 88));
+        });
+
+        const roastY = subY + colH + (box.isWide ? 20 : 42);
+        const roastH = box.bottomY - roastY - (box.isWide ? 6 : 60);
+        fillStrokeBox(box.padX, roastY, box.contentW, Math.min(roastH, box.isWide ? 140 : 320), 22, pal.accentSoft, pal.accent, 2);
+        ctx.font = `700 ${box.isWide ? 22 : 32}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.text;
+        wrapText(`"${s.volume.roast}"`, box.padX + 34, roastY + (box.isWide ? 26 : 48), box.contentW - 68, box.isWide ? 32 : 46);
+      } else if (idx === 2) {
+        const box = drawShell(dim, pal, "03 / TU OBSESIÓN DEL AÑO");
+        const recY = box.topY + (box.isWide ? 10 : 70);
+        const recH = box.bottomY - recY - (box.isWide ? 10 : 90);
+        fillStrokeBox(box.padX, recY, box.contentW, recH, 28, pal.surface, pal.border, 2);
+
+        const ix = box.padX + 46;
+        const iw = box.contentW - 92;
+        ctx.textBaseline = "top";
+        ctx.textAlign = "left";
+        ctx.font = `700 ${box.isWide ? 16 : 22}px ui-monospace, monospace`;
+        ctx.fillStyle = pal.muted;
+        ctx.fillText("RECEIPT // PROYECTO #1 MÁS TRABAJADO", ix, recY + (box.isWide ? 24 : 46));
+
+        ctx.font = `800 ${box.isWide ? 46 : 72}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(s.obsession.project, ix, recY + (box.isWide ? 58 : 96));
+
+        const rows = [
+          ["COMMITS EN 2026", fmt(s.obsession.commits)],
+          ["PROMPTS INVERTIDOS", fmt(s.obsession.prompts)],
+          ["LÍNEAS GENERADAS / LOC", fmt(s.obsession.loc)],
+          ["MES PICO DE ACTIVIDAD", s.obsession.peakMonth.toUpperCase()],
+          ["PESO EN TU AÑO", `${s.obsession.sharePercent}%`]
+        ];
+        let ry = recY + (box.isWide ? 136 : 230);
+        const stepY = box.isWide ? 42 : 76;
+        ctx.font = `600 ${box.isWide ? 20 : 28}px ui-monospace, monospace`;
+        for (const [k, v] of rows) {
+          ctx.fillStyle = pal.muted;
+          ctx.textAlign = "left";
+          ctx.fillText(k, ix, ry);
+          ctx.fillStyle = pal.text;
+          ctx.textAlign = "right";
+          ctx.fillText(v, ix + iw, ry);
+          ry += stepY;
+        }
+
+        // Barcode
+        const barY = recY + recH - (box.isWide ? 72 : 120);
+        const bars = [4, 11, 3, 7, 13, 4, 6, 12, 3, 9, 5, 14, 4, 8, 3, 7, 12, 4, 9, 6, 13, 3, 8, 5, 11, 4, 7, 10, 3, 9];
+        let bx = ix;
+        ctx.fillStyle = pal.text;
+        for (let i = 0; i < bars.length; i++) {
+          const bw = bars[i] * (box.isWide ? 1.5 : 1.35);
+          if (bx + bw > ix + iw) break;
+          ctx.fillRect(bx, barY, bw, box.isWide ? 44 : 70);
+          bx += bw + (box.isWide ? 12 : 11);
+        }
+      } else if (idx === 3) {
+        const box = drawShell(dim, pal, "04 / EL DREAM TEAM (IA + TECH)");
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        ctx.font = `800 ${box.isWide ? 28 : 44}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.text;
+        ctx.fillText("Tu alineación titular (sin lenguajes)", box.padX, box.topY + (box.isWide ? 4 : 30));
+
+        const startY = box.topY + (box.isWide ? 56 : 125);
+        const gap = 20;
+        const h1 = box.isWide ? 175 : 360;
+        const h2 = box.isWide ? 165 : 330;
+
+        // Top 2 featured (LLM #1 + Agent #1)
+        const w1 = (box.contentW - gap) / 2;
+        s.dreamTeam.slice(0, 2).forEach((item, i) => {
+          const cx = box.padX + i * (w1 + gap);
+          fillStrokeBox(cx, startY, w1, h1, 24, pal.accentSoft, pal.accent, 2.5);
+          ctx.font = `700 ${box.isWide ? 16 : 22}px ui-monospace, monospace`;
+          ctx.fillStyle = pal.accent;
+          ctx.fillText(item.role, cx + 28, startY + 28);
+          ctx.font = `800 ${box.isWide ? 36 : 52}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.text;
+          ctx.fillText(item.name, cx + 28, startY + (box.isWide ? 68 : 135));
+          ctx.font = `500 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(item.tag, cx + 28, startY + h1 - (box.isWide ? 36 : 54));
+        });
+
+        // Bottom 3 tech cards
+        const y2 = startY + h1 + gap;
+        const w2 = (box.contentW - gap * 2) / 3;
+        s.dreamTeam.slice(2, 5).forEach((item, i) => {
+          const cx = box.padX + i * (w2 + gap);
+          fillStrokeBox(cx, y2, w2, h2, 22, pal.surface, pal.border, 2);
+          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(item.role, cx + 24, y2 + 26);
+          ctx.font = `800 ${box.isWide ? 28 : 38}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.text;
+          ctx.fillText(item.name, cx + 24, y2 + (box.isWide ? 64 : 125));
+          ctx.font = `500 ${box.isWide ? 13 : 19}px ui-monospace, monospace`;
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(item.tag, cx + 24, y2 + h2 - (box.isWide ? 34 : 50));
+        });
+      } else if (idx === 4) {
+        const box = drawShell(dim, pal, "05 / LENGUAJES & REPOS (BASE 100%)");
+        const gap = 24;
+        const drawList = (x, y, w, h, title, badge, items) => {
+          fillStrokeBox(x, y, w, h, 24, pal.surface, pal.border, 2);
+          ctx.textBaseline = "top";
+          ctx.textAlign = "left";
+          ctx.font = `800 ${box.isWide ? 24 : 34}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.text;
+          ctx.fillText(title, x + 32, y + (box.isWide ? 22 : 34));
+
+          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+          ctx.textAlign = "right";
+          ctx.fillStyle = pal.accent;
+          ctx.fillText(badge, x + w - 32, y + (box.isWide ? 28 : 42));
+
+          const startRow = y + (box.isWide ? 74 : 108);
+          const rowStep = (h - (box.isWide ? 90 : 132)) / 5;
+          items.slice(0, 5).forEach((it, i) => {
+            const ry = startRow + i * rowStep;
+            ctx.font = `${i === 0 ? 800 : 500} ${box.isWide ? 19 : 26}px -apple-system, BlinkMacSystemFont, sans-serif`;
+            ctx.textAlign = "left";
+            ctx.fillStyle = i === 0 ? pal.accent : pal.text;
+            ctx.fillText(`${i + 1}. ${it.name}`, x + 32, ry);
+
+            ctx.font = `700 ${box.isWide ? 18 : 24}px ui-monospace, monospace`;
+            ctx.textAlign = "right";
+            ctx.fillStyle = pal.muted;
+            ctx.fillText(`${it.percent}%`, x + w - 32, ry);
+
+            const barY = ry + (box.isWide ? 30 : 40);
+            const barW = w - 64;
+            fillStrokeBox(x + 32, barY, barW, box.isWide ? 10 : 14, 999, pal.surfaceAlt, null);
+            fillStrokeBox(x + 32, barY, Math.max(16, (barW * it.percent) / 100), box.isWide ? 10 : 14, 999, i === 0 ? pal.accent : pal.muted, null);
+          });
+        };
+
+        if (box.isWide) {
+          const cw = (box.contentW - gap) / 2;
+          const ch = box.bottomY - box.topY - 12;
+          drawList(box.padX, box.topY + 6, cw, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages);
+          drawList(box.padX + cw + gap, box.topY + 6, cw, ch, "Top 5 Repos", "100% actividad", s.topRepos);
+        } else {
+          const ch = (box.bottomY - box.topY - gap - 40) / 2;
+          drawList(box.padX, box.topY + 20, box.contentW, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages);
+          drawList(box.padX, box.topY + 20 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% actividad", s.topRepos);
+        }
+      } else if (idx === 5) {
+        const box = drawShell(dim, pal, "06 / TU UNIVERSO TECH");
+        ctx.textAlign = "left";
+        ctx.textBaseline = "top";
+        const hy = box.topY + (box.isWide ? 10 : 60);
+        ctx.font = `800 ${box.isWide ? 82 : 140}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.accent;
+        ctx.fillText(String(s.techUniverse.length), box.padX, hy);
+
+        ctx.font = `800 ${box.isWide ? 32 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.fillStyle = pal.text;
+        wrapText("tecnologías tocadas en 2026", box.padX + (box.isWide ? 130 : 210), hy + (box.isWide ? 14 : 26), box.contentW - 220, box.isWide ? 38 : 56);
+
+        let px = box.padX;
+        let py = hy + (box.isWide ? 115 : 220);
+        const ph = box.isWide ? 50 : 72;
+        ctx.font = `700 ${box.isWide ? 19 : 28}px ui-monospace, monospace`;
+        ctx.textBaseline = "middle";
+        s.techUniverse.forEach((tech, i) => {
+          const tw = ctx.measureText(tech).width + (box.isWide ? 42 : 58);
+          if (px + tw > box.padX + box.contentW) {
+            px = box.padX;
+            py += ph + (box.isWide ? 14 : 20);
+          }
+          if (py + ph > box.bottomY) return;
+          const hot = i < 3;
+          fillStrokeBox(px, py, tw, ph, 999, hot ? pal.accentSoft : pal.surface, hot ? pal.accent : pal.border, 2);
+          ctx.fillStyle = hot ? pal.accent : pal.text;
+          ctx.textAlign = "center";
+          ctx.fillText(tech, px + tw / 2, py + ph / 2);
+          px += tw + (box.isWide ? 12 : 18);
+        });
+      } else {
+        const box = drawShell(dim, pal, "07 / DEV WRAPPED 2026 — RESUMEN");
+        const gap = box.isWide ? 14 : 22;
+        const top3 = s.topLanguages.slice(0, 3).map((l) => `${l.name} ${l.percent}%`).join(" · ");
+        const drawBox = (x, y, w, h, label, val, hi = false) => {
+          fillStrokeBox(x, y, w, h, 20, hi ? pal.accentSoft : pal.surface, hi ? pal.accent : pal.border, 2);
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+          ctx.fillStyle = pal.muted;
+          ctx.fillText(label, x + 26, y + (box.isWide ? 16 : 26));
+          ctx.font = `800 ${box.isWide ? 28 : 42}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = hi ? pal.accent : pal.text;
+          ctx.fillText(val, x + 26, y + (box.isWide ? 44 : 68));
+        };
+
+        const totalH = box.bottomY - box.topY - (box.isWide ? 12 : 80);
+        const rh = (totalH - gap * 3) / 4;
+        let y = box.topY + (box.isWide ? 6 : 40);
+        const half = (box.contentW - gap) / 2;
+        const third = (box.contentW - gap * 2) / 3;
+
+        drawBox(box.padX, y, half * 1.28, rh, "EDAD DEV & ARQUETIPO", `${s.devAge.devAge} · ${s.devAge.title}`, true);
+        drawBox(box.padX + half * 1.28 + gap, y, box.contentW - half * 1.28 - gap, rh, "IDE PRINCIPAL", s.developer.primaryIde);
+        y += rh + gap;
+
+        drawBox(box.padX, y, third, rh, "COMMITS", fmt(s.volume.commits));
+        drawBox(box.padX + third + gap, y, third, rh, "PROMPTS", fmt(s.volume.prompts));
+        drawBox(box.padX + (third + gap) * 2, y, third, rh, "LOC LIMPIAS", fmt(s.volume.loc));
+        y += rh + gap;
+
+        drawBox(box.padX, y, half, rh, "OBSESIÓN #1", s.obsession.project);
+        drawBox(box.padX + half + gap, y, half, rh, "LLM #1 + AGENTE #1", `${s.developer.favoriteLlm} + ${s.developer.primaryCodingAgent}`);
+        y += rh + gap;
+
+        drawBox(box.padX, y, box.contentW, rh, "TOP 3 LENGUAJES (BASE 100%)", top3);
+      }
+    }
+
+    async function fetchGitHubPublic() {
+      const user = $("ghUser").value.trim();
+      if (!user) return;
+      $("statusMsg").textContent = `Consultando api.github.com/users/${user}...`;
+      try {
+        const [uRes, rRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}`),
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`)
+        ]);
+        if (!uRes.ok) throw new Error(`Usuario no encontrado (${uRes.status})`);
+        const profile = await uRes.json();
+        const repos = rRes.ok ? await rRes.json() : [];
+
+        const created = new Date(profile.created_at).getUTCFullYear();
+        state.summary.developer.username = profile.login;
+        state.summary.developer.tenureYears = Math.max(1, 2026 - created);
+
+        const langMap = {};
+        const repoWeights = [];
+        for (const r of repos) {
+          if (r.fork) continue;
+          const weight = Math.max(1, Math.round((r.size || 20) / 15));
+          if (r.language) langMap[r.language] = (langMap[r.language] || 0) + weight;
+          repoWeights.push({ name: r.name, value: weight });
+        }
+
+        const norm5 = (arr) => {
+          const top = arr.sort((a, b) => b.value - a.value).slice(0, 5);
+          const sum = top.reduce((a, b) => a + b.value, 0) || 1;
+          const res = top.map((x) => ({ name: x.name, percent: Math.max(1, Math.round((x.value / sum) * 100)) }));
+          const diff = 100 - res.reduce((a, b) => a + b.percent, 0);
+          if (res[0]) res[0].percent += diff;
+          return res;
+        };
+
+        const langs = norm5(Object.entries(langMap).map(([name, value]) => ({ name, value })));
+        const topR = norm5(repoWeights);
+        if (langs.length) state.summary.topLanguages = langs;
+        if (topR.length) {
+          state.summary.topRepos = topR;
+          $("inProject").value = topR[0].name;
+          state.summary.obsession.sharePercent = topR[0].percent;
+        }
+        state.summary.techUniverse = [...new Set([
+          state.summary.developer.favoriteLlm,
+          state.summary.developer.primaryCodingAgent,
+          state.summary.developer.primaryIde,
+          ...langs.map((l) => l.name),
+          "Git", "GitHub", "Node.js", "Docker"
+        ])];
+
+        $("statusMsg").textContent = `[OK] @${profile.login} cargado (${repos.length} repos públicos). Ajusta tus commits/prompts privados si quieres.`;
+        syncFromInputs();
+      } catch (err) {
+        $("statusMsg").textContent = `Aviso: ${err.message}`;
+      }
+    }
+
+    function importSummaryFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          state.summary = { ...state.summary, ...data };
+          $("ghUser").value = state.summary.developer.username || "";
+          $("inCommits").value = state.summary.volume.commits || 0;
+          $("inPrompts").value = state.summary.volume.prompts || 0;
+          $("inLoc").value = state.summary.volume.loc || 0;
+          $("inLlm").value = state.summary.developer.favoriteLlm || "Gemini";
+          $("inAgent").value = state.summary.developer.primaryCodingAgent || "OpenCode";
+          $("inProject").value = state.summary.obsession.project || "dev-wrapped";
+          $("statusMsg").textContent = "[OK] summary.json importado 100% en memoria local.";
+          render();
+        } catch {
+          $("statusMsg").textContent = "Error: el archivo no es un summary.json válido.";
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function exportPng(useShare) {
+      const slug = `dev-wrapped-2026-card-0${state.cardIndex + 1}.png`;
+      canvas.toBlob(async (blob) => {
+        if (!blob) return;
+        if (useShare && navigator.canShare) {
+          const file = new File([blob], slug, { type: "image/png" });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({ files: [file], title: "Mi Dev Wrapped 2026" });
+              return;
+            } catch {}
+          }
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = slug;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }, "image/png");
+    }
+
+    // Event bindings
+    $("btnFetch").addEventListener("click", fetchGitHubPublic);
+    $("btnImport").addEventListener("click", () => $("fileJson").click());
+    $("fileJson").addEventListener("change", (e) => e.target.files[0] && importSummaryFile(e.target.files[0]));
+    $("btnShare").addEventListener("click", () => exportPng(true));
+    $("btnDownload").addEventListener("click", () => exportPng(false));
+
+    ["ghUser", "inCommits", "inPrompts", "inLoc", "inLlm", "inAgent", "inIde", "inProject", "inRoast"].forEach((id) => {
+      $(id).addEventListener("input", syncFromInputs);
+      $(id).addEventListener("change", syncFromInputs);
+    });
+    $("chkAnon").addEventListener("change", (e) => { state.anonymize = e.target.checked; syncFromInputs(); });
+    $("chkSafe").addEventListener("change", (e) => { state.showSafe = e.target.checked; render(); });
+    $("inTheme").addEventListener("change", (e) => { state.theme = e.target.value; render(); });
+    $("inPalette").addEventListener("change", (e) => { state.palette = e.target.value; render(); });
+
+    $("cardPills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-card]");
+      if (!btn) return;
+      state.cardIndex = Number(btn.dataset.card);
+      document.querySelectorAll("#cardPills .pill").forEach((p) => p.classList.toggle("active", p === btn));
+      render();
+    });
+
+    $("formatPills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-fmt]");
+      if (!btn) return;
+      state.format = btn.dataset.fmt;
+      document.querySelectorAll("#formatPills .pill").forEach((p) => p.classList.toggle("active", p === btn));
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
