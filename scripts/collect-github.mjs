@@ -55,6 +55,26 @@ async function fetchJson(url, token, body = null) {
   return res.json();
 }
 
+async function countRepoCommitsInYear(owner, repo, author, token) {
+  const headers = {
+    Accept: "application/vnd.github+json",
+    "User-Agent": "dev-wrapped-local-cli",
+  };
+  if (token) headers.Authorization = `Bearer ${token}`;
+  const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?author=${encodeURIComponent(author)}&since=${year}-01-01T00:00:00Z&until=${year}-12-31T23:59:59Z&per_page=1`;
+  try {
+    const res = await fetch(url, { headers });
+    if (!res.ok) return 0;
+    const link = res.headers.get("link") || "";
+    const match = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+    if (match) return Number(match[1]);
+    const data = await res.json();
+    return Array.isArray(data) ? data.length : 0;
+  } catch {
+    return 0;
+  }
+}
+
 async function fetchAchievements(user) {
   const known = {
     "pull-shark": "Pull Shark",
@@ -103,27 +123,20 @@ async function collectWithGraphQL(user, token) {
           restrictedContributionsCount
           totalPullRequestContributions
           totalPullRequestReviewContributions
-          commitContributionsByRepository(maxRepositories: 25) {
+          commitContributionsByRepository(maxRepositories: 40) {
             repository {
               name
               isPrivate
               primaryLanguage { name }
+              languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
+                edges {
+                  size
+                  node { name }
+                }
+              }
             }
             contributions {
               totalCount
-            }
-          }
-        }
-        repositories(first: 50, orderBy: { field: PUSHED_AT, direction: DESC }, ownerAffiliations: OWNER) {
-          nodes {
-            name
-            isPrivate
-            pushedAt
-            languages(first: 8, orderBy: { field: SIZE, direction: DESC }) {
-              edges {
-                size
-                node { name }
-              }
             }
           }
         }
@@ -142,23 +155,28 @@ async function collectWithGraphQL(user, token) {
 
   const u = data.data.user;
   const col = u.contributionsCollection;
-
   const languages = {};
-  for (const repo of u.repositories.nodes) {
-    if (!repo.pushedAt || !repo.pushedAt.startsWith(String(year))) continue;
-    for (const edge of repo.languages.edges) {
-      languages[edge.node.name] = (languages[edge.node.name] || 0) + edge.size;
-    }
-  }
 
-  const repos = col.commitContributionsByRepository
-    .map((item) => ({
-      name: item.repository.name,
-      isPrivate: item.repository.isPrivate,
-      language: item.repository.primaryLanguage?.name || "Other",
-      commits: item.contributions.totalCount,
-    }))
-    .sort((a, b) => b.commits - a.commits);
+  const allRepos = col.commitContributionsByRepository.map((item) => {
+    const r = item.repository;
+    const c = item.contributions.totalCount;
+    const edges = r.languages?.edges || [];
+    const totalBytes = edges.reduce((acc, e) => acc + e.size, 0) || 1;
+    for (const edge of edges) {
+      if (edge.node.name === "Dockerfile") continue;
+      languages[edge.node.name] =
+        (languages[edge.node.name] || 0) + Math.max(1, Math.round((edge.size / totalBytes) * c * 10));
+    }
+    return {
+      name: r.name,
+      isPrivate: r.isPrivate,
+      language: r.primaryLanguage?.name || null,
+      commits: c,
+    };
+  });
+
+  const codeRepos = allRepos.filter((r) => Boolean(r.language));
+  const repos = (codeRepos.length ? codeRepos : allRepos).sort((a, b) => b.commits - a.commits);
 
   return {
     username: u.login,
@@ -183,32 +201,46 @@ async function collectPublicFallback(user, token) {
     token
   );
 
+  const candidates = repoList
+    .filter((r) => !r.fork && Boolean(r.language) && r.pushed_at?.startsWith(String(year)))
+    .slice(0, 15);
+
   const languages = {};
   const repos = [];
+  let totalCommits = 0;
 
-  for (const repo of repoList) {
-    if (!repo.pushed_at || !repo.pushed_at.startsWith(String(year))) continue;
-    if (repo.language) {
-      languages[repo.language] = (languages[repo.language] || 0) + Math.max(repo.size, 1);
+  for (const repo of candidates) {
+    const commits = await countRepoCommitsInYear(
+      repo.owner?.login || profile.login,
+      repo.name,
+      profile.login,
+      token
+    );
+    if (commits <= 0) continue;
+    totalCommits += commits;
+    if (repo.language !== "Dockerfile") {
+      languages[repo.language] = (languages[repo.language] || 0) + commits;
     }
     repos.push({
       name: repo.name,
       isPrivate: Boolean(repo.private),
-      language: repo.language || "Other",
-      commits: Math.max(1, Math.round(repo.size / 50)),
+      language: repo.language,
+      commits,
     });
   }
+
+  repos.sort((a, b) => b.commits - a.commits);
 
   return {
     username: profile.login,
     name: profile.name || profile.login,
     createdAt: profile.created_at,
-    commits: 0,
+    commits: totalCommits,
     prs: 0,
     reviews: 0,
-    repos: repos.slice(0, 15),
+    repos,
     languages,
-    source: "public-rest",
+    source: "public-rest-commits",
   };
 }
 
@@ -227,7 +259,7 @@ async function main() {
       ? await collectWithGraphQL(username, token)
       : await collectPublicFallback(username, token);
   } catch (err) {
-    console.warn(`Aviso GraphQL (${err.message}). Usando respaldo público REST...`);
+    console.warn(`Aviso GraphQL (${err.message}). Usando respaldo público por commits...`);
     stats = await collectPublicFallback(username, token);
   }
 
