@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; connect-src https://api.github.com; img-src 'self' data: blob:;" />
-  <title>Dev Wrapped 2026 — Andersson Beltre × Hard Devs</title>
+  <title>dev wrapped — Andersson Beltre × Hard Devs</title>
   <style>
     :root {
       --bg: #09090b;
@@ -35,8 +35,23 @@
       padding-bottom: 14px;
       margin-bottom: 20px;
     }
-    .brand h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.8rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #a3e635, #4ade80);
+      color: #09090b;
+      display: grid;
+      place-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 900;
+      font-size: 0.85rem;
+      letter-spacing: -0.05em;
+    }
+    .brand h1 { font-size: 1.25rem; letter-spacing: -0.03em; }
+    .brand h1 span { color: var(--accent); font-weight: 500; }
+    .brand p { font-size: 0.78rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
@@ -191,9 +206,12 @@
 <body>
   <div class="container">
     <header>
-      <div class="brand">
-        <h1>Dev Wrapped 2026</h1>
-        <p>Andersson Beltre × Hard Devs · github.com/AnderssonBeltreMorillo/dev-wrapped</p>
+      <div class="brand-row">
+        <div class="brand-mark">&lt;/&gt;</div>
+        <div class="brand">
+          <h1>dev<span>wrapped</span></h1>
+          <p>Andersson Beltre × Hard Devs</p>
+        </div>
       </div>
       <span class="badge">100% Local · Cero Servidores</span>
     </header>
@@ -201,8 +219,8 @@
     <!-- PASO 1: PANTALLA DE CONFIGURACIÓN -->
     <section id="setupView" class="panel setup-card">
       <div class="hero-copy">
-        <h2>Genera tu resumen developer 2026</h2>
-        <p>Cuenta commits reales de tus repos públicos y privados de GitHub directo desde tu navegador (sin medir peso en KB ni repos de puros archivos) o importa tu <code>summary.json</code> local.</p>
+        <h2>Genera tu Dev Wrapped</h2>
+        <p>Cuenta commits reales de tus repos públicos y privados directo desde tu navegador o importa tu <code>summary.json</code> local.</p>
       </div>
 
       <label>Usuario de GitHub *
@@ -212,11 +230,11 @@
       <details>
         <summary>+ Incluir repositorios PRIVADOS (commits, lenguajes y tech reales)</summary>
         <div class="details-body">
-          <label>GitHub Personal Access Token (solo lectura, opcional)
+          <label>GitHub Personal Access Token (solo <code>repo</code> y <code>read:user</code>)
             <input id="ghToken" type="password" autocomplete="off" placeholder="ghp_... o github_pat_..." />
           </label>
           <p class="hint">
-            <strong>100% en la memoria de tu navegador:</strong> jamás se guarda ni se envía fuera de <code>api.github.com</code>. Permite sumar tus commits, lenguajes y proyectos privados de 2026 — y luego tú eliges si mostrar sus nombres reales o enmascararlos como <strong>Proyecto Privado #ID</strong>.
+            <strong>100% en la memoria de tu pestaña:</strong> nunca se guarda ni sale fuera de <code>api.github.com</code>. Suma tus repos públicos y privados y luego tú decides si mostrar sus nombres reales o enmascararlos como <strong>Proyecto Privado #ID</strong>.
           </p>
         </div>
       </details>
@@ -228,7 +246,7 @@
             <option value="Claude">Claude</option>
             <option value="ChatGPT">ChatGPT</option>
             <option value="DeepSeek">DeepSeek</option>
-            <option value="Llama / Local">Llama / Local</option>
+            <option value="Llama">Llama / Local</option>
           </select>
         </label>
         <label>Agente de código #1
@@ -236,7 +254,7 @@
             <option value="OpenCode">OpenCode</option>
             <option value="Claude Code">Claude Code</option>
             <option value="Codex">Codex</option>
-            <option value="Cursor Agent">Cursor Agent</option>
+            <option value="Cursor">Cursor Agent</option>
             <option value="Gemini CLI">Gemini CLI</option>
             <option value="GitHub Copilot">GitHub Copilot</option>
             <option value="Ninguno (A mano)">Ninguno (A mano)</option>
@@ -256,7 +274,7 @@
           </select>
         </label>
         <label>Top 3 Tech / Infra (opcional)
-          <input id="inTech3" type="text" placeholder="Auto-detectar o ej: .NET, Docker, SQL" />
+          <input id="inTech3" type="text" placeholder="Auto-detectar o ej: Docker, .NET, SQL" />
         </label>
       </div>
 
@@ -265,7 +283,7 @@
         <div class="details-body">
           <div class="row-3">
             <label>Commits extra<input id="inCommits" type="number" min="0" placeholder="Auto GH" /></label>
-            <label>Prompts 2026<input id="inPrompts" type="number" min="0" placeholder="Opcional" /></label>
+            <label>Prompts<input id="inPrompts" type="number" min="0" placeholder="Opcional" /></label>
             <label>Líneas LOC<input id="inLoc" type="number" min="0" placeholder="Opcional" /></label>
           </div>
           <label>Proyecto Obsesión #1 (opcional)
@@ -274,7 +292,7 @@
         </div>
       </details>
 
-      <button id="btnGenerate" class="btn btn-primary">Generar mi Dev Wrapped 2026</button>
+      <button id="btnGenerate" class="btn btn-primary">Generar mi Dev Wrapped</button>
       <div id="setupStatus" class="status"></div>
 
       <div class="divider">O IMPORTA DATOS EXACTOS DE TU PC</div>
@@ -294,19 +312,29 @@
 
       <div class="result-grid">
         <aside class="panel">
-          <div class="section-title">Personalizar tarjetas</div>
+          <div class="section-title">Temática & Edición</div>
           <div class="row">
-            <label>Tema
+            <label>Tema visual
               <select id="inTheme">
-                <option value="ide-noir">IDE Noir (Oscuro)</option>
-                <option value="blueprint-spec">Blueprint Spec (Claro)</option>
+                <option value="noir-lime">IDE Noir · Lime</option>
+                <option value="noir-indigo">IDE Noir · Indigo</option>
+                <option value="noir-coral">IDE Noir · Coral</option>
+                <option value="spring-blossom">Primavera · Blossom</option>
+                <option value="summer-solar">Verano · Solar</option>
+                <option value="ocean-cyber">Océano · Cyan</option>
+                <option value="blueprint-spec">Blueprint · Claro</option>
               </select>
             </label>
-            <label>Paleta (IDE Noir)
-              <select id="inPalette">
-                <option value="lime">Syntax Lime</option>
-                <option value="indigo">Electric Indigo</option>
-                <option value="coral">Rust Coral</option>
+            <label>Etiqueta de edición
+              <select id="inEdition">
+                <option value="2026">Recap 2026</option>
+                <option value="Primavera">Primavera</option>
+                <option value="Verano">Verano</option>
+                <option value="Q1">Q1 · Trimestre 1</option>
+                <option value="Q2">Q2 · Trimestre 2</option>
+                <option value="Q3">Q3 · Trimestre 3</option>
+                <option value="Q4">Q4 · Cierre</option>
+                <option value="">Sin etiqueta</option>
               </select>
             </label>
           </div>
@@ -391,10 +419,49 @@
       "16:9": { w: 1200, h: 675, safeBottom: 38 }
     };
 
-    const ACCENTS = {
-      lime: { primary: "#a3e635", soft: "rgba(163, 230, 53, 0.14)" },
-      indigo: { primary: "#818cf8", soft: "rgba(129, 140, 248, 0.16)" },
-      coral: { primary: "#fb7185", soft: "rgba(251, 113, 133, 0.16)" }
+    const THEMES = {
+      "noir-lime": {
+        light: false, bg: "#09090b", bg2: "#10160b", grid: "rgba(255,255,255,0.04)",
+        surface: "#121217", surfaceAlt: "#1a1a22", border: "#2a2a35", borderSoft: "#23232c",
+        text: "#fafafa", muted: "#a1a1aa", accent: "#a3e635", accent2: "#4ade80",
+        accentSoft: "rgba(163, 230, 53, 0.14)", accentText: "#09090b"
+      },
+      "noir-indigo": {
+        light: false, bg: "#090910", bg2: "#111026", grid: "rgba(255,255,255,0.04)",
+        surface: "#12121d", surfaceAlt: "#1b1b2b", border: "#2c2c44", borderSoft: "#232338",
+        text: "#fafafa", muted: "#a5a6c2", accent: "#818cf8", accent2: "#c084fc",
+        accentSoft: "rgba(129, 140, 248, 0.16)", accentText: "#090910"
+      },
+      "noir-coral": {
+        light: false, bg: "#0d090b", bg2: "#1f1014", grid: "rgba(255,255,255,0.04)",
+        surface: "#171114", surfaceAlt: "#22181d", border: "#3a272f", borderSoft: "#2d1f25",
+        text: "#fafafa", muted: "#b8a3ac", accent: "#fb7185", accent2: "#fb923c",
+        accentSoft: "rgba(251, 113, 133, 0.16)", accentText: "#0d090b"
+      },
+      "spring-blossom": {
+        light: false, bg: "#0c0f12", bg2: "#1b1420", grid: "rgba(255,255,255,0.04)",
+        surface: "#14181e", surfaceAlt: "#1d222b", border: "#2f3542", borderSoft: "#262b36",
+        text: "#fdf4ff", muted: "#b4b9c8", accent: "#f472b6", accent2: "#34d399",
+        accentSoft: "rgba(244, 114, 182, 0.16)", accentText: "#0c0f12"
+      },
+      "summer-solar": {
+        light: false, bg: "#0e0b08", bg2: "#241709", grid: "rgba(255,255,255,0.04)",
+        surface: "#18130e", surfaceAlt: "#241c14", border: "#3d2f20", borderSoft: "#302418",
+        text: "#fffbeb", muted: "#c9b8a3", accent: "#fbbf24", accent2: "#f97316",
+        accentSoft: "rgba(251, 191, 36, 0.16)", accentText: "#0e0b08"
+      },
+      "ocean-cyber": {
+        light: false, bg: "#060d14", bg2: "#0a1e2e", grid: "rgba(56,189,248,0.05)",
+        surface: "#0d1722", surfaceAlt: "#132233", border: "#1f3750", borderSoft: "#182b40",
+        text: "#f0f9ff", muted: "#93b3cc", accent: "#38bdf8", accent2: "#2dd4bf",
+        accentSoft: "rgba(56, 189, 248, 0.16)", accentText: "#060d14"
+      },
+      "blueprint-spec": {
+        light: true, bg: "#f4f6fa", bg2: "#e6eefc", grid: "rgba(30,41,59,0.06)",
+        surface: "#ffffff", surfaceAlt: "#e9eff8", border: "#1e293b", borderSoft: "#cbd5e1",
+        text: "#0f172a", muted: "#475569", accent: "#2563eb", accent2: "#0284c7",
+        accentSoft: "rgba(37,99,235,0.12)", accentText: "#ffffff"
+      }
     };
 
     const LANG_SET = new Set([
@@ -402,7 +469,6 @@
       "c#", "php", "ruby", "swift", "dart", "c++", "c", "bash", "shell", "sql", "css", "html"
     ]);
 
-    // Lenguajes de configuración/infra que pertenecen al Universo Tech, no a Top Lenguajes
     const INFRA_LANG_MAP = {
       Dockerfile: "Docker",
       Makefile: "Make",
@@ -410,11 +476,60 @@
       Nix: "Nix"
     };
 
+    const CLEAN_LABELS = {
+      excel: "Excel",
+      json: "JSON",
+      "microsoft-outlook": "Outlook",
+      "microsoft-teams": "Teams",
+      microsoft365: "Microsoft 365",
+      "power-apps": "Power Apps",
+      "power-automate": "Power Automate",
+      "power-bi": "Power BI",
+      "github-actions": "GitHub Actions",
+      "rest-api": "REST APIs",
+      "rest-apis": "REST APIs",
+      nodejs: "Node.js",
+      "node-js": "Node.js",
+      nextjs: "Next.js",
+      "next-js": "Next.js",
+      tailwindcss: "Tailwind CSS",
+      postgresql: "PostgreSQL",
+      dotnet: ".NET",
+      csharp: "C#",
+      typescript: "TypeScript",
+      javascript: "JavaScript",
+      python: "Python",
+      docker: "Docker",
+      supabase: "Supabase",
+      react: "React",
+      html: "HTML",
+      css: "CSS",
+      sql: "SQL",
+      git: "Git",
+      github: "GitHub",
+      linux: "Linux",
+      aws: "AWS",
+      azure: "Azure"
+    };
+
+    function prettifyTech(name) {
+      if (!name) return "";
+      const key = String(name).trim().toLowerCase();
+      if (CLEAN_LABELS[key]) return CLEAN_LABELS[key];
+      if (/^[a-z0-9-]+$/.test(name)) {
+        return name
+          .split("-")
+          .map((w) => (w.length <= 2 ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+          .join(" ");
+      }
+      return String(name).trim();
+    }
+
     let state = {
       cardIndex: 0,
       format: "9:16",
-      theme: "ide-noir",
-      palette: "lime",
+      theme: "noir-lime",
+      edition: "2026",
       roastMode: "auto",
       showSafe: false,
       maskPrivates: true,
@@ -454,21 +569,7 @@
     }
 
     function getPal() {
-      if (state.theme === "blueprint-spec") {
-        return {
-          bg: "#f4f6fa", grid: "rgba(30,41,59,0.06)", surface: "#ffffff",
-          surfaceAlt: "#e9eff8", border: "#1e293b", borderSoft: "#cbd5e1",
-          text: "#0f172a", muted: "#475569", accent: "#2563eb",
-          accentSoft: "rgba(37,99,235,0.12)", accentText: "#ffffff"
-        };
-      }
-      const ac = ACCENTS[state.palette] || ACCENTS.lime;
-      return {
-        bg: "#09090b", grid: "rgba(255,255,255,0.04)", surface: "#121217",
-        surfaceAlt: "#1a1a22", border: "#2a2a35", borderSoft: "#23232c",
-        text: "#fafafa", muted: "#a1a1aa", accent: ac.primary,
-        accentSoft: ac.soft, accentText: "#09090b"
-      };
+      return THEMES[state.theme] || THEMES["noir-lime"];
     }
 
     function rr(x, y, w, h, r) {
@@ -499,6 +600,16 @@
       return str + "…";
     }
 
+    function fitFontSize(text, maxW, maxSize, minSize, weight = 800, family = "-apple-system, BlinkMacSystemFont, sans-serif") {
+      let sz = maxSize;
+      while (sz > minSize) {
+        ctx.font = `${weight} ${sz}px ${family}`;
+        if (ctx.measureText(String(text || "")).width <= maxW) return sz;
+        sz -= 2;
+      }
+      return minSize;
+    }
+
     function wrapText(text, x, y, maxW, lineH, align = "left", maxLines = 6) {
       ctx.textAlign = align;
       const words = String(text || "").split(" ");
@@ -525,9 +636,347 @@
       return cy + lineH;
     }
 
-    function fmtMetric(n) {
-      if (n === null || n === undefined || n === "") return "Solo CLI";
-      return Number(n).toLocaleString("en-US");
+    function fmtNum(n) {
+      return Number(n || 0).toLocaleString("en-US");
+    }
+
+    // Colores y logos vectoriales 100% locales (cero peticiones externas)
+    function getTechBrandColor(name, fallback = "#a3e635") {
+      const k = String(name || "").toLowerCase();
+      if (k.includes("python")) return "#3776AB";
+      if (k === "javascript" || k === "js") return "#F7DF1E";
+      if (k === "typescript" || k === "ts") return "#3178C6";
+      if (k.includes("c#") || k.includes("csharp")) return "#8B5CF6";
+      if (k.includes("html")) return "#E34F26";
+      if (k.includes("css")) return "#1572B6";
+      if (k.includes("docker")) return "#2496ED";
+      if (k.includes("gemini")) return "#60A5FA";
+      if (k.includes("opencode")) return "#A3E635";
+      if (k.includes("claude")) return "#D97757";
+      if (k.includes("chatgpt") || k.includes("codex") || k.includes("openai")) return "#10A37F";
+      if (k.includes("deepseek")) return "#4F46E5";
+      if (k.includes("vs code") || k.includes("vscode")) return "#007ACC";
+      if (k.includes("cursor")) return "#38BDF8";
+      if (k.includes("neovim") || k.includes("vim")) return "#57A143";
+      if (k.includes("excel")) return "#217346";
+      if (k.includes("json")) return "#F59E0B";
+      if (k.includes("power bi")) return "#F2C811";
+      if (k.includes("power apps")) return "#C026D3";
+      if (k.includes("power automate")) return "#0066FF";
+      if (k.includes("teams")) return "#6264A7";
+      if (k.includes("outlook")) return "#0078D4";
+      if (k.includes("microsoft 365") || k.includes("microsoft365")) return "#EA4335";
+      if (k.includes("react")) return "#61DAFB";
+      if (k.includes("next")) return "#E4E4E7";
+      if (k.includes("node")) return "#339933";
+      if (k.includes("supabase")) return "#3ECF8E";
+      if (k.includes("sql") || k.includes("postgres")) return "#336791";
+      if (k.includes("git")) return "#F05032";
+      if (k.includes("rust")) return "#DEA584";
+      if (k === "go" || k === "golang") return "#00ADD8";
+      if (k.includes("java")) return "#EA580C";
+      if (k.includes("linux")) return "#FACC15";
+      if (k.includes("cloud")) return "#38BDF8";
+      return fallback;
+    }
+
+    function drawTechIcon(name, cx, cy, size, fallbackAccent = "#a3e635") {
+      const k = String(name || "").toLowerCase();
+      const r = size / 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      if (k.includes("python")) {
+        // Dos bloques característicos azul + amarillo
+        fillStrokeBox(-r * 0.65, -r * 0.72, r * 1.0, r * 0.78, r * 0.28, "#3776AB", null);
+        fillStrokeBox(-r * 0.35, -r * 0.06, r * 1.0, r * 0.78, r * 0.28, "#FFD43B", null);
+        ctx.fillStyle = "#ffffff";
+        ctx.beginPath(); ctx.arc(-r * 0.25, -r * 0.42, r * 0.11, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#1e293b";
+        ctx.beginPath(); ctx.arc(r * 0.25, r * 0.42, r * 0.11, 0, Math.PI * 2); ctx.fill();
+      } else if (k === "javascript" || k === "js") {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.28, "#F7DF1E", null);
+        ctx.fillStyle = "#09090b";
+        ctx.font = `900 ${Math.round(size * 0.48)}px -apple-system, sans-serif`;
+        ctx.fillText("JS", r * 0.08, r * 0.14);
+      } else if (k === "typescript" || k === "ts") {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.28, "#3178C6", null);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.48)}px -apple-system, sans-serif`;
+        ctx.fillText("TS", r * 0.08, r * 0.14);
+      } else if (k.includes("c#") || k.includes("csharp")) {
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i - Math.PI / 2;
+          const px = Math.cos(a) * r * 0.9;
+          const py = Math.sin(a) * r * 0.9;
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.closePath();
+        ctx.fillStyle = "#7C3AED";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.44)}px -apple-system, sans-serif`;
+        ctx.fillText("C#", 0, r * 0.04);
+      } else if (k.includes("html")) {
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.72, -r * 0.82);
+        ctx.lineTo(r * 0.72, -r * 0.82);
+        ctx.lineTo(r * 0.58, r * 0.58);
+        ctx.lineTo(0, r * 0.88);
+        ctx.lineTo(-r * 0.58, r * 0.58);
+        ctx.closePath();
+        ctx.fillStyle = "#E34F26";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.56)}px -apple-system, sans-serif`;
+        ctx.fillText("5", 0, r * 0.04);
+      } else if (k.includes("css")) {
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.72, -r * 0.82);
+        ctx.lineTo(r * 0.72, -r * 0.82);
+        ctx.lineTo(r * 0.58, r * 0.58);
+        ctx.lineTo(0, r * 0.88);
+        ctx.lineTo(-r * 0.58, r * 0.58);
+        ctx.closePath();
+        ctx.fillStyle = "#1572B6";
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.56)}px -apple-system, sans-serif`;
+        ctx.fillText("3", 0, r * 0.04);
+      } else if (k.includes("docker")) {
+        // Contenedores + ballena estilizada
+        ctx.fillStyle = "#2496ED";
+        const b = r * 0.24;
+        ctx.fillRect(-b * 2.1, -b * 1.4, b * 0.9, b * 0.8);
+        ctx.fillRect(-b * 1.0, -b * 1.4, b * 0.9, b * 0.8);
+        ctx.fillRect(b * 0.1, -b * 1.4, b * 0.9, b * 0.8);
+        ctx.fillRect(-b * 1.0, -b * 2.4, b * 0.9, b * 0.8);
+        ctx.fillRect(b * 0.1, -b * 2.4, b * 0.9, b * 0.8);
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.85, -r * 0.05);
+        ctx.lineTo(r * 0.55, -r * 0.05);
+        ctx.quadraticCurveTo(r * 0.92, -r * 0.25, r * 0.85, -r * 0.5);
+        ctx.quadraticCurveTo(r * 0.95, r * 0.65, -r * 0.1, r * 0.68);
+        ctx.quadraticCurveTo(-r * 0.82, r * 0.65, -r * 0.85, -r * 0.05);
+        ctx.fill();
+      } else if (k.includes("gemini")) {
+        // Estrella de 4 puntas con degradado Gemini
+        const g = ctx.createLinearGradient(-r, -r, r, r);
+        g.addColorStop(0, "#38BDF8");
+        g.addColorStop(0.5, "#6366F1");
+        g.addColorStop(1, "#EC4899");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.92);
+        ctx.quadraticCurveTo(r * 0.14, -r * 0.14, r * 0.92, 0);
+        ctx.quadraticCurveTo(r * 0.14, r * 0.14, 0, r * 0.92);
+        ctx.quadraticCurveTo(-r * 0.14, r * 0.14, -r * 0.92, 0);
+        ctx.quadraticCurveTo(-r * 0.14, -r * 0.14, 0, -r * 0.92);
+        ctx.closePath();
+        ctx.fill();
+      } else if (k.includes("opencode")) {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.34, "#111810", "#A3E635", Math.max(1.5, size * 0.07));
+        ctx.fillStyle = "#A3E635";
+        ctx.font = `900 ${Math.round(size * 0.48)}px ui-monospace, monospace`;
+        ctx.fillText(">_", 0, r * 0.04);
+      } else if (k.includes("claude")) {
+        ctx.strokeStyle = "#D97757";
+        ctx.lineWidth = Math.max(2, size * 0.11);
+        ctx.lineCap = "round";
+        for (let i = 0; i < 8; i++) {
+          const a = (Math.PI / 4) * i;
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a) * r * 0.22, Math.sin(a) * r * 0.22);
+          ctx.lineTo(Math.cos(a) * r * 0.82, Math.sin(a) * r * 0.82);
+          ctx.stroke();
+        }
+      } else if (k.includes("chatgpt") || k.includes("codex") || k.includes("openai")) {
+        ctx.strokeStyle = "#10A37F";
+        ctx.lineWidth = Math.max(2, size * 0.09);
+        for (let i = 0; i < 6; i++) {
+          const a = (Math.PI / 3) * i;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * r * 0.3, Math.sin(a) * r * 0.3, r * 0.42, a - 0.8, a + 1.8);
+          ctx.stroke();
+        }
+      } else if (k.includes("vs code") || k.includes("vscode")) {
+        ctx.strokeStyle = "#007ACC";
+        ctx.lineWidth = Math.max(2.5, size * 0.16);
+        ctx.lineJoin = "round";
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.68, -r * 0.34);
+        ctx.lineTo(r * 0.52, r * 0.68);
+        ctx.lineTo(r * 0.52, -r * 0.68);
+        ctx.lineTo(-r * 0.68, r * 0.34);
+        ctx.stroke();
+      } else if (k.includes("cursor")) {
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.5, -r * 0.78);
+        ctx.lineTo(r * 0.72, r * 0.05);
+        ctx.lineTo(r * 0.05, r * 0.2);
+        ctx.lineTo(-r * 0.25, r * 0.82);
+        ctx.closePath();
+        ctx.fillStyle = "#38BDF8";
+        ctx.fill();
+      } else if (k.includes("neovim") || k.includes("vim")) {
+        ctx.fillStyle = "#57A143";
+        ctx.fillRect(-r * 0.68, -r * 0.75, r * 0.38, r * 1.5);
+        ctx.fillStyle = "#019733";
+        ctx.fillRect(r * 0.3, -r * 0.75, r * 0.38, r * 1.5);
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.68, -r * 0.75);
+        ctx.lineTo(-r * 0.3, -r * 0.75);
+        ctx.lineTo(r * 0.68, r * 0.75);
+        ctx.lineTo(r * 0.3, r * 0.75);
+        ctx.closePath();
+        ctx.fillStyle = "#38BDF8";
+        ctx.fill();
+      } else if (k.includes("excel")) {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.28, "#217346", null);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.56)}px -apple-system, sans-serif`;
+        ctx.fillText("X", 0, r * 0.05);
+      } else if (k.includes("json")) {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.3, "#261b07", "#F59E0B", Math.max(1.5, size * 0.07));
+        ctx.fillStyle = "#F59E0B";
+        ctx.font = `900 ${Math.round(size * 0.48)}px ui-monospace, monospace`;
+        ctx.fillText("{}", 0, r * 0.04);
+      } else if (k.includes("power bi")) {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.28, "#292004", "#F2C811", Math.max(1.5, size * 0.06));
+        ctx.fillStyle = "#F2C811";
+        ctx.fillRect(-r * 0.54, r * 0.05, r * 0.28, r * 0.52);
+        ctx.fillRect(-r * 0.14, -r * 0.22, r * 0.28, r * 0.79);
+        ctx.fillRect(r * 0.26, -r * 0.52, r * 0.28, r * 1.09);
+      } else if (k.includes("power apps")) {
+        ctx.fillStyle = "#C026D3";
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.84); ctx.lineTo(r * 0.84, 0); ctx.lineTo(0, r * 0.84); ctx.lineTo(-r * 0.84, 0);
+        ctx.closePath(); ctx.fill();
+        ctx.fillStyle = "#F5D0FE";
+        ctx.beginPath();
+        ctx.moveTo(0, -r * 0.42); ctx.lineTo(r * 0.42, 0); ctx.lineTo(0, r * 0.42); ctx.lineTo(-r * 0.42, 0);
+        ctx.closePath(); ctx.fill();
+      } else if (k.includes("power automate")) {
+        ctx.strokeStyle = "#0066FF";
+        ctx.lineWidth = Math.max(2.5, size * 0.16);
+        ctx.lineCap = "round"; ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.55, -r * 0.52); ctx.lineTo(r * 0.25, 0); ctx.lineTo(-r * 0.55, r * 0.52);
+        ctx.stroke();
+        ctx.strokeStyle = "#60A5FA";
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.05, -r * 0.52); ctx.lineTo(r * 0.65, 0); ctx.lineTo(-r * 0.05, r * 0.52);
+        ctx.stroke();
+      } else if (k.includes("teams")) {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.3, "#6264A7", null);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.56)}px -apple-system, sans-serif`;
+        ctx.fillText("T", 0, r * 0.05);
+      } else if (k.includes("outlook")) {
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.3, "#0078D4", null);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = `900 ${Math.round(size * 0.54)}px -apple-system, sans-serif`;
+        ctx.fillText("O", 0, r * 0.05);
+      } else if (k.includes("microsoft 365") || k.includes("microsoft365")) {
+        const g = r * 0.1;
+        const s = r * 0.68;
+        ctx.fillStyle = "#F25022"; ctx.fillRect(-s - g / 2, -s - g / 2, s, s);
+        ctx.fillStyle = "#7FBA00"; ctx.fillRect(g / 2, -s - g / 2, s, s);
+        ctx.fillStyle = "#00A4EF"; ctx.fillRect(-s - g / 2, g / 2, s, s);
+        ctx.fillStyle = "#FFB900"; ctx.fillRect(g / 2, g / 2, s, s);
+      } else if (k.includes("react")) {
+        ctx.strokeStyle = "#61DAFB";
+        ctx.lineWidth = Math.max(1.5, size * 0.07);
+        for (let i = 0; i < 3; i++) {
+          ctx.save();
+          ctx.rotate((Math.PI / 3) * i);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, r * 0.82, r * 0.32, 0, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        }
+        ctx.fillStyle = "#61DAFB";
+        ctx.beginPath(); ctx.arc(0, 0, r * 0.16, 0, Math.PI * 2); ctx.fill();
+      } else if (k.includes("supabase")) {
+        ctx.fillStyle = "#3ECF8E";
+        ctx.beginPath();
+        ctx.moveTo(r * 0.12, -r * 0.88);
+        ctx.lineTo(-r * 0.62, r * 0.08);
+        ctx.lineTo(0, r * 0.08);
+        ctx.lineTo(-r * 0.12, r * 0.88);
+        ctx.lineTo(r * 0.62, -r * 0.08);
+        ctx.lineTo(0, -r * 0.08);
+        ctx.closePath();
+        ctx.fill();
+      } else if (k.includes("sql") || k.includes("postgres")) {
+        ctx.strokeStyle = "#60A5FA";
+        ctx.lineWidth = Math.max(1.8, size * 0.09);
+        ctx.beginPath(); ctx.ellipse(0, -r * 0.44, r * 0.64, r * 0.24, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-r * 0.64, -r * 0.44); ctx.lineTo(-r * 0.64, r * 0.44); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(r * 0.64, -r * 0.44); ctx.lineTo(r * 0.64, r * 0.44); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, r * 0.44, r * 0.64, r * 0.24, 0, 0, Math.PI); ctx.stroke();
+      } else if (k.includes("git")) {
+        ctx.strokeStyle = "#F05032";
+        ctx.lineWidth = Math.max(2, size * 0.1);
+        ctx.beginPath(); ctx.moveTo(-r * 0.32, -r * 0.55); ctx.lineTo(-r * 0.32, r * 0.55); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-r * 0.32, 0); ctx.lineTo(r * 0.36, -r * 0.38); ctx.stroke();
+        ctx.fillStyle = "#F05032";
+        [[-0.32, -0.55], [-0.32, 0.55], [0.36, -0.38]].forEach(([px, py]) => {
+          ctx.beginPath(); ctx.arc(px * r, py * r, r * 0.18, 0, Math.PI * 2); ctx.fill();
+        });
+      } else {
+        // Monograma limpio con color propio
+        const col = getTechBrandColor(name, fallbackAccent);
+        const words = String(name || "?").trim().split(/[\s-]+/).filter(Boolean);
+        const abbr = words.length >= 2
+          ? (words[0][0] + words[1][0]).toUpperCase()
+          : String(name || "?").slice(0, 2).toUpperCase();
+        fillStrokeBox(-r * 0.85, -r * 0.85, r * 1.7, r * 1.7, r * 0.38, col + "26", col, Math.max(1.5, size * 0.07));
+        ctx.fillStyle = col;
+        ctx.font = `800 ${Math.round(size * 0.42)}px ui-monospace, monospace`;
+        ctx.fillText(abbr, 0, r * 0.04);
+      }
+      ctx.restore();
+    }
+
+    // Logo oficial atemporal "dev wrapped" (sin año fijo, estilo Spotify/YouTube Recap)
+    function drawDevWrappedLogo(x, y, pal, isWide) {
+      const box = isWide ? 34 : 44;
+      const r = isWide ? 9 : 12;
+      ctx.save();
+
+      // Insignia con degradado de acento
+      const g = ctx.createLinearGradient(x, y, x + box, y + box);
+      g.addColorStop(0, pal.accent);
+      g.addColorStop(1, pal.accent2 || pal.accent);
+      fillStrokeBox(x, y, box, box, r, g, null);
+
+      ctx.fillStyle = pal.accentText;
+      ctx.font = `900 ${isWide ? 16 : 21}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("</>", x + box / 2, y + box / 2 + 1);
+
+      // Wordmark "dev" + "wrapped"
+      const tx = x + box + (isWide ? 11 : 14);
+      const cy = y + box / 2 + 1;
+      ctx.textAlign = "left";
+      ctx.font = `900 ${isWide ? 24 : 32}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillStyle = pal.text;
+      ctx.fillText("dev", tx, cy);
+      const devW = ctx.measureText("dev").width;
+
+      ctx.font = `600 ${isWide ? 24 : 32}px -apple-system, BlinkMacSystemFont, sans-serif`;
+      ctx.fillStyle = pal.accent;
+      ctx.fillText("wrapped", tx + devW + 2, cy);
+      const wrapW = ctx.measureText("wrapped").width;
+
+      ctx.restore();
+      return box + 14 + devW + wrapW + 8;
     }
 
     function pickAutoRoast(vol) {
@@ -725,12 +1174,12 @@
           name: r.name,
           maskedName: `Proyecto Privado #${shortHexId(r.databaseId || r.name)}`,
           isPrivate: Boolean(r.isPrivate),
+          primaryLanguage: r.primaryLanguage?.name || "Código",
           hasCode,
           commits: c,
           value: c
         });
 
-        // Ponderar lenguajes por proporción dentro del repo multiplicada por sus commits reales de 2026
         const edges = r.languages?.edges || [];
         const totalBytes = edges.reduce((acc, e) => acc + e.size, 0) || 1;
         for (const edge of edges) {
@@ -738,17 +1187,15 @@
           addLangOrInfra(edge.node.name, Math.max(1, Math.round(share * c * 10)), langMap, topicMap);
         }
         for (const node of r.repositoryTopics?.nodes || []) {
-          const t = node.topic.name;
+          const t = prettifyTech(node.topic.name);
           if (!LANG_SET.has(t.toLowerCase())) {
             topicMap[t] = (topicMap[t] || 0) + c;
           }
         }
       }
 
-      // Excluir repos sin código (solo imágenes/GIFs) si existen repos reales de código
       const codeEntries = allEntries.filter((e) => e.hasCode);
       const repoEntries = codeEntries.length ? codeEntries : allEntries;
-
       const totalCommits =
         (col.totalCommitContributions || 0) + (col.restrictedContributionsCount || 0);
 
@@ -781,16 +1228,14 @@
       const profile = await uRes.json();
       const allRepos = rRes.ok ? await rRes.json() : [];
 
-      // Ignorar forks y repos sin ningún lenguaje de programación (ej. repos de puros GIFs/imágenes)
       const nonForks = allRepos.filter((r) => !r.fork);
       const codeRepos2026 = nonForks.filter(
         (r) => r.pushed_at && r.pushed_at.startsWith("2026") && Boolean(r.language)
       );
       const candidates = (codeRepos2026.length ? codeRepos2026 : nonForks.filter((r) => Boolean(r.language))).slice(0, 15);
 
-      setStatus("setupStatus", `Contando commits reales de 2026 en ${candidates.length} repos de código...`);
+      setStatus("setupStatus", `Contando commits reales en ${candidates.length} repos de código...`);
 
-      // Contar commits REALES de 2026 por repositorio en lotes de 5 (cero peso en KB)
       const counted = [];
       for (let i = 0; i < candidates.length; i += 5) {
         const batch = candidates.slice(i, i + 5);
@@ -800,16 +1245,13 @@
         batch.forEach((r, idx) => counted.push({ repo: r, commits: counts[idx] }));
       }
 
-      // Si el usuario tiene email local no vinculado a GitHub y todo dio 0, reintentar sin filtro author en top 5 propios
       const sumWithAuthor = counted.reduce((acc, x) => acc + x.commits, 0);
       if (sumWithAuthor === 0 && candidates.length > 0) {
         const top5 = candidates.slice(0, 5);
         const fallbackCounts = await Promise.all(
           top5.map((r) => countRepoCommits2026(r.owner?.login || profile.login, r.name, "", headers))
         );
-        top5.forEach((r, idx) => {
-          counted[idx].commits = fallbackCounts[idx];
-        });
+        top5.forEach((r, idx) => { counted[idx].commits = fallbackCounts[idx]; });
       }
 
       let ghPrs2026 = 0;
@@ -838,12 +1280,14 @@
           name: r.name,
           maskedName: `Proyecto Privado #${shortHexId(r.id || r.name)}`,
           isPrivate: Boolean(r.private),
+          primaryLanguage: r.language || "Código",
           commits,
           value: commits
         });
 
         if (Array.isArray(r.topics)) {
-          for (const t of r.topics) {
+          for (const rawT of r.topics) {
+            const t = prettifyTech(rawT);
             if (!LANG_SET.has(t.toLowerCase())) topicMap[t] = (topicMap[t] || 0) + commits;
           }
         }
@@ -878,8 +1322,8 @@
       setStatus(
         "setupStatus",
         token
-          ? "Consultando GitHub GraphQL (repos públicos + privados 2026)..."
-          : `Consultando repos públicos de @${user} en GitHub...`
+          ? "Consultando GitHub GraphQL (públicos + privados)..."
+          : `Consultando repos públicos de @${user}...`
       );
 
       try {
@@ -896,6 +1340,7 @@
           rawName: r.rawName,
           maskedName: r.maskedName,
           isPrivate: r.isPrivate,
+          primaryLanguage: r.primaryLanguage,
           percent: r.percent,
           commits: r.commits
         }));
@@ -916,9 +1361,9 @@
         const ide = $("inIde").value;
 
         let tech3 = manualTech3
-          ? manualTech3.split(",").map((s) => s.trim()).filter(Boolean)
-          : Object.entries(gh.topicMap).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 3);
-        const fallbackInfra = ["Git & GitHub", "REST APIs", "Cloud / CI"];
+          ? manualTech3.split(",").map((s) => prettifyTech(s)).filter(Boolean)
+          : Object.entries(gh.topicMap).sort((a, b) => b[1] - a[1]).map(([k]) => prettifyTech(k)).slice(0, 3);
+        const fallbackInfra = ["Docker", "Git & GitHub", "REST APIs"];
         for (const fb of fallbackInfra) {
           if (tech3.length < 3 && !tech3.includes(fb)) tech3.push(fb);
         }
@@ -927,7 +1372,7 @@
         if (gh.includesPrivate) {
           achievements.push(`${gh.activeReposCount} repos activos (incl. privados)`);
         } else {
-          achievements.push(`${gh.activeReposCount} repos con commits 2026`);
+          achievements.push(`${gh.activeReposCount} repos con commits`);
         }
         if (gh.prs2026 >= 2) achievements.push("Pull Shark");
 
@@ -936,13 +1381,15 @@
               rawName: manualProject,
               maskedName: `Proyecto Privado #${shortHexId(manualProject)}`,
               isPrivate: true,
+              primaryLanguage: topLanguages[0]?.name || "Código",
               commits: Math.max(1, Math.round(commitsVal * 0.4)),
               percent: topRepos[0]?.percent || 45
             }
           : topRepos[0] || {
-              rawName: "Sin repos públicos en 2026",
+              rawName: "Sin repos públicos",
               maskedName: `Proyecto Privado #${shortHexId(gh.login)}`,
               isPrivate: false,
+              primaryLanguage: topLanguages[0]?.name || "Código",
               commits: commitsVal,
               percent: 100
             };
@@ -953,10 +1400,19 @@
           achievements,
           primaryIde: ide,
           favoriteLlm: llm,
-          primaryCodingAgent: agent
+          primaryCodingAgent: agent,
+          activeReposCount: gh.activeReposCount,
+          privateActiveCount: gh.privateActiveCount
         };
 
-        const vol = { commits: commitsVal, prompts: promptsVal, loc: locVal, roast: "" };
+        const vol = {
+          commits: commitsVal,
+          prompts: promptsVal,
+          loc: locVal,
+          prs: gh.prs2026,
+          activeRepos: gh.activeReposCount,
+          roast: ""
+        };
         vol.roast = pickAutoRoast(vol);
 
         const universe = [...new Set([
@@ -965,8 +1421,8 @@
           ide,
           ...topLanguages.map((l) => l.name),
           ...tech3,
-          ...Object.keys(gh.topicMap).slice(0, 10)
-        ])].filter(Boolean);
+          ...Object.keys(gh.topicMap).map(prettifyTech).slice(0, 12)
+        ])].filter(Boolean).slice(0, 18);
 
         const summary = {
           year: 2026,
@@ -982,6 +1438,7 @@
             rawProject: top1.rawName,
             maskedProject: top1.maskedName,
             isPrivate: Boolean(top1.isPrivate),
+            primaryLanguage: top1.primaryLanguage || topLanguages[0]?.name || "Código",
             commits: top1.commits,
             prompts: promptsVal !== null ? Math.round((promptsVal * top1.percent) / 100) : null,
             loc: locVal !== null ? Math.round((locVal * top1.percent) / 100) : null,
@@ -995,7 +1452,7 @@
             { role: "Tech #2", name: tech3[1], tag: "Infraestructura" },
             { role: "Tech #3", name: tech3[2], tag: "Flujo Diario" }
           ],
-          topLanguages: topLanguages.length ? topLanguages : [{ name: "Sin código público", percent: 100 }],
+          topLanguages: topLanguages.length ? topLanguages : [{ name: "Sin datos", percent: 100 }],
           topRepos: topRepos.length ? topRepos : [top1],
           techUniverse: universe
         };
@@ -1006,7 +1463,7 @@
           : "solo públicos (agrega token para incluir privados)";
         openResultView(
           summary,
-          `<strong>@${gh.login}</strong> · ${commitsVal} commits reales en 2026 · ${scopeLabel}`
+          `<strong>@${gh.login}</strong> · ${commitsVal} commits reales · ${scopeLabel}`
         );
       } catch (err) {
         setStatus("setupStatus", err.message, true);
@@ -1028,7 +1485,9 @@
           achievements: ["Pull Shark", "Quickdraw", "YOLO"],
           primaryIde: "VS Code",
           favoriteLlm: "Gemini",
-          primaryCodingAgent: "OpenCode"
+          primaryCodingAgent: "OpenCode",
+          activeReposCount: 18,
+          privateActiveCount: 11
         },
         devAge: {
           devAge: "41",
@@ -1039,13 +1498,16 @@
           commits: 842,
           prompts: 1420,
           loc: 152400,
+          prs: 34,
+          activeRepos: 18,
           roast: ROASTS.apollo
         },
         obsession: {
-          project: "core-billing-engine",
-          rawProject: "core-billing-engine",
+          project: "Mi-Gobierno-Transparente",
+          rawProject: "Mi-Gobierno-Transparente",
           maskedProject: "Proyecto Privado #125A176E",
           isPrivate: true,
+          primaryLanguage: "Python",
           commits: 387,
           prompts: 653,
           loc: 70100,
@@ -1055,31 +1517,30 @@
         dreamTeam: [
           { role: "LLM #1", name: "Gemini", tag: "Arquitectura & Consultas" },
           { role: "Agente #1", name: "OpenCode", tag: "Código & Terminal" },
-          { role: "Tech #1", name: ".NET / Next.js", tag: "Stack Principal" },
-          { role: "Tech #2", name: "Docker", tag: "Infraestructura" },
-          { role: "Tech #3", name: "PostgreSQL", tag: "Datos & Auth" }
+          { role: "Tech #1", name: "Docker", tag: "Stack Principal" },
+          { role: "Tech #2", name: "Power BI", tag: "Datos & Analítica" },
+          { role: "Tech #3", name: "Supabase", tag: "Backend & Auth" }
         ],
         topLanguages: [
-          { name: "TypeScript", percent: 44 },
-          { name: "C#", percent: 26 },
-          { name: "JavaScript", percent: 14 },
-          { name: "SQL", percent: 10 },
-          { name: "Bash", percent: 6 }
+          { name: "Python", percent: 46 },
+          { name: "JavaScript", percent: 32 },
+          { name: "C#", percent: 9 },
+          { name: "HTML", percent: 7 },
+          { name: "TypeScript", percent: 6 }
         ],
         topRepos: [
-          { name: "core-billing-engine", rawName: "core-billing-engine", maskedName: "Proyecto Privado #125A176E", isPrivate: true, percent: 46, commits: 387 },
-          { name: "dev-wrapped", rawName: "dev-wrapped", maskedName: "Proyecto Privado #8F41C20B", isPrivate: false, percent: 24, commits: 202 },
-          { name: "mobile-payments-api", rawName: "mobile-payments-api", maskedName: "Proyecto Privado #7B904E2A", isPrivate: true, percent: 15, commits: 126 },
-          { name: "hard-devs-portal", rawName: "hard-devs-portal", maskedName: "Proyecto Privado #3D02A8F1", isPrivate: false, percent: 9, commits: 76 },
-          { name: "dotfiles", rawName: "dotfiles", maskedName: "Proyecto Privado #9C120B7E", isPrivate: false, percent: 6, commits: 51 }
+          { name: "Mi-Gobierno-Transparente", rawName: "Mi-Gobierno-Transparente", maskedName: "Proyecto Privado #125A176E", isPrivate: true, primaryLanguage: "Python", percent: 45, commits: 387 },
+          { name: "dev-wrapped", rawName: "dev-wrapped", maskedName: "Proyecto Privado #8F41C20B", isPrivate: false, primaryLanguage: "JavaScript", percent: 20, commits: 168 },
+          { name: "P-A-Agent", rawName: "P-A-Agent", maskedName: "Proyecto Privado #7B904E2A", isPrivate: true, primaryLanguage: "Python", percent: 19, commits: 159 },
+          { name: "PandA-agent-web", rawName: "PandA-agent-web", maskedName: "Proyecto Privado #3D02A8F1", isPrivate: false, primaryLanguage: "TypeScript", percent: 10, commits: 84 },
+          { name: "api-core", rawName: "api-core", maskedName: "Proyecto Privado #9C120B7E", isPrivate: false, primaryLanguage: "C#", percent: 6, commits: 44 }
         ],
         techUniverse: [
-          "Gemini", "OpenCode", "VS Code", "TypeScript", "C#", "Node.js",
-          "Next.js", "Docker", "PostgreSQL", "Supabase", "Tailwind CSS", "GitHub Actions",
-          "Cloudflare", "Linux"
+          "Gemini", "OpenCode", "VS Code", "Python", "JavaScript", "C#", "HTML", "TypeScript",
+          "Docker", "Excel", "JSON", "Outlook", "Teams", "Microsoft 365", "Power Apps", "Power Automate", "Power BI"
         ]
       };
-      openResultView(demo, "Vista <strong>DEMO</strong> (incluye repos privados enmascarables con un toque)");
+      openResultView(demo, "Vista <strong>DEMO</strong> — Prueba cambiar las temáticas y explorar la Tarjeta 06 Universo");
     }
 
     function importSummaryFile(file) {
@@ -1088,6 +1549,9 @@
         try {
           const data = JSON.parse(reader.result);
           if (!data.developer || !data.volume) throw new Error("Formato inválido");
+          if (Array.isArray(data.techUniverse)) {
+            data.techUniverse = data.techUniverse.map(prettifyTech);
+          }
           openResultView(
             data,
             `Importado <strong>summary.json</strong> de @${data.developer.username} (públicos + privados locales)`
@@ -1099,16 +1563,21 @@
       reader.readAsText(file);
     }
 
-    function drawShell(dim, pal, tag) {
+    function drawShell(dim, pal, cardTag) {
       const { w, h, safeBottom } = dim;
       const isWide = w > h;
       const padX = isWide ? 56 : 70;
-      const padTop = isWide ? 40 : 74;
+      const padTop = isWide ? 34 : 66;
 
       ctx.save();
-      ctx.fillStyle = pal.bg;
+      // Fondo con degradado temático sutil
+      const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+      bgGrad.addColorStop(0, pal.bg);
+      bgGrad.addColorStop(1, pal.bg2 || pal.bg);
+      ctx.fillStyle = bgGrad;
       ctx.fillRect(0, 0, w, h);
 
+      // Cuadrícula técnica sutil
       ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 48) {
@@ -1118,35 +1587,49 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      ctx.fillStyle = pal.accent;
+      // Barra superior degradada + halo
+      const topBar = ctx.createLinearGradient(0, 0, w, 0);
+      topBar.addColorStop(0, pal.accent);
+      topBar.addColorStop(1, pal.accent2 || pal.accent);
+      ctx.fillStyle = topBar;
       ctx.fillRect(0, 0, w, 10);
-      const grad = ctx.createRadialGradient(w * 0.85, h * 0.08, 10, w * 0.85, h * 0.08, w * 0.55);
-      grad.addColorStop(0, pal.accentSoft);
-      grad.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = grad;
+
+      const halo = ctx.createRadialGradient(w * 0.86, h * 0.08, 10, w * 0.86, h * 0.08, w * 0.55);
+      halo.addColorStop(0, pal.accentSoft);
+      halo.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = halo;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.font = `700 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      const tagH = isWide ? 38 : 44;
-      const tagW = Math.min(ctx.measureText(tag).width + 32, (w - padX * 2) * 0.56);
-      fillStrokeBox(padX, padTop, tagW, tagH, tagH / 2, pal.accentSoft, pal.accent, 1.5);
+      // Fila 1 Header: Logo oficial atemporal "dev wrapped" (izquierda) + @usuario · edición (derecha)
+      const logoW = drawDevWrappedLogo(padX, padTop, pal, isWide);
+      const handleTxt = state.edition
+        ? `@${state.summary.developer.username} · ${state.edition}`
+        : `@${state.summary.developer.username}`;
+      const availRightW = Math.max(160, w - padX * 2 - logoW - 14);
+      ctx.font = `600 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.fillStyle = pal.muted;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(fitText(handleTxt, availRightW), w - padX, padTop + (isWide ? 18 : 22));
+
+      // Fila 2 Header: Etiqueta de tarjeta limpia
+      const tagY = padTop + (isWide ? 46 : 62);
+      const tagH = isWide ? 32 : 40;
+      ctx.font = `700 ${isWide ? 14 : 18}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      const tagW = Math.min(ctx.measureText(cardTag).width + 30, w - padX * 2);
+      fillStrokeBox(padX, tagY, tagW, tagH, tagH / 2, pal.accentSoft, pal.accent, 1.5);
       ctx.fillStyle = pal.accent;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(fitText(tag, tagW - 22), padX + 16, padTop + tagH / 2);
+      ctx.fillText(cardTag, padX + 15, tagY + tagH / 2);
 
-      const availRightW = Math.max(180, w - padX * 2 - tagW - 20);
-      ctx.font = `600 ${isWide ? 16 : 19}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.fillStyle = pal.muted;
-      ctx.textAlign = "right";
-      ctx.fillText(fitText(`@${state.summary.developer.username} · 2026`, availRightW), w - padX, padTop + tagH / 2);
-
+      // Pie de página fijo
       const footerY = h - safeBottom;
       ctx.strokeStyle = pal.borderSoft;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(padX, footerY - (isWide ? 26 : 38));
-      ctx.lineTo(w - padX, footerY - (isWide ? 26 : 38));
+      ctx.moveTo(padX, footerY - (isWide ? 24 : 36));
+      ctx.lineTo(w - padX, footerY - (isWide ? 24 : 36));
       ctx.stroke();
 
       ctx.font = `700 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
@@ -1169,7 +1652,13 @@
       }
       ctx.restore();
 
-      return { padX, topY: padTop + (isWide ? 64 : 104), bottomY: footerY - (isWide ? 48 : 70), contentW: w - padX * 2, isWide };
+      return {
+        padX,
+        topY: tagY + tagH + (isWide ? 18 : 34),
+        bottomY: footerY - (isWide ? 42 : 66),
+        contentW: w - padX * 2,
+        isWide
+      };
     }
 
     function render() {
@@ -1180,6 +1669,11 @@
       const pal = getPal();
       const s = state.summary;
       const idx = state.cardIndex;
+
+      const hasPrompts = s.volume.prompts !== null && s.volume.prompts !== undefined && s.volume.prompts !== "";
+      const hasLoc = s.volume.loc !== null && s.volume.loc !== undefined && s.volume.loc !== "";
+      const activeReposVal = s.volume.activeRepos || s.developer.activeReposCount || (s.topRepos || []).length;
+      const techCountVal = (s.techUniverse || []).length;
 
       const obsRepo = {
         rawName: s.obsession.rawProject || s.obsession.project,
@@ -1198,296 +1692,485 @@
         const midY = (box.topY + box.bottomY) / 2;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `700 ${box.isWide ? 20 : 28}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 19 : 27}px ui-monospace, monospace`;
         ctx.fillStyle = pal.muted;
-        ctx.fillText("TU EDAD DE INGENIERÍA", dim.w / 2, box.isWide ? box.topY + 34 : midY - 360);
+        ctx.fillText("TU EDAD DE INGENIERÍA", dim.w / 2, box.isWide ? box.topY + 26 : midY - 350);
 
-        ctx.font = `800 ${box.isWide ? 148 : 260}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 140 : 255}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(String(s.devAge.devAge), dim.w / 2, box.isWide ? box.topY + 146 : midY - 170);
+        ctx.fillText(String(s.devAge.devAge), dim.w / 2, box.isWide ? box.topY + 132 : midY - 165);
 
-        const cardH = box.isWide ? 208 : 400;
-        const cardY = box.isWide ? box.bottomY - cardH : midY + 36;
+        const cardH = box.isWide ? 198 : 395;
+        const cardY = box.isWide ? box.bottomY - cardH : midY + 34;
         fillStrokeBox(box.padX, cardY, box.contentW, cardH, 24, pal.surface, pal.border, 2);
 
-        ctx.font = `800 ${box.isWide ? 34 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 32 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
         ctx.textAlign = "left";
-        ctx.fillText(fitText(s.devAge.title, box.contentW - 84), box.padX + 42, cardY + (box.isWide ? 50 : 76));
+        ctx.fillText(fitText(s.devAge.title, box.contentW - 84), box.padX + 42, cardY + (box.isWide ? 48 : 74));
 
-        ctx.font = `400 ${box.isWide ? 20 : 29}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `400 ${box.isWide ? 19 : 28}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.muted;
-        wrapText(s.devAge.tagline, box.padX + 42, cardY + (box.isWide ? 94 : 144), box.contentW - 84, box.isWide ? 28 : 42, "left", 3);
+        wrapText(s.devAge.tagline, box.padX + 42, cardY + (box.isWide ? 90 : 142), box.contentW - 84, box.isWide ? 27 : 40, "left", 3);
 
         let bx = box.padX + 42;
-        const by = cardY + cardH - (box.isWide ? 54 : 84);
-        const bh = box.isWide ? 34 : 46;
-        ctx.font = `600 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+        const by = cardY + cardH - (box.isWide ? 52 : 82);
+        const bh = box.isWide ? 32 : 44;
+        ctx.font = `600 ${box.isWide ? 14 : 19}px ui-monospace, monospace`;
         for (const b of (s.developer.achievements || []).slice(0, 4)) {
           const txt = `★ ${b}`;
-          const bw = ctx.measureText(txt).width + 28;
+          const bw = ctx.measureText(txt).width + 26;
           if (bx + bw > box.padX + box.contentW - 30) break;
           fillStrokeBox(bx, by, bw, bh, 10, pal.surfaceAlt, pal.border, 1.5);
           ctx.fillStyle = pal.text;
-          ctx.fillText(txt, bx + 14, by + bh / 2);
+          ctx.fillText(txt, bx + 13, by + bh / 2);
           bx += bw + 12;
         }
       } else if (idx === 1) {
-        const box = drawShell(dim, pal, "02 / EL VOLUMEN DEL AÑO");
-        const y = box.topY + (box.isWide ? 14 : 74);
+        const box = drawShell(dim, pal, "02 / EL VOLUMEN");
+        const y = box.topY + (box.isWide ? 8 : 60);
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.font = `700 ${box.isWide ? 18 : 25}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 17 : 24}px ui-monospace, monospace`;
         ctx.fillStyle = pal.muted;
-        ctx.fillText("COMMITS EN 2026", box.padX, y);
+        ctx.fillText(state.edition ? `COMMITS VERIFICADOS · ${state.edition.toUpperCase()}` : "COMMITS VERIFICADOS", box.padX, y);
 
-        ctx.font = `800 ${box.isWide ? 108 : 180}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 102 : 176}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(fmtMetric(s.volume.commits), box.padX, y + (box.isWide ? 26 : 38));
+        ctx.fillText(fmtNum(s.volume.commits), box.padX, y + (box.isWide ? 24 : 36));
 
-        const subY = y + (box.isWide ? 150 : 268);
+        const subY = y + (box.isWide ? 140 : 260);
         const gap = 22;
         const colW = (box.contentW - gap) / 2;
-        const colH = box.isWide ? 112 : 190;
+        const colH = box.isWide ? 108 : 185;
 
-        [
-          ["PROMPTS ENVIADOS", fmtMetric(s.volume.prompts)],
-          ["LÍNEAS DE CÓDIGO (LOC)", fmtMetric(s.volume.loc)]
-        ].forEach(([label, val], i) => {
+        // CERO "Solo CLI": usa métricas reales de GitHub cuando Prompts/LOC no están presentes
+        const statLeft = hasPrompts
+          ? ["PROMPTS ENVIADOS", fmtNum(s.volume.prompts)]
+          : ["REPOS ACTIVOS", fmtNum(activeReposVal)];
+        const statRight = hasLoc
+          ? ["LÍNEAS DE CÓDIGO (LOC)", fmtNum(s.volume.loc)]
+          : (s.volume.prs > 0
+              ? ["PULL REQUESTS", fmtNum(s.volume.prs)]
+              : ["TECNOLOGÍAS USADAS", fmtNum(techCountVal)]);
+
+        [statLeft, statRight].forEach(([label, val], i) => {
           const cx = box.padX + i * (colW + gap);
           fillStrokeBox(cx, subY, colW, colH, 22, pal.surface, pal.border, 2);
-          ctx.font = `600 ${box.isWide ? 14 : 21}px ui-monospace, monospace`;
+          ctx.font = `600 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(label, cx + 28, subY + (box.isWide ? 22 : 34));
-          ctx.font = `800 ${val === "Solo CLI" ? (box.isWide ? 32 : 46) : (box.isWide ? 42 : 64)}px -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.fillStyle = val === "Solo CLI" ? pal.muted : pal.text;
-          ctx.fillText(fitText(val, colW - 56), cx + 28, subY + (box.isWide ? 54 : 88));
+          ctx.fillText(label, cx + 28, subY + (box.isWide ? 20 : 32));
+          ctx.font = `800 ${box.isWide ? 42 : 64}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.text;
+          ctx.fillText(fitText(val, colW - 56), cx + 28, subY + (box.isWide ? 50 : 84));
         });
 
-        const roastY = subY + colH + (box.isWide ? 18 : 40);
-        const roastH = Math.min(box.bottomY - roastY - (box.isWide ? 6 : 60), box.isWide ? 142 : 320);
+        const roastY = subY + colH + (box.isWide ? 16 : 38);
+        const roastH = Math.min(box.bottomY - roastY - (box.isWide ? 4 : 50), box.isWide ? 136 : 310);
         fillStrokeBox(box.padX, roastY, box.contentW, roastH, 22, pal.accentSoft, pal.accent, 2);
-        ctx.font = `700 ${box.isWide ? 21 : 31}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `700 ${box.isWide ? 20 : 30}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
-        wrapText(`"${activeRoast}"`, box.padX + 34, roastY + (box.isWide ? 24 : 46), box.contentW - 68, box.isWide ? 30 : 45, "left", 5);
+        wrapText(`"${activeRoast}"`, box.padX + 34, roastY + (box.isWide ? 22 : 44), box.contentW - 68, box.isWide ? 29 : 44, "left", 5);
       } else if (idx === 2) {
-        const box = drawShell(dim, pal, "03 / TU OBSESIÓN DEL AÑO");
-        const recY = box.topY + (box.isWide ? 8 : 66);
-        const recH = box.bottomY - recY - (box.isWide ? 8 : 84);
+        const box = drawShell(dim, pal, "03 / TU OBSESIÓN #1");
+        const recY = box.topY + (box.isWide ? 4 : 50);
+        const recH = box.bottomY - recY - (box.isWide ? 6 : 64);
         fillStrokeBox(box.padX, recY, box.contentW, recH, 28, pal.surface, pal.border, 2);
 
         const ix = box.padX + 46;
         const iw = box.contentW - 92;
         ctx.textBaseline = "top";
         ctx.textAlign = "left";
-        ctx.font = `700 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 15 : 21}px ui-monospace, monospace`;
         ctx.fillStyle = pal.muted;
         const recSub = obsRepo.isPrivate ? "RECEIPT // PROYECTO #1 (PRIVADO)" : "RECEIPT // PROYECTO #1 MÁS TRABAJADO";
-        ctx.fillText(recSub, ix, recY + (box.isWide ? 24 : 46));
+        ctx.fillText(recSub, ix, recY + (box.isWide ? 22 : 44));
 
-        ctx.font = `800 ${box.isWide ? 42 : 62}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const titleSz = fitFontSize(activeProject, iw, box.isWide ? 42 : 62, box.isWide ? 24 : 34);
+        ctx.font = `800 ${titleSz}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(fitText(activeProject, iw), ix, recY + (box.isWide ? 56 : 94));
+        ctx.fillText(fitText(activeProject, iw), ix, recY + (box.isWide ? 52 : 92));
 
+        // Filas dinámicas sin "Solo CLI"
         const rows = [
-          ["COMMITS EN 2026", fmtMetric(s.obsession.commits)],
-          ["PROMPTS INVERTIDOS", fmtMetric(s.obsession.prompts)],
-          ["LÍNEAS GENERADAS / LOC", fmtMetric(s.obsession.loc)],
-          ["PERÍODO PICO", String(s.obsession.peakMonth || "2026").toUpperCase()],
-          ["PESO EN TU AÑO", `${s.obsession.sharePercent}%`]
+          ["COMMITS REGISTRADOS", fmtNum(s.obsession.commits)],
+          hasPrompts
+            ? ["PROMPTS INVERTIDOS", fmtNum(s.obsession.prompts)]
+            : ["LENGUAJE PRINCIPAL", s.obsession.primaryLanguage || s.topLanguages[0]?.name || "Código"],
+          hasLoc
+            ? ["LÍNEAS GENERADAS / LOC", fmtNum(s.obsession.loc)]
+            : ["VISIBILIDAD", obsRepo.isPrivate ? "PRIVADO" : "PÚBLICO"],
+          ["EDICIÓN", String(state.edition || s.obsession.peakMonth || "ACTUAL").toUpperCase()],
+          ["PESO EN TU ACTIVIDAD", `${s.obsession.sharePercent}%`]
         ];
-        let ry = recY + (box.isWide ? 132 : 226);
-        const stepY = box.isWide ? 42 : 76;
-        ctx.font = `600 ${box.isWide ? 19 : 27}px ui-monospace, monospace`;
+        let ry = recY + (box.isWide ? 124 : 218);
+        const stepY = box.isWide ? 40 : 76;
+        ctx.font = `600 ${box.isWide ? 18 : 26}px ui-monospace, monospace`;
         for (const [k, v] of rows) {
           ctx.fillStyle = pal.muted;
           ctx.textAlign = "left";
           ctx.fillText(k, ix, ry);
-          ctx.fillStyle = v === "Solo CLI" ? pal.muted : pal.text;
+          ctx.fillStyle = pal.text;
           ctx.textAlign = "right";
           ctx.fillText(v, ix + iw, ry);
           ry += stepY;
         }
 
-        const barY = recY + recH - (box.isWide ? 70 : 118);
+        const barY = recY + recH - (box.isWide ? 64 : 114);
         const bars = [4, 11, 3, 7, 13, 4, 6, 12, 3, 9, 5, 14, 4, 8, 3, 7, 12, 4, 9, 6, 13, 3, 8, 5, 11, 4, 7, 10, 3, 9];
         let bx = ix;
         ctx.fillStyle = pal.text;
         for (let i = 0; i < bars.length; i++) {
           const bw = bars[i] * (box.isWide ? 1.5 : 1.35);
           if (bx + bw > ix + iw) break;
-          ctx.fillRect(bx, barY, bw, box.isWide ? 42 : 68);
+          ctx.fillRect(bx, barY, bw, box.isWide ? 38 : 66);
           bx += bw + (box.isWide ? 12 : 11);
         }
       } else if (idx === 3) {
-        const box = drawShell(dim, pal, "04 / EL DREAM TEAM (IA + TECH)");
+        const box = drawShell(dim, pal, "04 / EL DREAM TEAM");
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.font = `800 ${box.isWide ? 28 : 42}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 26 : 40}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
-        ctx.fillText("Tu alineación titular (sin lenguajes)", box.padX, box.topY + (box.isWide ? 4 : 26));
+        ctx.fillText("Tu alineación titular (IA + Tech)", box.padX, box.topY + (box.isWide ? 2 : 20));
 
-        const startY = box.topY + (box.isWide ? 54 : 118);
+        const startY = box.topY + (box.isWide ? 48 : 106);
         const gap = 20;
-        const h1 = box.isWide ? 172 : 350;
-        const h2 = box.isWide ? 162 : 320;
+        const h1 = box.isWide ? 168 : 350;
+        const h2 = box.isWide ? 156 : 320;
 
+        // Top 2 (LLM #1 + Agente #1) con logos vectoriales
         const w1 = (box.contentW - gap) / 2;
         s.dreamTeam.slice(0, 2).forEach((item, i) => {
           const cx = box.padX + i * (w1 + gap);
+          const cleanName = prettifyTech(item.name);
           fillStrokeBox(cx, startY, w1, h1, 24, pal.accentSoft, pal.accent, 2.5);
-          ctx.font = `700 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
+
+          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
           ctx.fillStyle = pal.accent;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
           ctx.fillText(item.role, cx + 28, startY + 26);
-          ctx.font = `800 ${box.isWide ? 34 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
+
+          // Logo a la derecha superior de la card
+          const icoSz = box.isWide ? 48 : 74;
+          drawTechIcon(cleanName, cx + w1 - 28 - icoSz / 2, startY + 26 + icoSz / 2, icoSz, pal.accent);
+
+          const nmSz = fitFontSize(cleanName, w1 - 56, box.isWide ? 34 : 46, 22);
+          ctx.font = `800 ${nmSz}px -apple-system, BlinkMacSystemFont, sans-serif`;
           ctx.fillStyle = pal.text;
-          ctx.fillText(fitText(item.name, w1 - 56), cx + 28, startY + (box.isWide ? 66 : 132));
-          ctx.font = `500 ${box.isWide ? 14 : 21}px ui-monospace, monospace`;
+          ctx.fillText(fitText(cleanName, w1 - 56), cx + 28, startY + (box.isWide ? 76 : 158));
+
+          ctx.font = `500 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(fitText(item.tag, w1 - 56), cx + 28, startY + h1 - (box.isWide ? 36 : 52));
+          ctx.fillText(fitText(item.tag, w1 - 56), cx + 28, startY + h1 - (box.isWide ? 34 : 50));
         });
 
+        // Bottom 3 Tech con logos vectoriales
         const y2 = startY + h1 + gap;
         const w2 = (box.contentW - gap * 2) / 3;
         s.dreamTeam.slice(2, 5).forEach((item, i) => {
           const cx = box.padX + i * (w2 + gap);
+          const cleanName = prettifyTech(item.name);
           fillStrokeBox(cx, y2, w2, h2, 22, pal.surface, pal.border, 2);
-          ctx.font = `700 ${box.isWide ? 14 : 19}px ui-monospace, monospace`;
+
+          ctx.font = `700 ${box.isWide ? 13 : 18}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(item.role, cx + 24, y2 + 24);
-          ctx.font = `800 ${box.isWide ? 26 : 36}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          ctx.fillText(item.role, cx + 24, y2 + 22);
+
+          const icoSz = box.isWide ? 40 : 62;
+          drawTechIcon(cleanName, cx + 24 + icoSz / 2, y2 + (box.isWide ? 54 : 74) + icoSz / 2, icoSz, pal.accent);
+
+          const nmSz = fitFontSize(cleanName, w2 - 48, box.isWide ? 24 : 34, 18);
+          ctx.font = `800 ${nmSz}px -apple-system, BlinkMacSystemFont, sans-serif`;
           ctx.fillStyle = pal.text;
-          ctx.fillText(fitText(item.name, w2 - 48), cx + 24, y2 + (box.isWide ? 62 : 122));
-          ctx.font = `500 ${box.isWide ? 13 : 18}px ui-monospace, monospace`;
+          ctx.fillText(fitText(cleanName, w2 - 48), cx + 24, y2 + (box.isWide ? 102 : 162));
+
+          ctx.font = `500 ${box.isWide ? 13 : 17}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(fitText(item.tag, w2 - 48), cx + 24, y2 + h2 - (box.isWide ? 34 : 48));
+          ctx.fillText(fitText(item.tag, w2 - 48), cx + 24, y2 + h2 - (box.isWide ? 30 : 46));
         });
       } else if (idx === 4) {
-        const box = drawShell(dim, pal, "05 / LENGUAJES & REPOS (BASE 100%)");
-        const gap = 24;
+        const box = drawShell(dim, pal, "05 / LENGUAJES & REPOS");
+        const gap = 22;
 
-        const drawList = (x, y, w, h, title, badge, items, labelFn) => {
+        const drawList = (x, y, w, h, title, badge, items, labelFn, withIcons = false, ideBadgeIcon = "") => {
           fillStrokeBox(x, y, w, h, 24, pal.surface, pal.border, 2);
           ctx.textBaseline = "top";
           ctx.textAlign = "left";
-          ctx.font = `800 ${box.isWide ? 23 : 33}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.font = `800 ${box.isWide ? 22 : 32}px -apple-system, BlinkMacSystemFont, sans-serif`;
           ctx.fillStyle = pal.text;
-          ctx.fillText(title, x + 32, y + (box.isWide ? 22 : 34));
+          ctx.fillText(title, x + 30, y + (box.isWide ? 20 : 32));
 
-          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+          ctx.font = `700 ${box.isWide ? 14 : 19}px ui-monospace, monospace`;
           ctx.textAlign = "right";
           ctx.fillStyle = pal.accent;
-          ctx.fillText(badge, x + w - 32, y + (box.isWide ? 28 : 42));
+          ctx.fillText(badge, x + w - 30, y + (box.isWide ? 25 : 39));
+          if (ideBadgeIcon) {
+            const bw = ctx.measureText(badge).width;
+            drawTechIcon(ideBadgeIcon, x + w - 30 - bw - 18, y + (box.isWide ? 32 : 48), box.isWide ? 22 : 28, pal.accent);
+          }
 
-          const startRow = y + (box.isWide ? 74 : 108);
-          const rowStep = (h - (box.isWide ? 90 : 132)) / 5;
-          const barH = box.isWide ? 10 : 14;
+          const startRow = y + (box.isWide ? 68 : 102);
+          const rowStep = (h - (box.isWide ? 82 : 124)) / 5;
+          const barH = box.isWide ? 9 : 13;
           items.slice(0, 5).forEach((it, i) => {
             const ry = startRow + i * rowStep;
-            ctx.font = `${i === 0 ? 800 : 500} ${box.isWide ? 18 : 25}px -apple-system, BlinkMacSystemFont, sans-serif`;
+            const lbl = labelFn(it);
+            let textX = x + 30;
+            if (withIcons) {
+              const ico = box.isWide ? 22 : 30;
+              drawTechIcon(lbl, x + 30 + ico / 2, ry + ico * 0.45, ico, pal.accent);
+              textX += ico + 12;
+            }
+            ctx.font = `${i === 0 ? 800 : 500} ${box.isWide ? 17 : 24}px -apple-system, BlinkMacSystemFont, sans-serif`;
             ctx.textAlign = "left";
             ctx.fillStyle = i === 0 ? pal.accent : pal.text;
-            ctx.fillText(fitText(`${i + 1}. ${labelFn(it)}`, w - 150), x + 32, ry);
+            ctx.fillText(fitText(`${i + 1}. ${lbl}`, w - (textX - x) - 96), textX, ry);
 
-            ctx.font = `700 ${box.isWide ? 17 : 23}px ui-monospace, monospace`;
+            ctx.font = `700 ${box.isWide ? 16 : 22}px ui-monospace, monospace`;
             ctx.textAlign = "right";
             ctx.fillStyle = pal.muted;
-            ctx.fillText(`${it.percent}%`, x + w - 32, ry);
+            ctx.fillText(`${it.percent}%`, x + w - 30, ry);
 
-            const barY = ry + (box.isWide ? 30 : 40);
-            const barW = w - 64;
-            fillStrokeBox(x + 32, barY, barW, barH, barH / 2, pal.surfaceAlt, null);
-            fillStrokeBox(x + 32, barY, Math.max(barH, (barW * it.percent) / 100), barH, barH / 2, i === 0 ? pal.accent : pal.muted, null);
+            const barY = ry + (box.isWide ? 28 : 38);
+            const barW = w - 60;
+            const barColor = withIcons ? getTechBrandColor(lbl, pal.accent) : (i === 0 ? pal.accent : pal.muted);
+            fillStrokeBox(x + 30, barY, barW, barH, barH / 2, pal.surfaceAlt, null);
+            fillStrokeBox(x + 30, barY, Math.max(barH, (barW * it.percent) / 100), barH, barH / 2, barColor, null);
           });
         };
 
         if (box.isWide) {
           const cw = (box.contentW - gap) / 2;
-          const ch = box.bottomY - box.topY - 12;
-          drawList(box.padX, box.topY + 6, cw, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages, (x) => x.name);
-          drawList(box.padX + cw + gap, box.topY + 6, cw, ch, "Top 5 Repos", "100% commits", reposView, (x) => x.displayName);
+          const ch = box.bottomY - box.topY - 8;
+          drawList(box.padX, box.topY + 4, cw, ch, "Top 5 Lenguajes", s.developer.primaryIde, s.topLanguages, (x) => x.name, true, s.developer.primaryIde);
+          drawList(box.padX + cw + gap, box.topY + 4, cw, ch, "Top 5 Repos", "100% commits", reposView, (x) => x.displayName, false);
         } else {
-          const ch = (box.bottomY - box.topY - gap - 36) / 2;
-          drawList(box.padX, box.topY + 18, box.contentW, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages, (x) => x.name);
-          drawList(box.padX, box.topY + 18 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% commits", reposView, (x) => x.displayName);
+          const ch = (box.bottomY - box.topY - gap - 26) / 2;
+          drawList(box.padX, box.topY + 10, box.contentW, ch, "Top 5 Lenguajes", s.developer.primaryIde, s.topLanguages, (x) => x.name, true, s.developer.primaryIde);
+          drawList(box.padX, box.topY + 10 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% commits", reposView, (x) => x.displayName, false);
         }
       } else if (idx === 5) {
+        // TARJETA 06: UNIVERSO TECH ORBITAL CON ESTRELLAS, PLANETAS Y LOGOS
         const box = drawShell(dim, pal, "06 / TU UNIVERSO TECH");
-        ctx.textAlign = "left";
-        ctx.textBaseline = "top";
-        const hy = box.topY + (box.isWide ? 8 : 54);
-        ctx.font = `800 ${box.isWide ? 80 : 136}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = pal.accent;
-        const countStr = String(s.techUniverse.length);
-        ctx.fillText(countStr, box.padX, hy);
+        const items = (s.techUniverse || []).map(prettifyTech).slice(0, 18);
 
-        const numW = ctx.measureText(countStr).width;
-        ctx.font = `800 ${box.isWide ? 30 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`;
-        ctx.fillStyle = pal.text;
-        wrapText("tecnologías en tu órbita 2026", box.padX + numW + 26, hy + (box.isWide ? 14 : 24), box.contentW - numW - 26, box.isWide ? 36 : 54, "left", 2);
-
-        let px = box.padX;
-        let py = hy + (box.isWide ? 112 : 210);
-        const ph = box.isWide ? 50 : 72;
-        ctx.font = `700 ${box.isWide ? 18 : 26}px ui-monospace, monospace`;
-        ctx.textBaseline = "middle";
-
-        s.techUniverse.forEach((tech, i) => {
-          const tw = Math.min(ctx.measureText(tech).width + (box.isWide ? 56 : 74), box.contentW);
-          if (px + tw > box.padX + box.contentW) {
-            px = box.padX;
-            py += ph + (box.isWide ? 14 : 20);
-          }
-          if (py + ph > box.bottomY) return;
-          const hot = i < 3;
-          fillStrokeBox(px, py, tw, ph, ph / 2, hot ? pal.accentSoft : pal.surface, hot ? pal.accent : pal.border, 2);
-
+        // Campo de estrellas determinístico (sin parpadeo)
+        ctx.save();
+        for (let i = 0; i < 95; i++) {
+          const sx = ((i * 197 + 31) % 997) / 997 * dim.w;
+          const sy = box.topY + (((i * 353 + 73) % 991) / 991) * (box.bottomY - box.topY);
+          const sr = (i % 5 === 0) ? 2.4 : 1.2;
+          ctx.fillStyle = pal.light ? "rgba(37,99,235,0.22)" : `rgba(255,255,255,${0.12 + (i % 4) * 0.14})`;
           ctx.beginPath();
-          ctx.arc(px + (box.isWide ? 22 : 30), py + ph / 2, box.isWide ? 5 : 7, 0, Math.PI * 2);
-          ctx.fillStyle = hot ? pal.accent : pal.muted;
+          ctx.arc(sx, sy, sr, 0, Math.PI * 2);
           ctx.fill();
+        }
+        ctx.restore();
 
-          ctx.fillStyle = hot ? pal.accent : pal.text;
+        // Posición del sistema solar según formato
+        let cx, cy, r1, r2, r3, sunR, p1, p2, p3;
+        if (box.isWide) {
+          // Columna izquierda: contador y título; derecha: sistema orbital
           ctx.textAlign = "left";
-          ctx.fillText(fitText(tech, tw - 48), px + (box.isWide ? 36 : 48), py + ph / 2);
-          px += tw + (box.isWide ? 12 : 18);
+          ctx.textBaseline = "top";
+          ctx.font = "800 108px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = pal.accent;
+          ctx.fillText(String(items.length), box.padX, box.topY + 34);
+          ctx.font = "800 32px -apple-system, BlinkMacSystemFont, sans-serif";
+          ctx.fillStyle = pal.text;
+          wrapText("tecnologías orbitando tu stack", box.padX, box.topY + 152, 340, 40, "left", 3);
+          ctx.font = "500 17px ui-monospace, monospace";
+          ctx.fillStyle = pal.muted;
+          wrapText("Órbita interior: núcleo IA + IDE.\nÓrbita media y exterior: lenguajes y herramientas.", box.padX, box.topY + 264, 340, 26, "left", 4);
+
+          cx = dim.w * 0.67;
+          cy = (box.topY + box.bottomY) / 2;
+          sunR = 30; r1 = 76; r2 = 138; r3 = 200;
+          p1 = 22; p2 = 18; p3 = 16;
+        } else {
+          ctx.textAlign = "left";
+          ctx.textBaseline = "top";
+          const hy = box.topY + 4;
+          const countStr = String(items.length);
+          ctx.font = `800 ${state.format === "4:5" ? 88 : 112}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.accent;
+          ctx.fillText(countStr, box.padX, hy);
+          const numW = ctx.measureText(countStr).width;
+          ctx.font = `800 ${state.format === "4:5" ? 34 : 42}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = pal.text;
+          wrapText("tecnologías en tu universo", box.padX + numW + 22, hy + 14, box.contentW - numW - 22, 48, "left", 2);
+
+          const spaceTop = hy + (state.format === "4:5" ? 115 : 150);
+          const availH = box.bottomY - spaceTop;
+          cx = dim.w / 2;
+          cy = spaceTop + availH / 2;
+          const maxR = Math.min(box.contentW * 0.43, availH * 0.43);
+          r3 = maxR;
+          r2 = maxR * 0.69;
+          r1 = maxR * 0.37;
+          sunR = maxR * 0.145;
+          p1 = state.format === "4:5" ? 28 : 34;
+          p2 = state.format === "4:5" ? 23 : 28;
+          p3 = state.format === "4:5" ? 20 : 24;
+        }
+
+        // Nebulosa central
+        const neb = ctx.createRadialGradient(cx, cy, sunR * 0.4, cx, cy, r3 * 1.25);
+        neb.addColorStop(0, pal.accentSoft);
+        neb.addColorStop(0.55, pal.light ? "rgba(37,99,235,0.04)" : "rgba(255,255,255,0.03)");
+        neb.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = neb;
+        ctx.beginPath();
+        ctx.arc(cx, cy, r3 * 1.25, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Anillos orbitales concéntricos
+        ctx.save();
+        [r1, r2, r3].forEach((rad, i) => {
+          ctx.beginPath();
+          ctx.setLineDash(i === 0 ? [] : [8, 8]);
+          ctx.strokeStyle = i === 0 ? pal.accent + "66" : pal.border;
+          ctx.lineWidth = i === 0 ? 2 : 1.5;
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.stroke();
         });
+        ctx.restore();
+
+        // Dividir tecnologías en 3 órbitas: 3 núcleo, hasta 6 media, hasta 9 exterior
+        const orb1 = items.slice(0, 3);
+        const orb2 = items.slice(3, 9);
+        const orb3 = items.slice(9, 18);
+
+        const drawOrbitPlanets = (list, radius, planetR, startAngleDeg, highlight) => {
+          const n = list.length;
+          if (!n) return;
+          list.forEach((tech, i) => {
+            const angle = ((startAngleDeg + (360 / n) * i) * Math.PI) / 180;
+            const px = cx + Math.cos(angle) * radius;
+            const py = cy + Math.sin(angle) * radius;
+            const brandCol = getTechBrandColor(tech, pal.accent);
+
+            // Línea sutil tipo constelación en órbita interior
+            if (highlight) {
+              ctx.save();
+              ctx.strokeStyle = pal.accent + "44";
+              ctx.lineWidth = 1.5;
+              ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(px, py); ctx.stroke();
+              ctx.restore();
+            }
+
+            // Halo del planeta
+            const pg = ctx.createRadialGradient(px, py, planetR * 0.2, px, py, planetR * 1.65);
+            pg.addColorStop(0, brandCol + "55");
+            pg.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = pg;
+            ctx.beginPath(); ctx.arc(px, py, planetR * 1.65, 0, Math.PI * 2); ctx.fill();
+
+            // Esfera del planeta
+            ctx.beginPath();
+            ctx.arc(px, py, planetR, 0, Math.PI * 2);
+            ctx.fillStyle = pal.surface;
+            ctx.fill();
+            ctx.lineWidth = highlight ? 2.5 : 1.8;
+            ctx.strokeStyle = highlight ? pal.accent : brandCol;
+            ctx.stroke();
+
+            // Logo vectorial dentro del planeta
+            drawTechIcon(tech, px, py, planetR * 1.24, pal.accent);
+
+            // Etiqueta legible debajo del planeta
+            const lblFont = box.isWide ? 11 : (highlight ? 18 : 15);
+            ctx.font = `700 ${lblFont}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+            const lblTxt = fitText(tech, box.isWide ? 96 : 155);
+            const tw = ctx.measureText(lblTxt).width + 14;
+            const th = lblFont + 8;
+            const ly = py + planetR + 6;
+            fillStrokeBox(px - tw / 2, ly, tw, th, th / 2, pal.bg + "dd", highlight ? pal.accent + "88" : pal.border, 1);
+            ctx.fillStyle = highlight ? pal.accent : pal.text;
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(lblTxt, px, ly + th / 2 + 0.5);
+          });
+        };
+
+        // Dibujar primero órbitas exteriores y al final el sol central
+        drawOrbitPlanets(orb3, r3, p3, -72, false);
+        drawOrbitPlanets(orb2, r2, p2, -32, false);
+        drawOrbitPlanets(orb1, r1, p1, -90, true);
+
+        // Sol / Núcleo central
+        const sunGrad = ctx.createLinearGradient(cx - sunR, cy - sunR, cx + sunR, cy + sunR);
+        sunGrad.addColorStop(0, pal.accent);
+        sunGrad.addColorStop(1, pal.accent2 || pal.accent);
+        ctx.beginPath();
+        ctx.arc(cx, cy, sunR, 0, Math.PI * 2);
+        ctx.fillStyle = sunGrad;
+        ctx.fill();
+
+        ctx.fillStyle = pal.accentText;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.font = `900 ${Math.round(sunR * 0.62)}px ui-monospace, monospace`;
+        ctx.fillText("</>", cx, cy + 1);
       } else {
-        const box = drawShell(dim, pal, "07 / DEV WRAPPED 2026 — RESUMEN");
-        const gap = box.isWide ? 14 : 22;
+        const box = drawShell(dim, pal, "07 / RESUMEN FINAL");
+        const gap = box.isWide ? 14 : 20;
         const top3 = s.topLanguages.slice(0, 3).map((l) => `${l.name} ${l.percent}%`).join(" · ");
-        const drawBox = (x, y, w, h, label, val, hi = false) => {
+
+        const drawBox = (x, y, w, h, label, val, hi = false, iconName = "") => {
           fillStrokeBox(x, y, w, h, 20, hi ? pal.accentSoft : pal.surface, hi ? pal.accent : pal.border, 2);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-          ctx.font = `700 ${box.isWide ? 13 : 19}px ui-monospace, monospace`;
+          ctx.font = `700 ${box.isWide ? 13 : 18}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(label, x + 24, y + (box.isWide ? 14 : 24));
-          ctx.font = `800 ${box.isWide ? 26 : 36}px -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.fillStyle = hi ? pal.accent : (val === "Solo CLI" ? pal.muted : pal.text);
-          ctx.fillText(fitText(val, w - 48), x + 24, y + (box.isWide ? 42 : 66));
+          ctx.fillText(label, x + 24, y + (box.isWide ? 14 : 22));
+
+          let tx = x + 24;
+          const valY = y + (box.isWide ? 40 : 64);
+          if (iconName) {
+            const ico = box.isWide ? 28 : 38;
+            drawTechIcon(iconName, tx + ico / 2, valY + ico * 0.45, ico, pal.accent);
+            tx += ico + 12;
+          }
+          const maxW = w - (tx - x) - 22;
+          const valSz = fitFontSize(val, maxW, box.isWide ? 25 : 36, box.isWide ? 17 : 22);
+          ctx.font = `800 ${valSz}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = hi ? pal.accent : pal.text;
+          ctx.fillText(fitText(val, maxW), tx, valY);
         };
 
-        const totalH = box.bottomY - box.topY - (box.isWide ? 12 : 70);
+        const totalH = box.bottomY - box.topY - (box.isWide ? 8 : 54);
         const rh = (totalH - gap * 3) / 4;
-        let y = box.topY + (box.isWide ? 6 : 34);
+        let y = box.topY + (box.isWide ? 4 : 24);
         const half = (box.contentW - gap) / 2;
         const third = (box.contentW - gap * 2) / 3;
 
         drawBox(box.padX, y, half * 1.28, rh, "EDAD DEV & ARQUETIPO", `${s.devAge.devAge} · ${s.devAge.title}`, true);
-        drawBox(box.padX + half * 1.28 + gap, y, box.contentW - half * 1.28 - gap, rh, "IDE PRINCIPAL", s.developer.primaryIde);
+        drawBox(box.padX + half * 1.28 + gap, y, box.contentW - half * 1.28 - gap, rh, "IDE PRINCIPAL", s.developer.primaryIde, false, s.developer.primaryIde);
         y += rh + gap;
 
-        drawBox(box.padX, y, third, rh, "COMMITS", fmtMetric(s.volume.commits));
-        drawBox(box.padX + third + gap, y, third, rh, "PROMPTS", fmtMetric(s.volume.prompts));
-        drawBox(box.padX + (third + gap) * 2, y, third, rh, "LOC LIMPIAS", fmtMetric(s.volume.loc));
+        drawBox(box.padX, y, third, rh, "COMMITS", fmtNum(s.volume.commits));
+        drawBox(
+          box.padX + third + gap, y, third, rh,
+          hasPrompts ? "PROMPTS" : "REPOS ACTIVOS",
+          hasPrompts ? fmtNum(s.volume.prompts) : fmtNum(activeReposVal)
+        );
+        drawBox(
+          box.padX + (third + gap) * 2, y, third, rh,
+          hasLoc ? "LOC LIMPIAS" : "UNIVERSO TECH",
+          hasLoc ? fmtNum(s.volume.loc) : `${techCountVal} tech`
+        );
         y += rh + gap;
 
         drawBox(box.padX, y, half, rh, "OBSESIÓN #1", activeProject);
-        drawBox(box.padX + half + gap, y, half, rh, "LLM #1 + AGENTE #1", `${s.developer.favoriteLlm} + ${s.developer.primaryCodingAgent}`);
+        drawBox(box.padX + half + gap, y, half, rh, "LLM #1 + AGENTE #1", `${s.developer.favoriteLlm} + ${s.developer.primaryCodingAgent}`, false, s.developer.favoriteLlm);
         y += rh + gap;
 
-        drawBox(box.padX, y, box.contentW, rh, "TOP 3 LENGUAJES (BASE 100%)", top3);
+        drawBox(box.padX, y, box.contentW, rh, "TOP 3 LENGUAJES (BASE 100%)", top3, false, s.topLanguages[0]?.name || "");
       }
     }
 
@@ -1504,12 +2187,12 @@
       render();
       if (!blob) return;
 
-      const slug = `dev-wrapped-2026-card-0${state.cardIndex + 1}.png`;
+      const slug = `dev-wrapped-card-0${state.cardIndex + 1}.png`;
       if (useShare && navigator.canShare) {
         const file = new File([blob], slug, { type: "image/png" });
         if (navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ files: [file], title: "Mi Dev Wrapped 2026" });
+            await navigator.share({ files: [file], title: "Mi Dev Wrapped" });
             return;
           } catch {}
         }
@@ -1537,7 +2220,7 @@
           render();
           const blob = await canvasToBlob();
           if (blob) {
-            files.push(new File([blob], `dev-wrapped-2026-0${i + 1}-${slugs[i]}.png`, { type: "image/png" }));
+            files.push(new File([blob], `dev-wrapped-0${i + 1}-${slugs[i]}.png`, { type: "image/png" }));
           }
         }
       } finally {
@@ -1552,7 +2235,7 @@
       if (navigator.canShare && navigator.canShare({ files })) {
         try {
           setStatus("exportStatus", "¡7 tarjetas listas! Toca 'Guardar 7 imágenes' o compártelas.");
-          await navigator.share({ files, title: "Mi Dev Wrapped 2026" });
+          await navigator.share({ files, title: "Mi Dev Wrapped" });
           return;
         } catch (err) {
           if (err && err.name === "AbortError") {
@@ -1589,7 +2272,7 @@
     $("btnExportAll").addEventListener("click", exportAllCards);
 
     $("inTheme").addEventListener("change", (e) => { state.theme = e.target.value; render(); });
-    $("inPalette").addEventListener("change", (e) => { state.palette = e.target.value; render(); });
+    $("inEdition").addEventListener("change", (e) => { state.edition = e.target.value; render(); });
     $("inRoast").addEventListener("change", (e) => { state.roastMode = e.target.value; render(); });
     $("chkMaskPrivates").addEventListener("change", (e) => { state.maskPrivates = e.target.checked; render(); });
     $("chkAnonTop").addEventListener("change", (e) => { state.anonymizeTop = e.target.checked; render(); });
