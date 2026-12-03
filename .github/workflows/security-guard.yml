@@ -1,0 +1,50 @@
+name: Zero-Exfiltration Security Guard
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  audit-network-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Block dangerous APIs in themes/
+        run: |
+          if [ -d "themes" ]; then
+            if grep -rnE "(fetch\(|axios|XMLHttpRequest|WebSocket|node:http|node:https|child_process|eval\(|new Function|curl |wget )" themes/; then
+              echo "ERROR: Forbidden network or execution call detected in themes/."
+              exit 1
+            fi
+          fi
+          echo "themes/ passed security check."
+
+      - name: Block unauthorized network calls in offline scripts
+        run: |
+          if [ -d "scripts" ]; then
+            OFFLINE_SCRIPTS=$(find scripts -type f ! -name "collect-github.mjs")
+            if [ -n "$OFFLINE_SCRIPTS" ]; then
+              if grep -rnE "(fetch\(|axios|XMLHttpRequest|WebSocket|node:http|node:https|curl |wget |eval\(|new Function)" $OFFLINE_SCRIPTS; then
+                echo "ERROR: Offline scripts must never make network calls or use eval()."
+                exit 1
+              fi
+            fi
+          fi
+          echo "Offline scripts passed zero-network check."
+
+      - name: Verify collect-github.mjs only contacts GitHub domains
+        run: |
+          if [ -f "scripts/collect-github.mjs" ]; then
+            URLS=$(grep -oE "https?://[a-zA-Z0-9./_-]+" scripts/collect-github.mjs || true)
+            for url in $URLS; do
+              if [[ "$url" != https://api.github.com* && "$url" != https://github.com* ]]; then
+                echo "ERROR: Unauthorized external URL in collect-github.mjs: $url"
+                exit 1
+              fi
+            done
+          fi
+          echo "collect-github.mjs domain check passed."
