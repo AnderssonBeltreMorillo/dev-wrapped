@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# User local recap data & generated images (NEVER commit personal data)
+output/
+.dev-wrapped-cache/
+summary.json
+raw-stats.json
+exports/
+*.zip
+
+# Environment & OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db
+*.log
