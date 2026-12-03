@@ -24,11 +24,8 @@
       padding: 16px;
       min-height: 100vh;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; grid-template-columns: 1fr; }
-    @media (min-width: 900px) { .wrap { grid-template-columns: 400px 1fr; align-items: start; } }
+    .container { max-width: 980px; margin: 0 auto; }
     header {
-      max-width: 1120px;
-      margin: 0 auto 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -36,9 +33,10 @@
       gap: 10px;
       border-bottom: 1px solid var(--border);
       padding-bottom: 14px;
+      margin-bottom: 20px;
     }
     .brand h1 { font-size: 1.25rem; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.82rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .brand p { font-size: 0.8rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
     .badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 0.72rem;
@@ -51,14 +49,17 @@
     .panel {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+      border-radius: 18px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 16px;
     }
+    .setup-card { max-width: 560px; margin: 0 auto; }
+    .hero-copy h2 { font-size: 1.35rem; margin-bottom: 6px; letter-spacing: -0.02em; }
+    .hero-copy p { font-size: 0.88rem; color: var(--muted); }
     .section-title {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
@@ -66,33 +67,84 @@
     }
     .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
-    label { display: flex; flex-direction: column; gap: 5px; font-size: 0.8rem; color: var(--muted); }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; color: var(--muted); }
     input, select {
       width: 100%;
       background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.9rem;
+      padding: 11px 12px;
+      font-size: 0.92rem;
       outline: none;
     }
+    input::placeholder { color: #636370; }
     input:focus, select:focus { border-color: var(--accent); }
+    details {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    summary {
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    .details-body { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
     .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 11px 14px;
-      border-radius: 10px;
+      padding: 12px 16px;
+      border-radius: 11px;
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       cursor: pointer;
       text-align: center;
+      width: 100%;
     }
-    .btn-primary { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #09090b; border-color: var(--accent); font-weight: 700; }
     .btn-outline { border-color: var(--accent); color: var(--accent); background: rgba(163, 230, 53, 0.08); }
+    .btn-ghost { background: transparent; border: none; color: var(--muted); font-size: 0.82rem; padding: 6px; text-decoration: underline; }
     .btn:disabled { opacity: 0.55; cursor: wait; }
-    .btn:active { transform: scale(0.98); }
+    .btn:active { transform: scale(0.985); }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+    .status {
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      min-height: 1.2em;
+    }
+    .status.error { color: #fb7185; }
+    .hidden { display: none !important; }
+    .result-grid { display: grid; gap: 18px; grid-template-columns: 1fr; }
+    @media (min-width: 880px) { .result-grid { grid-template-columns: 330px 1fr; align-items: start; } }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+    .topbar-info { font-size: 0.84rem; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .topbar-info strong { color: var(--accent); }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
       border: 1px solid var(--border);
@@ -105,22 +157,22 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
     .pill.active { background: rgba(163, 230, 53, 0.16); color: var(--accent); border-color: var(--accent); }
-    .stage {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
+    .check-row {
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      gap: 14px;
+      gap: 10px;
+      font-size: 0.84rem;
+      color: var(--text);
+      cursor: pointer;
     }
+    .check-row input { width: 18px; height: 18px; padding: 0; flex-shrink: 0; accent-color: var(--accent); }
     .canvas-box {
       width: 100%;
       display: flex;
       justify-content: center;
       background: #050507;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 12px;
       border: 1px solid var(--border);
     }
@@ -132,155 +184,186 @@
       border-radius: 10px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
-    .status {
-      font-size: 0.8rem;
-      color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      min-height: 1.2em;
-    }
-    .check-row {
-      display: flex;
-      flex-direction: row;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.84rem;
-      color: var(--text);
-      cursor: pointer;
-    }
-    .check-row input {
-      width: 18px;
-      height: 18px;
-      padding: 0;
-      flex-shrink: 0;
-      accent-color: var(--accent);
-    }
-    .hidden-input { display: none; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>Dev Wrapped 2026 — Web Studio</h1>
-      <p>Andersson Beltre × Hard Devs · github.com/AnderssonBeltreMorillo/dev-wrapped</p>
-    </div>
-    <span class="badge">100% Client-Side · Cero Servidores</span>
-  </header>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>Dev Wrapped 2026</h1>
+        <p>Andersson Beltre × Hard Devs · github.com/AnderssonBeltreMorillo/dev-wrapped</p>
+      </div>
+      <span class="badge">100% Local · Cero Servidores</span>
+    </header>
 
-  <main class="wrap">
-    <section class="panel">
-      <div class="section-title">1. Tus Datos (Local / GitHub Público)</div>
-      <div style="display:flex; gap:8px;">
-        <input id="ghUser" type="text" value="AnderssonBeltreMorillo" placeholder="Usuario de GitHub" />
-        <button id="btnFetch" class="btn btn-primary" style="white-space:nowrap;">Cargar GH</button>
+    <!-- PASO 1: PANTALLA DE CONFIGURACIÓN LIMPIA -->
+    <section id="setupView" class="panel setup-card">
+      <div class="hero-copy">
+        <h2>Genera tu resumen developer 2026</h2>
+        <p>Consulta tus datos reales de GitHub público directo desde tu navegador o importa el <code>summary.json</code> generado por la Skill/CLI en tu PC.</p>
       </div>
-      <div style="display:flex; gap:8px;">
-        <button id="btnImport" class="btn" style="flex:1;">Importar summary.json (CLI)</button>
-        <input id="fileJson" class="hidden-input" type="file" accept=".json" />
-      </div>
-      <div id="statusMsg" class="status">Listo. Edita tus datos o carga tu GitHub.</div>
 
-      <div class="section-title">2. Métricas & Stack IA</div>
-      <div class="row-3">
-        <label>Commits<input id="inCommits" type="number" value="842" /></label>
-        <label>Prompts<input id="inPrompts" type="number" value="1420" /></label>
-        <label>Líneas LOC<input id="inLoc" type="number" value="152400" /></label>
-      </div>
+      <label>Usuario de GitHub *
+        <input id="ghUser" type="text" autocomplete="off" autocapitalize="none" placeholder="ej. AnderssonBeltreMorillo" />
+      </label>
+
       <div class="row">
-        <label>LLM #1 (Arquitectura)
-          <input id="inLlm" type="text" value="Gemini" />
+        <label>LLM #1 de confianza
+          <select id="inLlm">
+            <option value="Gemini">Gemini</option>
+            <option value="Claude">Claude</option>
+            <option value="ChatGPT">ChatGPT</option>
+            <option value="DeepSeek">DeepSeek</option>
+            <option value="Llama / Local">Llama / Local</option>
+          </select>
         </label>
-        <label>Agente #1 (Código)
-          <input id="inAgent" type="text" value="OpenCode" />
+        <label>Agente de código #1
+          <select id="inAgent">
+            <option value="OpenCode">OpenCode</option>
+            <option value="Claude Code">Claude Code</option>
+            <option value="Codex">Codex</option>
+            <option value="Cursor Agent">Cursor Agent</option>
+            <option value="Gemini CLI">Gemini CLI</option>
+            <option value="GitHub Copilot">GitHub Copilot</option>
+            <option value="Ninguno (A mano)">Ninguno (A mano)</option>
+          </select>
         </label>
       </div>
+
       <div class="row">
         <label>IDE Principal
           <select id="inIde">
-            <option>VS Code</option>
-            <option>Cursor</option>
-            <option>Neovim</option>
-            <option>Zed</option>
-            <option>Windsurf</option>
-            <option>JetBrains</option>
+            <option value="VS Code">VS Code</option>
+            <option value="Cursor">Cursor</option>
+            <option value="Neovim">Neovim</option>
+            <option value="Zed">Zed</option>
+            <option value="Windsurf">Windsurf</option>
+            <option value="JetBrains">JetBrains</option>
           </select>
         </label>
-        <label>Proyecto Obsesión #1
-          <input id="inProject" type="text" value="dev-wrapped" />
+        <label>Top 3 Tech / Infra (opcional)
+          <input id="inTech3" type="text" placeholder="Auto-detectar o ej: Next.js, Docker, SQL" />
         </label>
       </div>
-      <label>Frase Comparativa (Tarjeta 2)
-        <select id="inRoast">
-          <option value="apollo">Apollo 11 (~145k líneas) vs centrar un div y CORS</option>
-          <option value="mozart">Más commits que obras de Mozart (600+)</option>
-          <option value="telemann">Más prolífico que Telemann (~3,000 obras)</option>
-          <option value="linux">Kernel Linux v0.01 (Linus rechazaría 80%)</option>
-          <option value="techlead">Tech Lead sin tocar el teclado (Prompts)</option>
-          <option value="doom">Reconstruir DOOM 1993 a menos FPS</option>
-        </select>
-      </label>
-      <label class="check-row">
-        <input id="chkAnon" type="checkbox" />
-        <span>Anonimizar Proyecto #1 ("Proyecto Confidencial #1")</span>
-      </label>
-      <label class="check-row">
-        <input id="chkSafe" type="checkbox" />
-        <span>Mostrar guía Zona Segura (WhatsApp / IG)</span>
-      </label>
 
-      <div class="section-title">3. Estética & Formato</div>
-      <div class="row">
-        <label>Tema
-          <select id="inTheme">
-            <option value="ide-noir">IDE Noir (Oscuro)</option>
-            <option value="blueprint-spec">Blueprint Spec (Claro)</option>
-          </select>
-        </label>
-        <label>Paleta (IDE Noir)
-          <select id="inPalette">
-            <option value="lime">Syntax Lime</option>
-            <option value="indigo">Electric Indigo</option>
-            <option value="coral">Rust Coral</option>
-          </select>
-        </label>
-      </div>
-      <div class="pills" id="formatPills">
-        <button class="pill active" data-fmt="9:16">9:16 Stories</button>
-        <button class="pill" data-fmt="4:5">4:5 Carrusel</button>
-        <button class="pill" data-fmt="16:9">16:9 X / LinkedIn</button>
-      </div>
+      <details>
+        <summary>+ Métricas locales / privadas opcionales (si no usas CLI)</summary>
+        <div class="details-body">
+          <div class="row-3">
+            <label>Commits totales<input id="inCommits" type="number" min="0" placeholder="Auto GH" /></label>
+            <label>Prompts 2026<input id="inPrompts" type="number" min="0" placeholder="Opcional" /></label>
+            <label>Líneas LOC<input id="inLoc" type="number" min="0" placeholder="Opcional" /></label>
+          </div>
+          <label>Proyecto Obsesión #1 (si es privado)
+            <input id="inProject" type="text" placeholder="Auto-detectar repo #1 de GitHub" />
+          </label>
+        </div>
+      </details>
+
+      <button id="btnGenerate" class="btn btn-primary">Generar mi Dev Wrapped 2026</button>
+      <div id="setupStatus" class="status"></div>
+
+      <div class="divider">O IMPORTA DATOS EXACTOS DE TU PC</div>
+
+      <button id="btnImport" class="btn">Importar summary.json (Skill / CLI local)</button>
+      <input id="fileJson" class="hidden" type="file" accept=".json" />
+
+      <button id="btnDemo" class="btn btn-ghost">Solo quiero ver un ejemplo demo</button>
     </section>
 
-    <section class="stage">
-      <div class="pills" id="cardPills">
-        <button class="pill active" data-card="0">01 Edad</button>
-        <button class="pill" data-card="1">02 Volumen</button>
-        <button class="pill" data-card="2">03 Obsesión</button>
-        <button class="pill" data-card="3">04 Dream Team</button>
-        <button class="pill" data-card="4">05 Langs/Repos</button>
-        <button class="pill" data-card="5">06 Universo</button>
-        <button class="pill" data-card="6">07 Resumen</button>
+    <!-- PASO 2: RESULTADO CON LAS 7 TARJETAS -->
+    <section id="resultView" class="hidden">
+      <div class="topbar">
+        <div id="resultSummaryBar" class="topbar-info">Listo.</div>
+        <button id="btnBack" class="btn" style="width:auto; padding:8px 14px; font-size:0.82rem;">← Editar datos</button>
       </div>
 
-      <div class="canvas-box">
-        <canvas id="cardCanvas" width="1080" height="1920"></canvas>
-      </div>
+      <div class="result-grid">
+        <aside class="panel">
+          <div class="section-title">Personalizar tarjetas</div>
+          <div class="row">
+            <label>Tema
+              <select id="inTheme">
+                <option value="ide-noir">IDE Noir (Oscuro)</option>
+                <option value="blueprint-spec">Blueprint Spec (Claro)</option>
+              </select>
+            </label>
+            <label>Paleta (IDE Noir)
+              <select id="inPalette">
+                <option value="lime">Syntax Lime</option>
+                <option value="indigo">Electric Indigo</option>
+                <option value="coral">Rust Coral</option>
+              </select>
+            </label>
+          </div>
 
-      <div class="row" style="width:100%;">
-        <button id="btnShare" class="btn btn-primary">Compartir / Guardar esta</button>
-        <button id="btnDownload" class="btn">Descargar esta PNG</button>
+          <div class="section-title">Formato de exportación</div>
+          <div class="pills" id="formatPills">
+            <button class="pill active" data-fmt="9:16">9:16 Stories</button>
+            <button class="pill" data-fmt="4:5">4:5 Carrusel</button>
+            <button class="pill" data-fmt="16:9">16:9 X / LinkedIn</button>
+          </div>
+
+          <label>Frase Comparativa (Tarjeta 2)
+            <select id="inRoast">
+              <option value="auto">Automática según tus métricas</option>
+              <option value="apollo">Apollo 11 (~145k LOC) vs centrar un div</option>
+              <option value="mozart">Más commits que obras de Mozart (600+)</option>
+              <option value="telemann">Más prolífico que Telemann (~3,000)</option>
+              <option value="linux">Kernel Linux v0.01 (Linus rechaza 80%)</option>
+              <option value="techlead">Tech Lead sin tocar el teclado (Prompts)</option>
+              <option value="doom">Reconstruir DOOM 1993 a menos FPS</option>
+              <option value="shakespeare">Menos volumen que Shakespeare, más drama</option>
+            </select>
+          </label>
+
+          <label class="check-row">
+            <input id="chkAnon" type="checkbox" />
+            <span>Anonimizar Proyecto #1 ("Proyecto Confidencial #1")</span>
+          </label>
+          <label class="check-row">
+            <input id="chkSafe" type="checkbox" />
+            <span>Mostrar guía Zona Segura (WhatsApp / IG)</span>
+          </label>
+
+          <div id="exportStatus" class="status"></div>
+        </aside>
+
+        <div class="panel" style="align-items:center;">
+          <div class="pills" id="cardPills" style="justify-content:center;">
+            <button class="pill active" data-card="0">01 Edad</button>
+            <button class="pill" data-card="1">02 Volumen</button>
+            <button class="pill" data-card="2">03 Obsesión</button>
+            <button class="pill" data-card="3">04 Dream Team</button>
+            <button class="pill" data-card="4">05 Langs/Repos</button>
+            <button class="pill" data-card="5">06 Universo</button>
+            <button class="pill" data-card="6">07 Resumen</button>
+          </div>
+
+          <div class="canvas-box">
+            <canvas id="cardCanvas" width="1080" height="1920"></canvas>
+          </div>
+
+          <div class="row" style="width:100%;">
+            <button id="btnShare" class="btn btn-primary">Compartir / Guardar esta</button>
+            <button id="btnDownload" class="btn">Descargar esta PNG</button>
+          </div>
+          <button id="btnExportAll" class="btn btn-outline">Guardar / Compartir las 7 tarjetas juntas</button>
+        </div>
       </div>
-      <button id="btnExportAll" class="btn btn-outline" style="width:100%;">Guardar / Compartir las 7 tarjetas juntas</button>
     </section>
-  </main>
+  </div>
 
   <script>
     const ROASTS = {
-      apollo: "Generaste más líneas de código que la computadora que llevó el Apollo 11 a la Luna (~145k líneas). Ellos alunizaron; tú centraste un div y peleaste con CORS.",
-      mozart: "Hiciste más commits este año que obras compuso Mozart en toda su vida (600+), pero Mozart jamás tuvo que resolver un conflicto de merge un viernes.",
       telemann: "Superaste a Georg Philipp Telemann, el compositor más prolífico de la historia (~3,000 obras) — aunque lo tuyo tuvo menos armonía y más 'fix: ahora sí'.",
+      mozart: "Hiciste más commits este año que obras compuso Mozart en toda su vida (600+), pero Mozart jamás tuvo que resolver un conflicto de merge un viernes.",
+      apollo: "Generaste más líneas de código que la computadora que llevó el Apollo 11 a la Luna (~145k líneas). Ellos alunizaron; tú centraste un div y peleaste con CORS.",
+      doom: "Escribiste suficiente código como para reconstruir el DOOM original de 1993 (~45k líneas) — aunque probablemente tu proyecto corre a menos FPS.",
       linux: "Superaste el tamaño del primer kernel de Linux v0.01 (10,239 líneas) — aunque Linus Torvalds habría rechazado el 80% de tus PRs.",
       techlead: "Enviaste tantos prompts en lenguaje natural que ya calificas oficialmente como Tech Lead sin tocar el teclado.",
-      doom: "Escribiste suficiente código como para reconstruir el DOOM original de 1993 (~45k líneas) — aunque probablemente tu proyecto corre a menos FPS."
+      shakespeare: "Menos volumen que Shakespeare, pero cada commit tuvo más drama, suspenso y giros inesperados que Hamlet.",
+      surgeon: "Pocas líneas públicas, cero relleno: o eres un cirujano senior del código o todo tu trabajo vivió en repos privados."
     };
 
     const DIMS = {
@@ -290,27 +373,380 @@
     };
 
     const ACCENTS = {
-      lime: { primary: "#a3e635", soft: "rgba(163, 230, 53, 0.15)" },
+      lime: { primary: "#a3e635", soft: "rgba(163, 230, 53, 0.14)" },
       indigo: { primary: "#818cf8", soft: "rgba(129, 140, 248, 0.16)" },
       coral: { primary: "#fb7185", soft: "rgba(251, 113, 133, 0.16)" }
     };
+
+    const LANG_SET = new Set([
+      "typescript", "javascript", "python", "rust", "go", "java", "kotlin",
+      "c#", "php", "ruby", "swift", "dart", "c++", "c", "bash", "shell", "sql", "css", "html"
+    ]);
 
     let state = {
       cardIndex: 0,
       format: "9:16",
       theme: "ide-noir",
       palette: "lime",
+      roastMode: "auto",
       showSafe: false,
       anonymize: false,
-      summary: {
+      originalProject: "",
+      summary: null
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("cardCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function setStatus(id, msg, isErr = false) {
+      const el = $(id);
+      el.textContent = msg;
+      el.classList.toggle("error", isErr);
+    }
+
+    function getPal() {
+      if (state.theme === "blueprint-spec") {
+        return {
+          bg: "#f4f6fa", grid: "rgba(30,41,59,0.06)", surface: "#ffffff",
+          surfaceAlt: "#e9eff8", border: "#1e293b", borderSoft: "#cbd5e1",
+          text: "#0f172a", muted: "#475569", accent: "#2563eb",
+          accentSoft: "rgba(37,99,235,0.12)", accentText: "#ffffff"
+        };
+      }
+      const ac = ACCENTS[state.palette] || ACCENTS.lime;
+      return {
+        bg: "#09090b", grid: "rgba(255,255,255,0.04)", surface: "#121217",
+        surfaceAlt: "#1a1a22", border: "#2a2a35", borderSoft: "#23232c",
+        text: "#fafafa", muted: "#a1a1aa", accent: ac.primary,
+        accentSoft: ac.soft, accentText: "#09090b"
+      };
+    }
+
+    // FIX CRÍTICO: limitar siempre el radio a la mitad del ancho/alto
+    function rr(x, y, w, h, r) {
+      if (w <= 0 || h <= 0) return;
+      const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function fillStrokeBox(x, y, w, h, r, fill, stroke, lw = 2) {
+      if (w <= 0 || h <= 0) return;
+      rr(x, y, w, h, r);
+      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+    }
+
+    function fitText(text, maxW) {
+      let str = String(text || "");
+      if (ctx.measureText(str).width <= maxW) return str;
+      while (str.length > 1 && ctx.measureText(str + "…").width > maxW) {
+        str = str.slice(0, -1);
+      }
+      return str + "…";
+    }
+
+    function wrapText(text, x, y, maxW, lineH, align = "left", maxLines = 6) {
+      ctx.textAlign = align;
+      const words = String(text || "").split(" ");
+      let line = "";
+      let cy = y;
+      let count = 0;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? line + " " + words[i] : words[i];
+        if (ctx.measureText(test).width > maxW && line) {
+          ctx.fillText(line, x, cy);
+          line = words[i];
+          cy += lineH;
+          count++;
+          if (count >= maxLines - 1) {
+            const rest = words.slice(i).join(" ");
+            ctx.fillText(fitText(rest, maxW), x, cy);
+            return cy + lineH;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (line) ctx.fillText(line, x, cy);
+      return cy + lineH;
+    }
+
+    function fmtMetric(n) {
+      if (n === null || n === undefined || n === "") return "Solo CLI";
+      return Number(n).toLocaleString("en-US");
+    }
+
+    function pickAutoRoast(vol) {
+      if (vol.commits >= 2500) return ROASTS.telemann;
+      if (vol.loc && vol.loc >= 145000) return ROASTS.apollo;
+      if (vol.commits >= 600) return ROASTS.mozart;
+      if (vol.prompts && vol.prompts >= 1200) return ROASTS.techlead;
+      if (vol.loc && vol.loc >= 45000) return ROASTS.doom;
+      if (vol.loc && vol.loc >= 10000) return ROASTS.linux;
+      if (vol.commits >= 50) return ROASTS.shakespeare;
+      return ROASTS.surgeon;
+    }
+
+    function computeArchetype(dev, vol) {
+      const ide = dev.primaryIde;
+      const agent = (dev.primaryCodingAgent || "").toLowerCase();
+      const tenure = dev.tenureYears || 2;
+      const prompts = Number(vol.prompts) || 0;
+      const hasYolo = (dev.achievements || []).some((a) => a.toLowerCase().includes("yolo"));
+
+      if (hasYolo && vol.commits >= 500) {
+        return {
+          devAge: "NaN",
+          title: "Agente del Caos",
+          tagline: "Insignia YOLO desbloqueada, commits a la madrugada y merges directos a main sin mirar atrás."
+        };
+      }
+      if (ide === "Neovim" || (tenure >= 7 && agent.includes("ninguno"))) {
+        return {
+          devAge: String(Math.min(70, Math.max(55, 53 + tenure * 2))),
+          title: "Leyenda de Terminal",
+          tagline: "Usas Vim, escribes Bash a mano y desconfías de cualquier framework salido después de 2018."
+        };
+      }
+      if (agent.includes("opencode") || agent.includes("claude") || agent.includes("codex") || agent.includes("gemini")) {
+        return {
+          devAge: String(Math.min(48, Math.max(35, 34 + tenure))),
+          title: "El Orquestador",
+          tagline: "No picas piedra línea por línea, pero sí que sabes dirigir agentes y llevar proyectos a producción."
+        };
+      }
+      if (ide === "Cursor" || prompts >= 900) {
+        return {
+          devAge: "21",
+          title: "Vibe Coder Certificado",
+          tagline: "Velocidad absurda con IA, stack de esta semana y cero miedo a hacer deploy un viernes."
+        };
+      }
+      return {
+        devAge: String(Math.min(34, Math.max(25, 24 + tenure))),
+        title: "Arquitecto Todoterreno",
+        tagline: "Lo mismo levantas un backend en Docker que peleas con CSS a medianoche — y todo sale andando."
+      };
+    }
+
+    function normalizeTop5(arr) {
+      const top = arr.filter((x) => x.value > 0).sort((a, b) => b.value - a.value).slice(0, 5);
+      if (!top.length) return [];
+      const sum = top.reduce((a, b) => a + b.value, 0);
+      const res = top.map((x) => ({
+        name: x.name,
+        percent: Math.max(1, Math.round((x.value / sum) * 100)),
+        commits: x.commits || 0
+      }));
+      const diff = 100 - res.reduce((a, b) => a + b.percent, 0);
+      res[0].percent = Math.max(1, res[0].percent + diff);
+      return res;
+    }
+
+    function openResultView(summary, sourceLabel) {
+      state.summary = summary;
+      state.originalProject = summary.obsession.project;
+      state.anonymize = false;
+      state.roastMode = "auto";
+      $("chkAnon").checked = false;
+      $("inRoast").value = "auto";
+      $("resultSummaryBar").innerHTML = sourceLabel;
+      $("setupView").classList.add("hidden");
+      $("resultView").classList.remove("hidden");
+      state.cardIndex = 0;
+      document.querySelectorAll("#cardPills .pill").forEach((p, idx) => p.classList.toggle("active", idx === 0));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function generateFromGitHub() {
+      const user = $("ghUser").value.trim().replace(/^@/, "");
+      if (!user) {
+        setStatus("setupStatus", "Escribe tu usuario de GitHub para generar tu recap.", true);
+        return;
+      }
+
+      const btn = $("btnGenerate");
+      btn.disabled = true;
+      setStatus("setupStatus", `Consultando perfil y repos reales de @${user} en GitHub...`);
+
+      try {
+        const headers = { Accept: "application/vnd.github+json" };
+        const [uRes, rRes] = await Promise.all([
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}`, { headers }),
+          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`, { headers })
+        ]);
+
+        if (uRes.status === 404) throw new Error(`El usuario @${user} no existe en GitHub.`);
+        if (uRes.status === 403) throw new Error("GitHub limitó peticiones temporales desde tu IP. Intenta en 1 minuto o importa summary.json.");
+        if (!uRes.ok) throw new Error(`Error consultando GitHub (${uRes.status}).`);
+
+        const profile = await uRes.json();
+        const allRepos = rRes.ok ? await rRes.json() : [];
+
+        setStatus("setupStatus", "Contando tus commits y PRs públicos de 2026...");
+
+        // Consultas reales de commits y PRs 2026 (tolerantes a rate limit)
+        let ghCommits2026 = null;
+        let ghPrs2026 = 0;
+        try {
+          const [cRes, pRes] = await Promise.all([
+            fetch(`https://api.github.com/search/commits?q=author:${encodeURIComponent(profile.login)}+committer-date:2026-01-01..2026-12-31&per_page=1`, { headers }),
+            fetch(`https://api.github.com/search/issues?q=author:${encodeURIComponent(profile.login)}+type:pr+created:2026-01-01..2026-12-31&per_page=1`, { headers })
+          ]);
+          if (cRes.ok) {
+            const cData = await cRes.json();
+            ghCommits2026 = typeof cData.total_count === "number" ? cData.total_count : null;
+          }
+          if (pRes.ok) {
+            const pData = await pRes.json();
+            ghPrs2026 = typeof pData.total_count === "number" ? pData.total_count : 0;
+          }
+        } catch {
+          // Si search API limita, seguimos con repos reales
+        }
+
+        const nonForks = allRepos.filter((r) => !r.fork);
+        const repos2026 = nonForks.filter((r) => r.pushed_at && r.pushed_at.startsWith("2026"));
+        const activeRepos = repos2026.length ? repos2026 : nonForks;
+
+        const langMap = {};
+        const topicMap = {};
+        const repoWeights = [];
+
+        for (const r of activeRepos) {
+          const weight = Math.max(1, Math.round((r.size || 20) / 10) + (r.stargazers_count || 0) * 5);
+          if (r.language) langMap[r.language] = (langMap[r.language] || 0) + weight;
+          repoWeights.push({ name: r.name, value: weight });
+          if (Array.isArray(r.topics)) {
+            for (const t of r.topics) {
+              if (!LANG_SET.has(t.toLowerCase())) {
+                topicMap[t] = (topicMap[t] || 0) + weight;
+              }
+            }
+          }
+        }
+
+        const topLanguages = normalizeTop5(Object.entries(langMap).map(([name, value]) => ({ name, value })));
+        const topRepos = normalizeTop5(repoWeights);
+
+        const createdYear = new Date(profile.created_at).getUTCFullYear();
+        const tenureYears = Math.max(1, 2026 - createdYear);
+
+        const manualCommits = $("inCommits").value.trim();
+        const manualPrompts = $("inPrompts").value.trim();
+        const manualLoc = $("inLoc").value.trim();
+        const manualProject = $("inProject").value.trim();
+        const manualTech3 = $("inTech3").value.trim();
+
+        const commitsVal = manualCommits !== "" ? Number(manualCommits) : (ghCommits2026 !== null ? ghCommits2026 : activeRepos.length * 12);
+        const promptsVal = manualPrompts !== "" ? Number(manualPrompts) : null;
+        const locVal = manualLoc !== "" ? Number(manualLoc) : null;
+
+        const llm = $("inLlm").value;
+        const agent = $("inAgent").value;
+        const ide = $("inIde").value;
+
+        // Top 3 Tech/Infra (sin lenguajes)
+        let tech3 = manualTech3
+          ? manualTech3.split(",").map((s) => s.trim()).filter(Boolean)
+          : Object.entries(topicMap).sort((a, b) => b[1] - a[1]).map(([k]) => k).slice(0, 3);
+        const fallbackInfra = ["Git & GitHub", "REST APIs", "Cloud / CI"];
+        for (const fb of fallbackInfra) {
+          if (tech3.length < 3 && !tech3.includes(fb)) tech3.push(fb);
+        }
+
+        const achievements = [`Cuenta desde ${createdYear}`, `${profile.public_repos} repos públicos`];
+        if (ghPrs2026 >= 2) achievements.push("Pull Shark");
+        if (repos2026.length >= 3) achievements.push(`${repos2026.length} repos activos 2026`);
+
+        const topRepo1 = manualProject || topRepos[0]?.name || `${profile.login}`;
+        const share1 = topRepos[0]?.percent || 100;
+
+        const dev = {
+          username: profile.login,
+          tenureYears,
+          achievements,
+          primaryIde: ide,
+          favoriteLlm: llm,
+          primaryCodingAgent: agent
+        };
+
+        const vol = {
+          commits: commitsVal,
+          prompts: promptsVal,
+          loc: locVal,
+          roast: ""
+        };
+        vol.roast = pickAutoRoast(vol);
+
+        const universe = [...new Set([
+          llm,
+          agent !== "Ninguno (A mano)" ? agent : null,
+          ide,
+          ...topLanguages.map((l) => l.name),
+          ...tech3,
+          ...Object.keys(topicMap).slice(0, 10)
+        ])].filter(Boolean);
+
+        const summary = {
+          year: 2026,
+          branding: {
+            left: "Andersson Beltre × Hard Devs",
+            right: "github.com/AnderssonBeltreMorillo/dev-wrapped"
+          },
+          developer: dev,
+          devAge: computeArchetype(dev, vol),
+          volume: vol,
+          obsession: {
+            project: topRepo1,
+            commits: Math.max(1, Math.round((commitsVal * share1) / 100)),
+            prompts: promptsVal !== null ? Math.round((promptsVal * share1) / 100) : null,
+            loc: locVal !== null ? Math.round((locVal * share1) / 100) : null,
+            peakMonth: repos2026.length ? "2026" : "Reciente",
+            sharePercent: share1
+          },
+          dreamTeam: [
+            { role: "LLM #1", name: llm, tag: "Arquitectura & Consultas" },
+            { role: "Agente #1", name: agent, tag: "Código & Terminal" },
+            { role: "Tech #1", name: tech3[0], tag: "Stack Principal" },
+            { role: "Tech #2", name: tech3[1], tag: "Infraestructura" },
+            { role: "Tech #3", name: tech3[2], tag: "Flujo Diario" }
+          ],
+          topLanguages: topLanguages.length ? topLanguages : [{ name: "Sin código público", percent: 100 }],
+          topRepos: topRepos.length ? topRepos : [{ name: topRepo1, percent: 100, commits: commitsVal }],
+          techUniverse: universe
+        };
+
+        setStatus("setupStatus", "");
+        openResultView(
+          summary,
+          `Datos reales de <strong>@${profile.login}</strong> · ${repos2026.length} repos activos en 2026 · ${commitsVal} commits`
+        );
+      } catch (err) {
+        setStatus("setupStatus", err.message, true);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function loadDemo() {
+      const demo = {
         year: 2026,
         branding: {
           left: "Andersson Beltre × Hard Devs",
           right: "github.com/AnderssonBeltreMorillo/dev-wrapped"
         },
         developer: {
-          username: "AnderssonBeltreMorillo",
-          tenureYears: 4,
+          username: "hard-dev-demo",
+          tenureYears: 5,
           achievements: ["Pull Shark", "Quickdraw", "YOLO"],
           primaryIde: "VS Code",
           favoriteLlm: "Gemini",
@@ -329,9 +765,9 @@
         },
         obsession: {
           project: "dev-wrapped",
-          commits: 340,
-          prompts: 590,
-          loc: 61200,
+          commits: 354,
+          prompts: 596,
+          loc: 64000,
           peakMonth: "Noviembre",
           sharePercent: 42
         },
@@ -350,180 +786,89 @@
           { name: "Bash", percent: 6 }
         ],
         topRepos: [
-          { name: "dev-wrapped", percent: 42, commits: 340 },
-          { name: "hard-devs-portal", percent: 24, commits: 195 },
-          { name: "ai-video-skill", percent: 16, commits: 132 },
-          { name: "api-core", percent: 11, commits: 94 },
-          { name: "dotfiles", percent: 7, commits: 58 }
+          { name: "dev-wrapped", percent: 42, commits: 354 },
+          { name: "hard-devs-portal", percent: 24, commits: 202 },
+          { name: "ai-video-skill", percent: 16, commits: 135 },
+          { name: "api-core", percent: 11, commits: 92 },
+          { name: "dotfiles", percent: 7, commits: 59 }
         ],
         techUniverse: [
-          "Gemini", "OpenCode", "Codex", "TypeScript", "Node.js", "Next.js",
-          "React", "Docker", "PostgreSQL", "Supabase", "Tailwind CSS", "Git",
-          "GitHub Actions", "Cloudflare", "Playwright", "Linux"
+          "Gemini", "OpenCode", "VS Code", "TypeScript", "Node.js", "Next.js",
+          "React", "Docker", "PostgreSQL", "Supabase", "Tailwind CSS", "GitHub Actions",
+          "Cloudflare", "Playwright", "Linux"
         ]
-      }
-    };
-
-    const $ = (id) => document.getElementById(id);
-    const canvas = $("cardCanvas");
-    const ctx = canvas.getContext("2d");
-
-    function getPal() {
-      if (state.theme === "blueprint-spec") {
-        return {
-          light: true, bg: "#f4f6fa", grid: "rgba(30,41,59,0.06)", surface: "#ffffff",
-          surfaceAlt: "#e9eff8", border: "#1e293b", borderSoft: "#cbd5e1",
-          text: "#0f172a", muted: "#475569", accent: "#2563eb",
-          accentSoft: "rgba(37,99,235,0.12)", accentText: "#ffffff"
-        };
-      }
-      const ac = ACCENTS[state.palette] || ACCENTS.lime;
-      return {
-        light: false, bg: "#09090b", grid: "rgba(255,255,255,0.04)", surface: "#121217",
-        surfaceAlt: "#1a1a22", border: "#2a2a35", borderSoft: "#23232c",
-        text: "#fafafa", muted: "#a1a1aa", accent: ac.primary,
-        accentSoft: ac.soft, accentText: "#09090b"
       };
+      openResultView(demo, "Vista <strong>DEMO</strong> — Toca '← Editar datos' para generar con tu GitHub real");
     }
 
-    function rr(x, y, w, h, r) {
-      ctx.beginPath();
-      ctx.moveTo(x + r, y);
-      ctx.arcTo(x + w, y, x + w, y + h, r);
-      ctx.arcTo(x + w, y + h, x, y + h, r);
-      ctx.arcTo(x, y + h, x, y, r);
-      ctx.arcTo(x, y, x + w, y, r);
-      ctx.closePath();
-    }
-
-    function fillStrokeBox(x, y, w, h, r, fill, stroke, lw = 2) {
-      rr(x, y, w, h, r);
-      if (fill) { ctx.fillStyle = fill; ctx.fill(); }
-      if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
-    }
-
-    function wrapText(text, x, y, maxW, lineH, align = "left") {
-      ctx.textAlign = align;
-      const words = String(text || "").split(" ");
-      let line = "";
-      let cy = y;
-      for (let i = 0; i < words.length; i++) {
-        const test = line ? line + " " + words[i] : words[i];
-        if (ctx.measureText(test).width > maxW && line) {
-          ctx.fillText(line, x, cy);
-          line = words[i];
-          cy += lineH;
-        } else {
-          line = test;
+    function importSummaryFile(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!data.developer || !data.volume) throw new Error("Formato inválido");
+          openResultView(
+            data,
+            `Importado <strong>summary.json</strong> de @${data.developer.username} (100% local en memoria)`
+          );
+        } catch {
+          setStatus("setupStatus", "El archivo seleccionado no es un summary.json válido.", true);
         }
-      }
-      if (line) ctx.fillText(line, x, cy);
-      return cy + lineH;
-    }
-
-    function fmt(n) { return Number(n || 0).toLocaleString("en-US"); }
-
-    function recalcArchetype() {
-      const s = state.summary;
-      const ide = s.developer.primaryIde;
-      const agent = s.developer.primaryCodingAgent.toLowerCase();
-      const prompts = Number(s.volume.prompts) || 0;
-      const tenure = Number(s.developer.tenureYears) || 3;
-
-      if (ide === "Neovim") {
-        s.devAge = {
-          devAge: String(Math.min(70, 56 + tenure * 2)),
-          title: "Leyenda de Terminal",
-          tagline: "Usas Vim, escribes Bash a mano y desconfías de cualquier framework salido después de 2018."
-        };
-      } else if (agent.includes("opencode") || agent.includes("claude") || agent.includes("codex")) {
-        s.devAge = {
-          devAge: String(Math.min(48, 35 + tenure)),
-          title: "El Orquestador",
-          tagline: "No picas piedra línea por línea, pero sí que sabes dirigir agentes y llevar proyectos a producción."
-        };
-      } else if (prompts >= 900 || ide === "Cursor") {
-        s.devAge = {
-          devAge: "21",
-          title: "Vibe Coder Certificado",
-          tagline: "80% código generado con IA, stack de esta semana, velocidad absurda y cero miedo a hacer deploy un viernes."
-        };
-      } else {
-        s.devAge = {
-          devAge: String(26 + tenure),
-          title: "Arquitecto Todoterreno",
-          tagline: "Lo mismo levantas un backend en Docker que peleas con CSS a medianoche — y todo sale andando."
-        };
-      }
-    }
-
-    function syncFromInputs() {
-      const s = state.summary;
-      s.developer.username = $("ghUser").value.trim() || "developer";
-      s.volume.commits = Number($("inCommits").value) || 0;
-      s.volume.prompts = Number($("inPrompts").value) || 0;
-      s.volume.loc = Number($("inLoc").value) || 0;
-      s.developer.favoriteLlm = $("inLlm").value.trim() || "Gemini";
-      s.developer.primaryCodingAgent = $("inAgent").value.trim() || "OpenCode";
-      s.developer.primaryIde = $("inIde").value;
-      const proj = $("inProject").value.trim() || "dev-wrapped";
-      s.obsession.project = state.anonymize ? "Proyecto Confidencial #1" : proj;
-      s.obsession.commits = Math.max(1, Math.round(s.volume.commits * (s.obsession.sharePercent / 100)));
-      s.obsession.prompts = Math.round(s.volume.prompts * (s.obsession.sharePercent / 100));
-      s.obsession.loc = Math.round(s.volume.loc * (s.obsession.sharePercent / 100));
-      s.dreamTeam[0].name = s.developer.favoriteLlm;
-      s.dreamTeam[1].name = s.developer.primaryCodingAgent;
-      if (s.topRepos[0]) s.topRepos[0].name = s.obsession.project;
-      s.volume.roast = ROASTS[$("inRoast").value] || ROASTS.apollo;
-      recalcArchetype();
-      render();
+      };
+      reader.readAsText(file);
     }
 
     function drawShell(dim, pal, tag) {
       const { w, h, safeBottom } = dim;
       const isWide = w > h;
       const padX = isWide ? 56 : 70;
-      const padTop = isWide ? 42 : 76;
+      const padTop = isWide ? 40 : 74;
 
+      ctx.save();
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, w, h);
 
+      // Cuadrícula técnica sutil
       ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
-      const step = 48;
-      for (let x = 0; x < w; x += step) {
+      for (let x = 0; x < w; x += 48) {
         ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
       }
-      for (let y = 0; y < h; y += step) {
+      for (let y = 0; y < h; y += 48) {
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
+      // Barra superior y halo radial suave
       ctx.fillStyle = pal.accent;
       ctx.fillRect(0, 0, w, 10);
-      const grad = ctx.createRadialGradient(w * 0.85, h * 0.1, 10, w * 0.85, h * 0.1, w * 0.55);
+      const grad = ctx.createRadialGradient(w * 0.85, h * 0.08, 10, w * 0.85, h * 0.08, w * 0.55);
       grad.addColorStop(0, pal.accentSoft);
       grad.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      ctx.font = `700 ${isWide ? 18 : 22}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      const tagW = ctx.measureText(tag).width + 38;
-      fillStrokeBox(padX, padTop, tagW, isWide ? 40 : 48, 999, pal.accentSoft, pal.accent, 1.5);
+      // Etiqueta superior izquierda (radio seguro)
+      ctx.font = `700 ${isWide ? 17 : 21}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      const tagH = isWide ? 38 : 46;
+      const tagW = Math.min(ctx.measureText(tag).width + 36, w * 0.58);
+      fillStrokeBox(padX, padTop, tagW, tagH, tagH / 2, pal.accentSoft, pal.accent, 1.5);
       ctx.fillStyle = pal.accent;
       ctx.textAlign = "left";
       ctx.textBaseline = "middle";
-      ctx.fillText(tag, padX + 19, padTop + (isWide ? 20 : 24));
+      ctx.fillText(fitText(tag, tagW - 24), padX + 18, padTop + tagH / 2);
 
+      // Usuario derecha
       ctx.fillStyle = pal.muted;
       ctx.textAlign = "right";
-      ctx.fillText(`@${state.summary.developer.username} · 2026`, w - padX, padTop + (isWide ? 20 : 24));
+      ctx.fillText(fitText(`@${state.summary.developer.username} · 2026`, w * 0.36), w - padX, padTop + tagH / 2);
 
+      // Pie de página fijo
       const footerY = h - safeBottom;
       ctx.strokeStyle = pal.borderSoft;
       ctx.lineWidth = 1.5;
       ctx.beginPath();
-      ctx.moveTo(padX, footerY - (isWide ? 28 : 42));
-      ctx.lineTo(w - padX, footerY - (isWide ? 28 : 42));
+      ctx.moveTo(padX, footerY - (isWide ? 26 : 38));
+      ctx.lineTo(w - padX, footerY - (isWide ? 26 : 38));
       ctx.stroke();
 
       ctx.font = `700 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
@@ -531,7 +876,7 @@
       ctx.textAlign = "left";
       ctx.fillText(state.summary.branding.left, padX, footerY);
 
-      ctx.font = `600 ${isWide ? 15 : 19}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.font = `600 ${isWide ? 15 : 18}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       ctx.fillStyle = pal.accent;
       ctx.textAlign = "right";
       ctx.fillText(state.summary.branding.right, w - padX, footerY);
@@ -544,168 +889,173 @@
         ctx.textAlign = "center";
         ctx.fillText("ZONA SEGURA WHATSAPP / IG (TEXTO DEL ESTADO)", w / 2, h - 70);
       }
+      ctx.restore();
 
-      return { padX, topY: padTop + (isWide ? 68 : 110), bottomY: footerY - (isWide ? 52 : 76), contentW: w - padX * 2, isWide };
+      return { padX, topY: padTop + (isWide ? 64 : 104), bottomY: footerY - (isWide ? 48 : 70), contentW: w - padX * 2, isWide };
     }
 
     function render() {
+      if (!state.summary) return;
       const dim = DIMS[state.format];
       canvas.width = dim.w;
       canvas.height = dim.h;
       const pal = getPal();
       const s = state.summary;
       const idx = state.cardIndex;
+      const activeProject = state.anonymize ? "Proyecto Confidencial #1" : state.originalProject;
+      const activeRoast = state.roastMode === "auto" ? s.volume.roast : (ROASTS[state.roastMode] || s.volume.roast);
 
       if (idx === 0) {
         const box = drawShell(dim, pal, "01 / EDAD DE DEVELOPER");
         const midY = (box.topY + box.bottomY) / 2;
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.font = `700 ${box.isWide ? 22 : 30}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 20 : 28}px ui-monospace, monospace`;
         ctx.fillStyle = pal.muted;
-        ctx.fillText("TU EDAD DE INGENIERÍA", dim.w / 2, box.isWide ? box.topY + 42 : midY - 370);
+        ctx.fillText("TU EDAD DE INGENIERÍA", dim.w / 2, box.isWide ? box.topY + 34 : midY - 360);
 
-        ctx.font = `800 ${box.isWide ? 150 : 270}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 148 : 260}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(s.devAge.devAge, dim.w / 2, box.isWide ? box.topY + 155 : midY - 170);
+        ctx.fillText(String(s.devAge.devAge), dim.w / 2, box.isWide ? box.topY + 146 : midY - 170);
 
-        const cardH = box.isWide ? 210 : 410;
-        const cardY = box.isWide ? box.bottomY - cardH : midY + 40;
-        fillStrokeBox(box.padX, cardY, box.contentW, cardH, 26, pal.surface, pal.border, 2);
+        const cardH = box.isWide ? 208 : 400;
+        const cardY = box.isWide ? box.bottomY - cardH : midY + 36;
+        fillStrokeBox(box.padX, cardY, box.contentW, cardH, 24, pal.surface, pal.border, 2);
 
-        ctx.font = `800 ${box.isWide ? 34 : 50}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 34 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
         ctx.textAlign = "left";
-        ctx.fillText(s.devAge.title, box.padX + 42, cardY + (box.isWide ? 52 : 78));
+        ctx.fillText(fitText(s.devAge.title, box.contentW - 84), box.padX + 42, cardY + (box.isWide ? 50 : 76));
 
-        ctx.font = `400 ${box.isWide ? 21 : 30}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `400 ${box.isWide ? 20 : 29}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.muted;
-        wrapText(s.devAge.tagline, box.padX + 42, cardY + (box.isWide ? 98 : 148), box.contentW - 84, box.isWide ? 30 : 42);
+        wrapText(s.devAge.tagline, box.padX + 42, cardY + (box.isWide ? 94 : 144), box.contentW - 84, box.isWide ? 28 : 42, "left", 3);
 
         let bx = box.padX + 42;
-        const by = cardY + cardH - (box.isWide ? 56 : 84);
-        ctx.font = `600 ${box.isWide ? 15 : 21}px ui-monospace, monospace`;
-        for (const b of s.developer.achievements.slice(0, 4)) {
+        const by = cardY + cardH - (box.isWide ? 54 : 84);
+        const bh = box.isWide ? 34 : 46;
+        ctx.font = `600 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+        for (const b of (s.developer.achievements || []).slice(0, 4)) {
           const txt = `★ ${b}`;
           const bw = ctx.measureText(txt).width + 28;
           if (bx + bw > box.padX + box.contentW - 30) break;
-          fillStrokeBox(bx, by, bw, box.isWide ? 34 : 46, 10, pal.surfaceAlt, pal.border, 1.5);
+          fillStrokeBox(bx, by, bw, bh, 10, pal.surfaceAlt, pal.border, 1.5);
           ctx.fillStyle = pal.text;
-          ctx.fillText(txt, bx + 14, by + (box.isWide ? 17 : 23));
+          ctx.fillText(txt, bx + 14, by + bh / 2);
           bx += bw + 12;
         }
       } else if (idx === 1) {
         const box = drawShell(dim, pal, "02 / EL VOLUMEN DEL AÑO");
-        let y = box.topY + (box.isWide ? 20 : 80);
+        const y = box.topY + (box.isWide ? 14 : 74);
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.font = `700 ${box.isWide ? 18 : 26}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 18 : 25}px ui-monospace, monospace`;
         ctx.fillStyle = pal.muted;
-        ctx.fillText("COMMITS VERIFICADOS EN 2026", box.padX, y);
+        ctx.fillText("COMMITS EN 2026", box.padX, y);
 
-        ctx.font = `800 ${box.isWide ? 110 : 185}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 108 : 180}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(fmt(s.volume.commits), box.padX, y + (box.isWide ? 26 : 38));
+        ctx.fillText(fmtMetric(s.volume.commits), box.padX, y + (box.isWide ? 26 : 38));
 
-        const subY = y + (box.isWide ? 155 : 275);
+        const subY = y + (box.isWide ? 150 : 268);
         const gap = 22;
         const colW = (box.contentW - gap) / 2;
-        const colH = box.isWide ? 115 : 195;
+        const colH = box.isWide ? 112 : 190;
 
         [
-          ["PROMPTS ENVIADOS", fmt(s.volume.prompts)],
-          ["LÍNEAS DE CÓDIGO (LOC)", fmt(s.volume.loc)]
+          ["PROMPTS ENVIADOS", fmtMetric(s.volume.prompts)],
+          ["LÍNEAS DE CÓDIGO (LOC)", fmtMetric(s.volume.loc)]
         ].forEach(([label, val], i) => {
           const cx = box.padX + i * (colW + gap);
           fillStrokeBox(cx, subY, colW, colH, 22, pal.surface, pal.border, 2);
-          ctx.font = `600 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
+          ctx.font = `600 ${box.isWide ? 14 : 21}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
           ctx.fillText(label, cx + 28, subY + (box.isWide ? 22 : 34));
-          ctx.font = `800 ${box.isWide ? 42 : 68}px -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.fillStyle = pal.text;
-          ctx.fillText(val, cx + 28, subY + (box.isWide ? 54 : 88));
+          ctx.font = `800 ${val === "Solo CLI" ? (box.isWide ? 32 : 46) : (box.isWide ? 42 : 64)}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = val === "Solo CLI" ? pal.muted : pal.text;
+          ctx.fillText(fitText(val, colW - 56), cx + 28, subY + (box.isWide ? 54 : 88));
         });
 
-        const roastY = subY + colH + (box.isWide ? 20 : 42);
-        const roastH = box.bottomY - roastY - (box.isWide ? 6 : 60);
-        fillStrokeBox(box.padX, roastY, box.contentW, Math.min(roastH, box.isWide ? 140 : 320), 22, pal.accentSoft, pal.accent, 2);
-        ctx.font = `700 ${box.isWide ? 22 : 32}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const roastY = subY + colH + (box.isWide ? 18 : 40);
+        const roastH = Math.min(box.bottomY - roastY - (box.isWide ? 6 : 60), box.isWide ? 142 : 320);
+        fillStrokeBox(box.padX, roastY, box.contentW, roastH, 22, pal.accentSoft, pal.accent, 2);
+        ctx.font = `700 ${box.isWide ? 21 : 31}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
-        wrapText(`"${s.volume.roast}"`, box.padX + 34, roastY + (box.isWide ? 26 : 48), box.contentW - 68, box.isWide ? 32 : 46);
+        wrapText(`"${activeRoast}"`, box.padX + 34, roastY + (box.isWide ? 24 : 46), box.contentW - 68, box.isWide ? 30 : 45, "left", 5);
       } else if (idx === 2) {
         const box = drawShell(dim, pal, "03 / TU OBSESIÓN DEL AÑO");
-        const recY = box.topY + (box.isWide ? 10 : 70);
-        const recH = box.bottomY - recY - (box.isWide ? 10 : 90);
+        const recY = box.topY + (box.isWide ? 8 : 66);
+        const recH = box.bottomY - recY - (box.isWide ? 8 : 84);
         fillStrokeBox(box.padX, recY, box.contentW, recH, 28, pal.surface, pal.border, 2);
 
         const ix = box.padX + 46;
         const iw = box.contentW - 92;
         ctx.textBaseline = "top";
         ctx.textAlign = "left";
-        ctx.font = `700 ${box.isWide ? 16 : 22}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
         ctx.fillStyle = pal.muted;
         ctx.fillText("RECEIPT // PROYECTO #1 MÁS TRABAJADO", ix, recY + (box.isWide ? 24 : 46));
 
-        ctx.font = `800 ${box.isWide ? 46 : 72}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 44 : 68}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(s.obsession.project, ix, recY + (box.isWide ? 58 : 96));
+        ctx.fillText(fitText(activeProject, iw), ix, recY + (box.isWide ? 56 : 94));
 
         const rows = [
-          ["COMMITS EN 2026", fmt(s.obsession.commits)],
-          ["PROMPTS INVERTIDOS", fmt(s.obsession.prompts)],
-          ["LÍNEAS GENERADAS / LOC", fmt(s.obsession.loc)],
-          ["MES PICO DE ACTIVIDAD", s.obsession.peakMonth.toUpperCase()],
+          ["COMMITS EN 2026", fmtMetric(s.obsession.commits)],
+          ["PROMPTS INVERTIDOS", fmtMetric(s.obsession.prompts)],
+          ["LÍNEAS GENERADAS / LOC", fmtMetric(s.obsession.loc)],
+          ["PERÍODO PICO", String(s.obsession.peakMonth || "2026").toUpperCase()],
           ["PESO EN TU AÑO", `${s.obsession.sharePercent}%`]
         ];
-        let ry = recY + (box.isWide ? 136 : 230);
+        let ry = recY + (box.isWide ? 132 : 226);
         const stepY = box.isWide ? 42 : 76;
-        ctx.font = `600 ${box.isWide ? 20 : 28}px ui-monospace, monospace`;
+        ctx.font = `600 ${box.isWide ? 19 : 27}px ui-monospace, monospace`;
         for (const [k, v] of rows) {
           ctx.fillStyle = pal.muted;
           ctx.textAlign = "left";
           ctx.fillText(k, ix, ry);
-          ctx.fillStyle = pal.text;
+          ctx.fillStyle = v === "Solo CLI" ? pal.muted : pal.text;
           ctx.textAlign = "right";
           ctx.fillText(v, ix + iw, ry);
           ry += stepY;
         }
 
-        const barY = recY + recH - (box.isWide ? 72 : 120);
+        const barY = recY + recH - (box.isWide ? 70 : 118);
         const bars = [4, 11, 3, 7, 13, 4, 6, 12, 3, 9, 5, 14, 4, 8, 3, 7, 12, 4, 9, 6, 13, 3, 8, 5, 11, 4, 7, 10, 3, 9];
         let bx = ix;
         ctx.fillStyle = pal.text;
         for (let i = 0; i < bars.length; i++) {
           const bw = bars[i] * (box.isWide ? 1.5 : 1.35);
           if (bx + bw > ix + iw) break;
-          ctx.fillRect(bx, barY, bw, box.isWide ? 44 : 70);
+          ctx.fillRect(bx, barY, bw, box.isWide ? 42 : 68);
           bx += bw + (box.isWide ? 12 : 11);
         }
       } else if (idx === 3) {
         const box = drawShell(dim, pal, "04 / EL DREAM TEAM (IA + TECH)");
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        ctx.font = `800 ${box.isWide ? 28 : 44}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        ctx.font = `800 ${box.isWide ? 28 : 42}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
-        ctx.fillText("Tu alineación titular (sin lenguajes)", box.padX, box.topY + (box.isWide ? 4 : 30));
+        ctx.fillText("Tu alineación titular (sin lenguajes)", box.padX, box.topY + (box.isWide ? 4 : 26));
 
-        const startY = box.topY + (box.isWide ? 56 : 125);
+        const startY = box.topY + (box.isWide ? 54 : 118);
         const gap = 20;
-        const h1 = box.isWide ? 175 : 360;
-        const h2 = box.isWide ? 165 : 330;
+        const h1 = box.isWide ? 172 : 350;
+        const h2 = box.isWide ? 162 : 320;
 
         const w1 = (box.contentW - gap) / 2;
         s.dreamTeam.slice(0, 2).forEach((item, i) => {
           const cx = box.padX + i * (w1 + gap);
           fillStrokeBox(cx, startY, w1, h1, 24, pal.accentSoft, pal.accent, 2.5);
-          ctx.font = `700 ${box.isWide ? 16 : 22}px ui-monospace, monospace`;
+          ctx.font = `700 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
           ctx.fillStyle = pal.accent;
-          ctx.fillText(item.role, cx + 28, startY + 28);
-          ctx.font = `800 ${box.isWide ? 36 : 52}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillText(item.role, cx + 28, startY + 26);
+          ctx.font = `800 ${box.isWide ? 34 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
           ctx.fillStyle = pal.text;
-          ctx.fillText(item.name, cx + 28, startY + (box.isWide ? 68 : 135));
-          ctx.font = `500 ${box.isWide ? 15 : 22}px ui-monospace, monospace`;
+          ctx.fillText(fitText(item.name, w1 - 56), cx + 28, startY + (box.isWide ? 66 : 132));
+          ctx.font = `500 ${box.isWide ? 14 : 21}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(item.tag, cx + 28, startY + h1 - (box.isWide ? 36 : 54));
+          ctx.fillText(fitText(item.tag, w1 - 56), cx + 28, startY + h1 - (box.isWide ? 36 : 52));
         });
 
         const y2 = startY + h1 + gap;
@@ -713,24 +1063,26 @@
         s.dreamTeam.slice(2, 5).forEach((item, i) => {
           const cx = box.padX + i * (w2 + gap);
           fillStrokeBox(cx, y2, w2, h2, 22, pal.surface, pal.border, 2);
-          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+          ctx.font = `700 ${box.isWide ? 14 : 19}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(item.role, cx + 24, y2 + 26);
-          ctx.font = `800 ${box.isWide ? 28 : 38}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillText(item.role, cx + 24, y2 + 24);
+          ctx.font = `800 ${box.isWide ? 26 : 36}px -apple-system, BlinkMacSystemFont, sans-serif`;
           ctx.fillStyle = pal.text;
-          ctx.fillText(item.name, cx + 24, y2 + (box.isWide ? 64 : 125));
-          ctx.font = `500 ${box.isWide ? 13 : 19}px ui-monospace, monospace`;
+          ctx.fillText(fitText(item.name, w2 - 48), cx + 24, y2 + (box.isWide ? 62 : 122));
+          ctx.font = `500 ${box.isWide ? 13 : 18}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(item.tag, cx + 24, y2 + h2 - (box.isWide ? 34 : 50));
+          ctx.fillText(fitText(item.tag, w2 - 48), cx + 24, y2 + h2 - (box.isWide ? 34 : 48));
         });
       } else if (idx === 4) {
         const box = drawShell(dim, pal, "05 / LENGUAJES & REPOS (BASE 100%)");
         const gap = 24;
+        const reposView = s.topRepos.map((r, i) => (i === 0 ? { ...r, name: activeProject } : r));
+
         const drawList = (x, y, w, h, title, badge, items) => {
           fillStrokeBox(x, y, w, h, 24, pal.surface, pal.border, 2);
           ctx.textBaseline = "top";
           ctx.textAlign = "left";
-          ctx.font = `800 ${box.isWide ? 24 : 34}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.font = `800 ${box.isWide ? 23 : 33}px -apple-system, BlinkMacSystemFont, sans-serif`;
           ctx.fillStyle = pal.text;
           ctx.fillText(title, x + 32, y + (box.isWide ? 22 : 34));
 
@@ -741,22 +1093,23 @@
 
           const startRow = y + (box.isWide ? 74 : 108);
           const rowStep = (h - (box.isWide ? 90 : 132)) / 5;
+          const barH = box.isWide ? 10 : 14;
           items.slice(0, 5).forEach((it, i) => {
             const ry = startRow + i * rowStep;
-            ctx.font = `${i === 0 ? 800 : 500} ${box.isWide ? 19 : 26}px -apple-system, BlinkMacSystemFont, sans-serif`;
+            ctx.font = `${i === 0 ? 800 : 500} ${box.isWide ? 18 : 25}px -apple-system, BlinkMacSystemFont, sans-serif`;
             ctx.textAlign = "left";
             ctx.fillStyle = i === 0 ? pal.accent : pal.text;
-            ctx.fillText(`${i + 1}. ${it.name}`, x + 32, ry);
+            ctx.fillText(fitText(`${i + 1}. ${it.name}`, w - 150), x + 32, ry);
 
-            ctx.font = `700 ${box.isWide ? 18 : 24}px ui-monospace, monospace`;
+            ctx.font = `700 ${box.isWide ? 17 : 23}px ui-monospace, monospace`;
             ctx.textAlign = "right";
             ctx.fillStyle = pal.muted;
             ctx.fillText(`${it.percent}%`, x + w - 32, ry);
 
             const barY = ry + (box.isWide ? 30 : 40);
             const barW = w - 64;
-            fillStrokeBox(x + 32, barY, barW, box.isWide ? 10 : 14, 999, pal.surfaceAlt, null);
-            fillStrokeBox(x + 32, barY, Math.max(16, (barW * it.percent) / 100), box.isWide ? 10 : 14, 999, i === 0 ? pal.accent : pal.muted, null);
+            fillStrokeBox(x + 32, barY, barW, barH, barH / 2, pal.surfaceAlt, null);
+            fillStrokeBox(x + 32, barY, Math.max(barH, (barW * it.percent) / 100), barH, barH / 2, i === 0 ? pal.accent : pal.muted, null);
           });
         };
 
@@ -764,42 +1117,52 @@
           const cw = (box.contentW - gap) / 2;
           const ch = box.bottomY - box.topY - 12;
           drawList(box.padX, box.topY + 6, cw, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages);
-          drawList(box.padX + cw + gap, box.topY + 6, cw, ch, "Top 5 Repos", "100% actividad", s.topRepos);
+          drawList(box.padX + cw + gap, box.topY + 6, cw, ch, "Top 5 Repos", "100% actividad", reposView);
         } else {
-          const ch = (box.bottomY - box.topY - gap - 40) / 2;
-          drawList(box.padX, box.topY + 20, box.contentW, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages);
-          drawList(box.padX, box.topY + 20 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% actividad", s.topRepos);
+          const ch = (box.bottomY - box.topY - gap - 36) / 2;
+          drawList(box.padX, box.topY + 18, box.contentW, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages);
+          drawList(box.padX, box.topY + 18 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% actividad", reposView);
         }
       } else if (idx === 5) {
         const box = drawShell(dim, pal, "06 / TU UNIVERSO TECH");
         ctx.textAlign = "left";
         ctx.textBaseline = "top";
-        const hy = box.topY + (box.isWide ? 10 : 60);
-        ctx.font = `800 ${box.isWide ? 82 : 140}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const hy = box.topY + (box.isWide ? 8 : 54);
+        ctx.font = `800 ${box.isWide ? 80 : 136}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.accent;
-        ctx.fillText(String(s.techUniverse.length), box.padX, hy);
+        const countStr = String(s.techUniverse.length);
+        ctx.fillText(countStr, box.padX, hy);
 
-        ctx.font = `800 ${box.isWide ? 32 : 48}px -apple-system, BlinkMacSystemFont, sans-serif`;
+        const numW = ctx.measureText(countStr).width;
+        ctx.font = `800 ${box.isWide ? 30 : 46}px -apple-system, BlinkMacSystemFont, sans-serif`;
         ctx.fillStyle = pal.text;
-        wrapText("tecnologías tocadas en 2026", box.padX + (box.isWide ? 130 : 210), hy + (box.isWide ? 14 : 26), box.contentW - 220, box.isWide ? 38 : 56);
+        wrapText("tecnologías en tu órbita 2026", box.padX + numW + 26, hy + (box.isWide ? 14 : 24), box.contentW - numW - 26, box.isWide ? 36 : 54, "left", 2);
 
         let px = box.padX;
-        let py = hy + (box.isWide ? 115 : 220);
+        let py = hy + (box.isWide ? 112 : 210);
         const ph = box.isWide ? 50 : 72;
-        ctx.font = `700 ${box.isWide ? 19 : 28}px ui-monospace, monospace`;
+        ctx.font = `700 ${box.isWide ? 18 : 26}px ui-monospace, monospace`;
         ctx.textBaseline = "middle";
+
         s.techUniverse.forEach((tech, i) => {
-          const tw = ctx.measureText(tech).width + (box.isWide ? 42 : 58);
+          const tw = Math.min(ctx.measureText(tech).width + (box.isWide ? 56 : 74), box.contentW);
           if (px + tw > box.padX + box.contentW) {
             px = box.padX;
             py += ph + (box.isWide ? 14 : 20);
           }
           if (py + ph > box.bottomY) return;
           const hot = i < 3;
-          fillStrokeBox(px, py, tw, ph, 999, hot ? pal.accentSoft : pal.surface, hot ? pal.accent : pal.border, 2);
+          fillStrokeBox(px, py, tw, ph, ph / 2, hot ? pal.accentSoft : pal.surface, hot ? pal.accent : pal.border, 2);
+
+          // Punto indicador tech
+          ctx.beginPath();
+          ctx.arc(px + (box.isWide ? 22 : 30), py + ph / 2, box.isWide ? 5 : 7, 0, Math.PI * 2);
+          ctx.fillStyle = hot ? pal.accent : pal.muted;
+          ctx.fill();
+
           ctx.fillStyle = hot ? pal.accent : pal.text;
-          ctx.textAlign = "center";
-          ctx.fillText(tech, px + tw / 2, py + ph / 2);
+          ctx.textAlign = "left";
+          ctx.fillText(fitText(tech, tw - 48), px + (box.isWide ? 36 : 48), py + ph / 2);
           px += tw + (box.isWide ? 12 : 18);
         });
       } else {
@@ -810,17 +1173,17 @@
           fillStrokeBox(x, y, w, h, 20, hi ? pal.accentSoft : pal.surface, hi ? pal.accent : pal.border, 2);
           ctx.textAlign = "left";
           ctx.textBaseline = "top";
-          ctx.font = `700 ${box.isWide ? 14 : 20}px ui-monospace, monospace`;
+          ctx.font = `700 ${box.isWide ? 13 : 19}px ui-monospace, monospace`;
           ctx.fillStyle = pal.muted;
-          ctx.fillText(label, x + 26, y + (box.isWide ? 16 : 26));
-          ctx.font = `800 ${box.isWide ? 28 : 42}px -apple-system, BlinkMacSystemFont, sans-serif`;
-          ctx.fillStyle = hi ? pal.accent : pal.text;
-          ctx.fillText(val, x + 26, y + (box.isWide ? 44 : 68));
+          ctx.fillText(label, x + 24, y + (box.isWide ? 14 : 24));
+          ctx.font = `800 ${box.isWide ? 26 : 38}px -apple-system, BlinkMacSystemFont, sans-serif`;
+          ctx.fillStyle = hi ? pal.accent : (val === "Solo CLI" ? pal.muted : pal.text);
+          ctx.fillText(fitText(val, w - 48), x + 24, y + (box.isWide ? 42 : 66));
         };
 
-        const totalH = box.bottomY - box.topY - (box.isWide ? 12 : 80);
+        const totalH = box.bottomY - box.topY - (box.isWide ? 12 : 70);
         const rh = (totalH - gap * 3) / 4;
-        let y = box.topY + (box.isWide ? 6 : 40);
+        let y = box.topY + (box.isWide ? 6 : 34);
         const half = (box.contentW - gap) / 2;
         const third = (box.contentW - gap * 2) / 3;
 
@@ -828,97 +1191,17 @@
         drawBox(box.padX + half * 1.28 + gap, y, box.contentW - half * 1.28 - gap, rh, "IDE PRINCIPAL", s.developer.primaryIde);
         y += rh + gap;
 
-        drawBox(box.padX, y, third, rh, "COMMITS", fmt(s.volume.commits));
-        drawBox(box.padX + third + gap, y, third, rh, "PROMPTS", fmt(s.volume.prompts));
-        drawBox(box.padX + (third + gap) * 2, y, third, rh, "LOC LIMPIAS", fmt(s.volume.loc));
+        drawBox(box.padX, y, third, rh, "COMMITS", fmtMetric(s.volume.commits));
+        drawBox(box.padX + third + gap, y, third, rh, "PROMPTS", fmtMetric(s.volume.prompts));
+        drawBox(box.padX + (third + gap) * 2, y, third, rh, "LOC LIMPIAS", fmtMetric(s.volume.loc));
         y += rh + gap;
 
-        drawBox(box.padX, y, half, rh, "OBSESIÓN #1", s.obsession.project);
+        drawBox(box.padX, y, half, rh, "OBSESIÓN #1", activeProject);
         drawBox(box.padX + half + gap, y, half, rh, "LLM #1 + AGENTE #1", `${s.developer.favoriteLlm} + ${s.developer.primaryCodingAgent}`);
         y += rh + gap;
 
         drawBox(box.padX, y, box.contentW, rh, "TOP 3 LENGUAJES (BASE 100%)", top3);
       }
-    }
-
-    async function fetchGitHubPublic() {
-      const user = $("ghUser").value.trim();
-      if (!user) return;
-      $("statusMsg").textContent = `Consultando api.github.com/users/${user}...`;
-      try {
-        const [uRes, rRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${encodeURIComponent(user)}`),
-          fetch(`https://api.github.com/users/${encodeURIComponent(user)}/repos?per_page=100&sort=pushed`)
-        ]);
-        if (!uRes.ok) throw new Error(`Usuario no encontrado (${uRes.status})`);
-        const profile = await uRes.json();
-        const repos = rRes.ok ? await rRes.json() : [];
-
-        const created = new Date(profile.created_at).getUTCFullYear();
-        state.summary.developer.username = profile.login;
-        state.summary.developer.tenureYears = Math.max(1, 2026 - created);
-
-        const langMap = {};
-        const repoWeights = [];
-        for (const r of repos) {
-          if (r.fork) continue;
-          const weight = Math.max(1, Math.round((r.size || 20) / 15));
-          if (r.language) langMap[r.language] = (langMap[r.language] || 0) + weight;
-          repoWeights.push({ name: r.name, value: weight });
-        }
-
-        const norm5 = (arr) => {
-          const top = arr.sort((a, b) => b.value - a.value).slice(0, 5);
-          const sum = top.reduce((a, b) => a + b.value, 0) || 1;
-          const res = top.map((x) => ({ name: x.name, percent: Math.max(1, Math.round((x.value / sum) * 100)) }));
-          const diff = 100 - res.reduce((a, b) => a + b.percent, 0);
-          if (res[0]) res[0].percent += diff;
-          return res;
-        };
-
-        const langs = norm5(Object.entries(langMap).map(([name, value]) => ({ name, value })));
-        const topR = norm5(repoWeights);
-        if (langs.length) state.summary.topLanguages = langs;
-        if (topR.length) {
-          state.summary.topRepos = topR;
-          $("inProject").value = topR[0].name;
-          state.summary.obsession.sharePercent = topR[0].percent;
-        }
-        state.summary.techUniverse = [...new Set([
-          state.summary.developer.favoriteLlm,
-          state.summary.developer.primaryCodingAgent,
-          state.summary.developer.primaryIde,
-          ...langs.map((l) => l.name),
-          "Git", "GitHub", "Node.js", "Docker"
-        ])];
-
-        $("statusMsg").textContent = `[OK] @${profile.login} cargado (${repos.length} repos públicos). Ajusta tus commits/prompts privados si quieres.`;
-        syncFromInputs();
-      } catch (err) {
-        $("statusMsg").textContent = `Aviso: ${err.message}`;
-      }
-    }
-
-    function importSummaryFile(file) {
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const data = JSON.parse(reader.result);
-          state.summary = { ...state.summary, ...data };
-          $("ghUser").value = state.summary.developer.username || "";
-          $("inCommits").value = state.summary.volume.commits || 0;
-          $("inPrompts").value = state.summary.volume.prompts || 0;
-          $("inLoc").value = state.summary.volume.loc || 0;
-          $("inLlm").value = state.summary.developer.favoriteLlm || "Gemini";
-          $("inAgent").value = state.summary.developer.primaryCodingAgent || "OpenCode";
-          $("inProject").value = state.summary.obsession.project || "dev-wrapped";
-          $("statusMsg").textContent = "[OK] summary.json importado 100% en memoria local.";
-          render();
-        } catch {
-          $("statusMsg").textContent = "Error: el archivo no es un summary.json válido.";
-        }
-      };
-      reader.readAsText(file);
     }
 
     function canvasToBlob() {
@@ -932,8 +1215,8 @@
       const blob = await canvasToBlob();
       state.showSafe = prevSafe;
       render();
-
       if (!blob) return;
+
       const slug = `dev-wrapped-2026-card-0${state.cardIndex + 1}.png`;
       if (useShare && navigator.canShare) {
         const file = new File([blob], slug, { type: "image/png" });
@@ -962,7 +1245,7 @@
       $("btnExportAll").disabled = true;
       try {
         for (let i = 0; i < 7; i++) {
-          $("statusMsg").textContent = `Generando tarjeta ${i + 1}/7...`;
+          setStatus("exportStatus", `Generando tarjeta ${i + 1}/7...`);
           state.cardIndex = i;
           render();
           const blob = await canvasToBlob();
@@ -977,25 +1260,22 @@
         $("btnExportAll").disabled = false;
       }
 
-      if (files.length === 0) {
-        $("statusMsg").textContent = "No se pudieron generar las tarjetas.";
-        return;
-      }
+      if (!files.length) return setStatus("exportStatus", "No se pudieron generar las tarjetas.", true);
 
       if (navigator.canShare && navigator.canShare({ files })) {
         try {
-          $("statusMsg").textContent = "¡7 tarjetas listas! Toca 'Guardar 7 imágenes' o compártelas.";
+          setStatus("exportStatus", "¡7 tarjetas listas! Toca 'Guardar 7 imágenes' o compártelas.");
           await navigator.share({ files, title: "Mi Dev Wrapped 2026" });
           return;
         } catch (err) {
           if (err && err.name === "AbortError") {
-            $("statusMsg").textContent = "Exportación cancelada.";
+            setStatus("exportStatus", "Exportación cancelada.");
             return;
           }
         }
       }
 
-      $("statusMsg").textContent = "Descargando las 7 tarjetas PNG...";
+      setStatus("exportStatus", "Descargando las 7 tarjetas PNG...");
       for (const file of files) {
         const url = URL.createObjectURL(file);
         const a = document.createElement("a");
@@ -1005,24 +1285,28 @@
         await new Promise((r) => setTimeout(r, 260));
         URL.revokeObjectURL(url);
       }
-      $("statusMsg").textContent = "[OK] Las 7 tarjetas PNG fueron descargadas.";
+      setStatus("exportStatus", "[OK] Las 7 tarjetas PNG fueron descargadas.");
     }
 
-    $("btnFetch").addEventListener("click", fetchGitHubPublic);
+    // Listeners
+    $("btnGenerate").addEventListener("click", generateFromGitHub);
+    $("btnDemo").addEventListener("click", loadDemo);
     $("btnImport").addEventListener("click", () => $("fileJson").click());
     $("fileJson").addEventListener("change", (e) => e.target.files[0] && importSummaryFile(e.target.files[0]));
+    $("btnBack").addEventListener("click", () => {
+      $("resultView").classList.add("hidden");
+      $("setupView").classList.remove("hidden");
+    });
+
     $("btnShare").addEventListener("click", () => exportPng(true));
     $("btnDownload").addEventListener("click", () => exportPng(false));
     $("btnExportAll").addEventListener("click", exportAllCards);
 
-    ["ghUser", "inCommits", "inPrompts", "inLoc", "inLlm", "inAgent", "inIde", "inProject", "inRoast"].forEach((id) => {
-      $(id).addEventListener("input", syncFromInputs);
-      $(id).addEventListener("change", syncFromInputs);
-    });
-    $("chkAnon").addEventListener("change", (e) => { state.anonymize = e.target.checked; syncFromInputs(); });
-    $("chkSafe").addEventListener("change", (e) => { state.showSafe = e.target.checked; render(); });
     $("inTheme").addEventListener("change", (e) => { state.theme = e.target.value; render(); });
     $("inPalette").addEventListener("change", (e) => { state.palette = e.target.value; render(); });
+    $("inRoast").addEventListener("change", (e) => { state.roastMode = e.target.value; render(); });
+    $("chkAnon").addEventListener("change", (e) => { state.anonymize = e.target.checked; render(); });
+    $("chkSafe").addEventListener("change", (e) => { state.showSafe = e.target.checked; render(); });
 
     $("cardPills").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-card]");
@@ -1039,8 +1323,6 @@
       document.querySelectorAll("#formatPills .pill").forEach((p) => p.classList.toggle("active", p === btn));
       render();
     });
-
-    render();
   </script>
 </body>
 </html>
