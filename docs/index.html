@@ -82,7 +82,7 @@
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      padding: 10px 14px;
+      padding: 11px 14px;
       border-radius: 10px;
       font-weight: 600;
       font-size: 0.88rem;
@@ -90,6 +90,8 @@
       text-align: center;
     }
     .btn-primary { background: var(--accent); color: #09090b; border-color: var(--accent); }
+    .btn-outline { border-color: var(--accent); color: var(--accent); background: rgba(163, 230, 53, 0.08); }
+    .btn:disabled { opacity: 0.55; cursor: wait; }
     .btn:active { transform: scale(0.98); }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .pill {
@@ -138,13 +140,20 @@
     }
     .check-row {
       display: flex;
+      flex-direction: row;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
       font-size: 0.84rem;
       color: var(--text);
       cursor: pointer;
     }
-    .check-row input { width: auto; }
+    .check-row input {
+      width: 18px;
+      height: 18px;
+      padding: 0;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
     .hidden-input { display: none; }
   </style>
 </head>
@@ -211,11 +220,11 @@
       </label>
       <label class="check-row">
         <input id="chkAnon" type="checkbox" />
-        Anonimizar Proyecto #1 ("Proyecto Confidencial #1")
+        <span>Anonimizar Proyecto #1 ("Proyecto Confidencial #1")</span>
       </label>
       <label class="check-row">
         <input id="chkSafe" type="checkbox" />
-        Mostrar guía Zona Segura (WhatsApp / IG)
+        <span>Mostrar guía Zona Segura (WhatsApp / IG)</span>
       </label>
 
       <div class="section-title">3. Estética & Formato</div>
@@ -257,9 +266,10 @@
       </div>
 
       <div class="row" style="width:100%;">
-        <button id="btnShare" class="btn btn-primary">Compartir / Guardar PNG</button>
-        <button id="btnDownload" class="btn">Descargar PNG</button>
+        <button id="btnShare" class="btn btn-primary">Compartir / Guardar esta</button>
+        <button id="btnDownload" class="btn">Descargar esta PNG</button>
       </div>
+      <button id="btnExportAll" class="btn btn-outline" style="width:100%;">Guardar / Compartir las 7 tarjetas juntas</button>
     </section>
   </main>
 
@@ -478,7 +488,6 @@
       ctx.fillStyle = pal.bg;
       ctx.fillRect(0, 0, w, h);
 
-      // Subtle technical grid
       ctx.strokeStyle = pal.grid;
       ctx.lineWidth = 1;
       const step = 48;
@@ -489,7 +498,6 @@
         ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
       }
 
-      // Top accent bar & glow
       ctx.fillStyle = pal.accent;
       ctx.fillRect(0, 0, w, 10);
       const grad = ctx.createRadialGradient(w * 0.85, h * 0.1, 10, w * 0.85, h * 0.1, w * 0.55);
@@ -498,7 +506,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Header tag pill
       ctx.font = `700 ${isWide ? 18 : 22}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       const tagW = ctx.measureText(tag).width + 38;
       fillStrokeBox(padX, padTop, tagW, isWide ? 40 : 48, 999, pal.accentSoft, pal.accent, 1.5);
@@ -507,12 +514,10 @@
       ctx.textBaseline = "middle";
       ctx.fillText(tag, padX + 19, padTop + (isWide ? 20 : 24));
 
-      // Handle right
       ctx.fillStyle = pal.muted;
       ctx.textAlign = "right";
       ctx.fillText(`@${state.summary.developer.username} · 2026`, w - padX, padTop + (isWide ? 20 : 24));
 
-      // Fixed Footer
       const footerY = h - safeBottom;
       ctx.strokeStyle = pal.borderSoft;
       ctx.lineWidth = 1.5;
@@ -665,7 +670,6 @@
           ry += stepY;
         }
 
-        // Barcode
         const barY = recY + recH - (box.isWide ? 72 : 120);
         const bars = [4, 11, 3, 7, 13, 4, 6, 12, 3, 9, 5, 14, 4, 8, 3, 7, 12, 4, 9, 6, 13, 3, 8, 5, 11, 4, 7, 10, 3, 9];
         let bx = ix;
@@ -689,7 +693,6 @@
         const h1 = box.isWide ? 175 : 360;
         const h2 = box.isWide ? 165 : 330;
 
-        // Top 2 featured (LLM #1 + Agent #1)
         const w1 = (box.contentW - gap) / 2;
         s.dreamTeam.slice(0, 2).forEach((item, i) => {
           const cx = box.padX + i * (w1 + gap);
@@ -705,7 +708,6 @@
           ctx.fillText(item.tag, cx + 28, startY + h1 - (box.isWide ? 36 : 54));
         });
 
-        // Bottom 3 tech cards
         const y2 = startY + h1 + gap;
         const w2 = (box.contentW - gap * 2) / 3;
         s.dreamTeam.slice(2, 5).forEach((item, i) => {
@@ -919,34 +921,99 @@
       reader.readAsText(file);
     }
 
-    function exportPng(useShare) {
-      const slug = `dev-wrapped-2026-card-0${state.cardIndex + 1}.png`;
-      canvas.toBlob(async (blob) => {
-        if (!blob) return;
-        if (useShare && navigator.canShare) {
-          const file = new File([blob], slug, { type: "image/png" });
-          if (navigator.canShare({ files: [file] })) {
-            try {
-              await navigator.share({ files: [file], title: "Mi Dev Wrapped 2026" });
-              return;
-            } catch {}
-          }
-        }
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = slug;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }, "image/png");
+    function canvasToBlob() {
+      return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/png"));
     }
 
-    // Event bindings
+    async function exportPng(useShare) {
+      const prevSafe = state.showSafe;
+      state.showSafe = false;
+      render();
+      const blob = await canvasToBlob();
+      state.showSafe = prevSafe;
+      render();
+
+      if (!blob) return;
+      const slug = `dev-wrapped-2026-card-0${state.cardIndex + 1}.png`;
+      if (useShare && navigator.canShare) {
+        const file = new File([blob], slug, { type: "image/png" });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "Mi Dev Wrapped 2026" });
+            return;
+          } catch {}
+        }
+      }
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = slug;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    async function exportAllCards() {
+      const prevIdx = state.cardIndex;
+      const prevSafe = state.showSafe;
+      state.showSafe = false;
+      const slugs = ["edad", "volumen", "obsesion", "dream-team", "langs-repos", "universo", "resumen"];
+      const files = [];
+
+      $("btnExportAll").disabled = true;
+      try {
+        for (let i = 0; i < 7; i++) {
+          $("statusMsg").textContent = `Generando tarjeta ${i + 1}/7...`;
+          state.cardIndex = i;
+          render();
+          const blob = await canvasToBlob();
+          if (blob) {
+            files.push(new File([blob], `dev-wrapped-2026-0${i + 1}-${slugs[i]}.png`, { type: "image/png" }));
+          }
+        }
+      } finally {
+        state.cardIndex = prevIdx;
+        state.showSafe = prevSafe;
+        render();
+        $("btnExportAll").disabled = false;
+      }
+
+      if (files.length === 0) {
+        $("statusMsg").textContent = "No se pudieron generar las tarjetas.";
+        return;
+      }
+
+      if (navigator.canShare && navigator.canShare({ files })) {
+        try {
+          $("statusMsg").textContent = "¡7 tarjetas listas! Toca 'Guardar 7 imágenes' o compártelas.";
+          await navigator.share({ files, title: "Mi Dev Wrapped 2026" });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") {
+            $("statusMsg").textContent = "Exportación cancelada.";
+            return;
+          }
+        }
+      }
+
+      $("statusMsg").textContent = "Descargando las 7 tarjetas PNG...";
+      for (const file of files) {
+        const url = URL.createObjectURL(file);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = file.name;
+        a.click();
+        await new Promise((r) => setTimeout(r, 260));
+        URL.revokeObjectURL(url);
+      }
+      $("statusMsg").textContent = "[OK] Las 7 tarjetas PNG fueron descargadas.";
+    }
+
     $("btnFetch").addEventListener("click", fetchGitHubPublic);
     $("btnImport").addEventListener("click", () => $("fileJson").click());
     $("fileJson").addEventListener("change", (e) => e.target.files[0] && importSummaryFile(e.target.files[0]));
     $("btnShare").addEventListener("click", () => exportPng(true));
     $("btnDownload").addEventListener("click", () => exportPng(false));
+    $("btnExportAll").addEventListener("click", exportAllCards);
 
     ["ghUser", "inCommits", "inPrompts", "inLoc", "inLlm", "inAgent", "inIde", "inProject", "inRoast"].forEach((id) => {
       $(id).addEventListener("input", syncFromInputs);
