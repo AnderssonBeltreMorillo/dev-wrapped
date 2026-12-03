@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -60,6 +61,14 @@ function readJsonSafe(filePath, fallback) {
   } catch {
     return fallback;
   }
+}
+
+function makeShortPrivateId(seed) {
+  return createHash("sha256")
+    .update(String(seed))
+    .digest("hex")
+    .slice(0, 8)
+    .toUpperCase();
 }
 
 function normalizeTop5(entries) {
@@ -204,7 +213,7 @@ function main() {
   const lateNightRatio =
     localGit.totalCommits > 0 ? localGit.totalLateNightCommits / localGit.totalCommits : 0;
 
-  // Combinar lenguajes (priorizar LOC local si existe, mezclar con GitHub)
+  // Combinar lenguajes (públicos + privados)
   const mergedLangs = {};
   const hasLocalLangs = Object.keys(localGit.languages || {}).length > 0;
   const langSource = hasLocalLangs ? localGit.languages : gh.languages || {};
@@ -215,7 +224,7 @@ function main() {
     Object.entries(mergedLangs).map(([name, value]) => ({ name, value }))
   ).map(({ name, percent }) => ({ name, percent }));
 
-  // Combinar repositorios y aplicar anonimización si corresponde
+  // Combinar repositorios públicos y privados
   const repoMap = new Map();
   for (const r of gh.repos || []) {
     repoMap.set(r.name, {
@@ -243,21 +252,28 @@ function main() {
     }
   }
 
-  let anonCounter = 1;
   const sanitizedRepos = [...repoMap.values()].map((repo) => {
+    const shortId = makeShortPrivateId(`${gh.username}:${repo.name}`);
+    const maskedName = `Proyecto Privado #${shortId}`;
     const mustHide =
       anonymizeList.includes(repo.name.toLowerCase()) ||
       (anonymizePrivate && repo.isPrivate);
-    if (mustHide) {
-      const alias = `Proyecto Confidencial #${anonCounter++}`;
-      return { ...repo, displayName: alias, anonymized: true };
-    }
-    return { ...repo, displayName: repo.name, anonymized: false };
+
+    return {
+      ...repo,
+      shortId,
+      maskedName,
+      displayName: mustHide ? maskedName : repo.name,
+      anonymized: mustHide,
+    };
   });
 
   const topReposRaw = normalizeTop5(
     sanitizedRepos.map((r) => ({
       name: r.displayName,
+      rawName: r.name,
+      maskedName: r.maskedName,
+      isPrivate: r.isPrivate,
       commits: r.commits,
       loc: r.loc,
       peakMonth: r.peakMonth,
@@ -265,15 +281,21 @@ function main() {
     }))
   );
 
-  const topRepos = topReposRaw.map(({ name, percent, commits: c }) => ({
+  const topRepos = topReposRaw.map(({ name, rawName, maskedName, isPrivate, percent, commits: c }) => ({
     name,
+    rawName,
+    maskedName,
+    isPrivate,
     percent,
     commits: c,
   }));
 
-  // Obsesión del Año (Proyecto #1)
+  // Obsesión del Año (Proyecto #1, público o privado)
   const top1 = topReposRaw[0] || {
     name: "dev-wrapped",
+    rawName: "dev-wrapped",
+    maskedName: "Proyecto Privado #00000001",
+    isPrivate: false,
     commits,
     loc,
     peakMonth: "11",
@@ -281,6 +303,9 @@ function main() {
   };
   const obsession = {
     project: top1.name,
+    rawProject: top1.rawName,
+    maskedProject: top1.maskedName,
+    isPrivate: Boolean(top1.isPrivate),
     commits: top1.commits,
     prompts: Math.round((prompts * top1.percent) / 100),
     loc: top1.loc || Math.round((loc * top1.percent) / 100),
@@ -334,7 +359,7 @@ function main() {
   const comparativeRoast = pickRoast(roasts, { commits, loc, prompts });
 
   const summary = {
-    version: "2026.1",
+    version: "2026.2",
     year: gh.year || 2026,
     branding: {
       left: "Andersson Beltre × Hard Devs",
