@@ -202,7 +202,7 @@
     <section id="setupView" class="panel setup-card">
       <div class="hero-copy">
         <h2>Genera tu resumen developer 2026</h2>
-        <p>Cuenta tus repos públicos y privados de GitHub directo desde tu navegador o importa tu <code>summary.json</code> de la Skill/CLI local.</p>
+        <p>Cuenta commits reales de tus repos públicos y privados de GitHub directo desde tu navegador (sin medir peso en KB ni repos de puros archivos) o importa tu <code>summary.json</code> local.</p>
       </div>
 
       <label>Usuario de GitHub *
@@ -401,6 +401,14 @@
       "typescript", "javascript", "python", "rust", "go", "java", "kotlin",
       "c#", "php", "ruby", "swift", "dart", "c++", "c", "bash", "shell", "sql", "css", "html"
     ]);
+
+    // Lenguajes de configuración/infra que pertenecen al Universo Tech, no a Top Lenguajes
+    const INFRA_LANG_MAP = {
+      Dockerfile: "Docker",
+      Makefile: "Make",
+      HCL: "Terraform",
+      Nix: "Nix"
+    };
 
     let state = {
       cardIndex: 0,
@@ -605,6 +613,32 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    function addLangOrInfra(langName, score, langMap, topicMap) {
+      if (!langName) return;
+      if (INFRA_LANG_MAP[langName]) {
+        const infra = INFRA_LANG_MAP[langName];
+        topicMap[infra] = (topicMap[infra] || 0) + score;
+      } else {
+        langMap[langName] = (langMap[langName] || 0) + score;
+      }
+    }
+
+    async function countRepoCommits2026(owner, repo, author, headers) {
+      const base = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?since=2026-01-01T00:00:00Z&until=2026-12-31T23:59:59Z&per_page=1`;
+      const url = author ? `${base}&author=${encodeURIComponent(author)}` : base;
+      try {
+        const res = await fetch(url, { headers });
+        if (res.status === 409 || res.status === 404 || !res.ok) return 0;
+        const link = res.headers.get("link") || "";
+        const m = link.match(/[?&]page=(\d+)>;\s*rel="last"/);
+        if (m) return Number(m[1]);
+        const data = await res.json();
+        return Array.isArray(data) ? data.length : 0;
+      } catch {
+        return 0;
+      }
+    }
+
     async function fetchPrivateAndPublicGraphQL(user, token) {
       const query = user
         ? `query($login: String!) {
@@ -628,13 +662,6 @@
               }
               repositories(first: 80, ownerAffiliations: [OWNER, COLLABORATOR], orderBy: { field: PUSHED_AT, direction: DESC }) {
                 totalCount
-                nodes {
-                  databaseId name isPrivate pushedAt
-                  repositoryTopics(first: 6) { nodes { topic { name } } }
-                  languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
-                    edges { size node { name } }
-                  }
-                }
               }
             }
           }`
@@ -659,13 +686,6 @@
               }
               repositories(first: 80, ownerAffiliations: [OWNER, COLLABORATOR], orderBy: { field: PUSHED_AT, direction: DESC }) {
                 totalCount
-                nodes {
-                  databaseId name isPrivate pushedAt
-                  repositoryTopics(first: 6) { nodes { topic { name } } }
-                  languages(first: 6, orderBy: { field: SIZE, direction: DESC }) {
-                    edges { size node { name } }
-                  }
-                }
               }
             }
           }`;
@@ -691,26 +711,31 @@
       const col = u.contributionsCollection;
       const langMap = {};
       const topicMap = {};
-      const repoEntries = [];
+      const allEntries = [];
       let privateCount = 0;
 
       for (const item of col.commitContributionsByRepository || []) {
         const r = item.repository;
         const c = item.contributions.totalCount;
+        const hasCode = Boolean(r.primaryLanguage?.name || (r.languages?.edges || []).length > 0);
         if (r.isPrivate) privateCount++;
-        repoEntries.push({
+
+        allEntries.push({
           rawName: r.name,
           name: r.name,
           maskedName: `Proyecto Privado #${shortHexId(r.databaseId || r.name)}`,
           isPrivate: Boolean(r.isPrivate),
+          hasCode,
           commits: c,
           value: c
         });
 
-        for (const edge of r.languages?.edges || []) {
-          // Ponderar por commits para que el código realmente trabajado en 2026 pese más
-          const score = Math.round(Math.pow(edge.size, 0.5) * Math.max(1, c));
-          langMap[edge.node.name] = (langMap[edge.node.name] || 0) + score;
+        // Ponderar lenguajes por proporción dentro del repo multiplicada por sus commits reales de 2026
+        const edges = r.languages?.edges || [];
+        const totalBytes = edges.reduce((acc, e) => acc + e.size, 0) || 1;
+        for (const edge of edges) {
+          const share = edge.size / totalBytes;
+          addLangOrInfra(edge.node.name, Math.max(1, Math.round(share * c * 10)), langMap, topicMap);
         }
         for (const node of r.repositoryTopics?.nodes || []) {
           const t = node.topic.name;
@@ -720,21 +745,9 @@
         }
       }
 
-      // Complementar lenguajes y topics con repos recientes en 2026 si hiciera falta
-      for (const r of u.repositories?.nodes || []) {
-        if (!r.pushedAt || !r.pushedAt.startsWith("2026")) continue;
-        for (const edge of r.languages?.edges || []) {
-          if (!langMap[edge.node.name]) {
-            langMap[edge.node.name] = Math.round(Math.pow(edge.size, 0.5));
-          }
-        }
-        for (const node of r.repositoryTopics?.nodes || []) {
-          const t = node.topic.name;
-          if (!LANG_SET.has(t.toLowerCase())) {
-            topicMap[t] = (topicMap[t] || 0) + 1;
-          }
-        }
-      }
+      // Excluir repos sin código (solo imágenes/GIFs) si existen repos reales de código
+      const codeEntries = allEntries.filter((e) => e.hasCode);
+      const repoEntries = codeEntries.length ? codeEntries : allEntries;
 
       const totalCommits =
         (col.totalCommitContributions || 0) + (col.restrictedContributionsCount || 0);
@@ -768,56 +781,70 @@
       const profile = await uRes.json();
       const allRepos = rRes.ok ? await rRes.json() : [];
 
-      let ghCommits2026 = null;
+      // Ignorar forks y repos sin ningún lenguaje de programación (ej. repos de puros GIFs/imágenes)
+      const nonForks = allRepos.filter((r) => !r.fork);
+      const codeRepos2026 = nonForks.filter(
+        (r) => r.pushed_at && r.pushed_at.startsWith("2026") && Boolean(r.language)
+      );
+      const candidates = (codeRepos2026.length ? codeRepos2026 : nonForks.filter((r) => Boolean(r.language))).slice(0, 15);
+
+      setStatus("setupStatus", `Contando commits reales de 2026 en ${candidates.length} repos de código...`);
+
+      // Contar commits REALES de 2026 por repositorio en lotes de 5 (cero peso en KB)
+      const counted = [];
+      for (let i = 0; i < candidates.length; i += 5) {
+        const batch = candidates.slice(i, i + 5);
+        const counts = await Promise.all(
+          batch.map((r) => countRepoCommits2026(r.owner?.login || profile.login, r.name, profile.login, headers))
+        );
+        batch.forEach((r, idx) => counted.push({ repo: r, commits: counts[idx] }));
+      }
+
+      // Si el usuario tiene email local no vinculado a GitHub y todo dio 0, reintentar sin filtro author en top 5 propios
+      const sumWithAuthor = counted.reduce((acc, x) => acc + x.commits, 0);
+      if (sumWithAuthor === 0 && candidates.length > 0) {
+        const top5 = candidates.slice(0, 5);
+        const fallbackCounts = await Promise.all(
+          top5.map((r) => countRepoCommits2026(r.owner?.login || profile.login, r.name, "", headers))
+        );
+        top5.forEach((r, idx) => {
+          counted[idx].commits = fallbackCounts[idx];
+        });
+      }
+
       let ghPrs2026 = 0;
+      let ghSearchCommits = 0;
       try {
         const [cRes, pRes] = await Promise.all([
           fetch(`https://api.github.com/search/commits?q=author:${encodeURIComponent(profile.login)}+committer-date:2026-01-01..2026-12-31&per_page=1`, { headers }),
           fetch(`https://api.github.com/search/issues?q=author:${encodeURIComponent(profile.login)}+type:pr+created:2026-01-01..2026-12-31&per_page=1`, { headers })
         ]);
-        if (cRes.ok) {
-          const cData = await cRes.json();
-          ghCommits2026 = typeof cData.total_count === "number" ? cData.total_count : null;
-        }
-        if (pRes.ok) {
-          const pData = await pRes.json();
-          ghPrs2026 = typeof pData.total_count === "number" ? pData.total_count : 0;
-        }
+        if (cRes.ok) ghSearchCommits = (await cRes.json()).total_count || 0;
+        if (pRes.ok) ghPrs2026 = (await pRes.json()).total_count || 0;
       } catch {}
-
-      const nonForks = allRepos.filter((r) => !r.fork);
-      const repos2026 = nonForks.filter((r) => r.pushed_at && r.pushed_at.startsWith("2026"));
-      const activeRepos = repos2026.length ? repos2026 : nonForks;
 
       const langMap = {};
       const topicMap = {};
       const repoEntries = [];
+      let sumRepoCommits = 0;
 
-      for (const r of activeRepos) {
-        // Escala suavizada (evita que un repo con imágenes/assets de muchos MB domine 93%)
-        const sizeScore = Math.max(1, Math.round(Math.pow(Math.max(r.size || 10, 10), 0.35) * 4));
-        const recencyBonus = r.pushed_at && r.pushed_at.startsWith("2026") ? 8 : 2;
-        const codeBonus = r.language ? 6 : 1;
-        const weight = sizeScore + recencyBonus + codeBonus + (r.stargazers_count || 0) * 5;
-
-        if (r.language && r.language !== "Dockerfile") {
-          langMap[r.language] = (langMap[r.language] || 0) + weight;
-        } else if (r.language) {
-          langMap[r.language] = (langMap[r.language] || 0) + Math.round(weight * 0.25);
-        }
+      for (const { repo: r, commits } of counted) {
+        if (commits <= 0) continue;
+        sumRepoCommits += commits;
+        addLangOrInfra(r.language, commits, langMap, topicMap);
 
         repoEntries.push({
           rawName: r.name,
           name: r.name,
           maskedName: `Proyecto Privado #${shortHexId(r.id || r.name)}`,
           isPrivate: Boolean(r.private),
-          commits: 0,
-          value: weight
+          commits,
+          value: commits
         });
 
         if (Array.isArray(r.topics)) {
           for (const t of r.topics) {
-            if (!LANG_SET.has(t.toLowerCase())) topicMap[t] = (topicMap[t] || 0) + weight;
+            if (!LANG_SET.has(t.toLowerCase())) topicMap[t] = (topicMap[t] || 0) + commits;
           }
         }
       }
@@ -826,9 +853,9 @@
         login: profile.login,
         createdYear: new Date(profile.created_at).getUTCFullYear(),
         totalRepos: profile.public_repos,
-        activeReposCount: repos2026.length,
+        activeReposCount: repoEntries.length,
         privateActiveCount: 0,
-        commits2026: ghCommits2026 !== null ? ghCommits2026 : activeRepos.length * 10,
+        commits2026: Math.max(sumRepoCommits, ghSearchCommits),
         prs2026: ghPrs2026,
         langMap,
         topicMap,
@@ -870,7 +897,7 @@
           maskedName: r.maskedName,
           isPrivate: r.isPrivate,
           percent: r.percent,
-          commits: r.commits || Math.max(1, Math.round((gh.commits2026 * r.percent) / 100))
+          commits: r.commits
         }));
 
         const tenureYears = Math.max(1, 2026 - gh.createdYear);
@@ -900,7 +927,7 @@
         if (gh.includesPrivate) {
           achievements.push(`${gh.activeReposCount} repos activos (incl. privados)`);
         } else {
-          achievements.push(`${gh.totalRepos} repos públicos`);
+          achievements.push(`${gh.activeReposCount} repos con commits 2026`);
         }
         if (gh.prs2026 >= 2) achievements.push("Pull Shark");
 
@@ -913,7 +940,7 @@
               percent: topRepos[0]?.percent || 45
             }
           : topRepos[0] || {
-              rawName: gh.login,
+              rawName: "Sin repos públicos en 2026",
               maskedName: `Proyecto Privado #${shortHexId(gh.login)}`,
               isPrivate: false,
               commits: commitsVal,
@@ -968,7 +995,7 @@
             { role: "Tech #2", name: tech3[1], tag: "Infraestructura" },
             { role: "Tech #3", name: tech3[2], tag: "Flujo Diario" }
           ],
-          topLanguages: topLanguages.length ? topLanguages : [{ name: "Sin datos", percent: 100 }],
+          topLanguages: topLanguages.length ? topLanguages : [{ name: "Sin código público", percent: 100 }],
           topRepos: topRepos.length ? topRepos : [top1],
           techUniverse: universe
         };
@@ -979,7 +1006,7 @@
           : "solo públicos (agrega token para incluir privados)";
         openResultView(
           summary,
-          `<strong>@${gh.login}</strong> · ${commitsVal} commits 2026 · ${scopeLabel}`
+          `<strong>@${gh.login}</strong> · ${commitsVal} commits reales en 2026 · ${scopeLabel}`
         );
       } catch (err) {
         setStatus("setupStatus", err.message, true);
@@ -1099,7 +1126,6 @@
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
 
-      // Etiqueta izquierda y handle derecho sin recortar el año 2026
       ctx.font = `700 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       const tagH = isWide ? 38 : 44;
       const tagW = Math.min(ctx.measureText(tag).width + 32, (w - padX * 2) * 0.56);
@@ -1115,7 +1141,6 @@
       ctx.textAlign = "right";
       ctx.fillText(fitText(`@${state.summary.developer.username} · 2026`, availRightW), w - padX, padTop + tagH / 2);
 
-      // Pie de página fijo
       const footerY = h - safeBottom;
       ctx.strokeStyle = pal.borderSoft;
       ctx.lineWidth = 1.5;
@@ -1380,11 +1405,11 @@
           const cw = (box.contentW - gap) / 2;
           const ch = box.bottomY - box.topY - 12;
           drawList(box.padX, box.topY + 6, cw, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages, (x) => x.name);
-          drawList(box.padX + cw + gap, box.topY + 6, cw, ch, "Top 5 Repos", "100% actividad", reposView, (x) => x.displayName);
+          drawList(box.padX + cw + gap, box.topY + 6, cw, ch, "Top 5 Repos", "100% commits", reposView, (x) => x.displayName);
         } else {
           const ch = (box.bottomY - box.topY - gap - 36) / 2;
           drawList(box.padX, box.topY + 18, box.contentW, ch, "Top 5 Lenguajes", `IDE: ${s.developer.primaryIde}`, s.topLanguages, (x) => x.name);
-          drawList(box.padX, box.topY + 18 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% actividad", reposView, (x) => x.displayName);
+          drawList(box.padX, box.topY + 18 + ch + gap, box.contentW, ch, "Top 5 Repositorios", "100% commits", reposView, (x) => x.displayName);
         }
       } else if (idx === 5) {
         const box = drawShell(dim, pal, "06 / TU UNIVERSO TECH");
@@ -1550,7 +1575,6 @@
       setStatus("exportStatus", "[OK] Las 7 tarjetas PNG fueron descargadas.");
     }
 
-    // Listeners
     $("btnGenerate").addEventListener("click", generateFromGitHub);
     $("btnDemo").addEventListener("click", loadDemo);
     $("btnImport").addEventListener("click", () => $("fileJson").click());
