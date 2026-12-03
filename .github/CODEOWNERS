@@ -1,0 +1,5 @@
+# Core security & execution paths require owner review
+/SKILL.md @AnderssonBeltreMorillo
+/package.json @AnderssonBeltreMorillo
+/scripts/ @AnderssonBeltreMorillo
+/.github/ @AnderssonBeltreMorillo
