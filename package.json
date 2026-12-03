@@ -1,0 +1,37 @@
+{
+  "name": "@anderssonbeltre/dev-wrapped",
+  "version": "0.1.0",
+  "description": "Your 2026 Developer Recap — 100% local-first Agent Skill & CLI for GitHub, IDEs & LLMs. By Andersson Beltre × Hard Devs.",
+  "type": "module",
+  "bin": {
+    "dev-wrapped": "./scripts/cli.mjs"
+  },
+  "scripts": {
+    "collect": "node scripts/cli.mjs --collect-only",
+    "render": "node scripts/render.mjs",
+    "wrapped": "node scripts/cli.mjs"
+  },
+  "keywords": [
+    "dev-wrapped",
+    "developer-recap",
+    "agent-skill",
+    "claude-code",
+    "opencode",
+    "codex",
+    "github-stats",
+    "hard-devs"
+  ],
+  "author": "Andersson Beltre <https://github.com/AnderssonBeltreMorillo>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AnderssonBeltreMorillo/dev-wrapped.git"
+  },
+  "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "satori": "^0.12.0"
+  }
+}
