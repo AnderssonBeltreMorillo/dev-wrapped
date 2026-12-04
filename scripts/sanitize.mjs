@@ -362,7 +362,7 @@ function main() {
     version: "2026.2",
     year: gh.year || 2026,
     branding: {
-      left: "Andersson Beltre × Hard Devs",
+      left: "Andersson Beltre",
       right: "github.com/AnderssonBeltreMorillo/dev-wrapped",
     },
     developer: {
