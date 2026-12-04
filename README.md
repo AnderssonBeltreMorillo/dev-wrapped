@@ -1,82 +1,102 @@
-# dev wrapped
+<div align="center">
 
-> **Tu Developer Recap — 100% Local-First (Web Studio, Agent Skill y CLI Universal).**
-> Commits reales de GitHub (públicos y privados), líneas de código locales, tu IDE favorito, agentes de código y tu LLM #1 transformados en 7 tarjetas PNG listas para compartir.
+<br />
 
-Creado por **[Andersson Beltre](https://github.com/AnderssonBeltreMorillo)** × **Hard Devs**
+# `</>` dev **wrapped**
 
-![Web Studio](https://img.shields.io/badge/Web%20Studio-Abrir%20Ahora-a3e635?style=flat-square)
-![Local-First](https://img.shields.io/badge/Privacidad-100%25%20Local--First-09090b?style=flat-square)
-![Zero Exfiltration](https://img.shields.io/badge/Red-Cero%20Servidores-6366f1?style=flat-square)
-![License](https://img.shields.io/badge/Licencia-MIT-f97316?style=flat-square)
+### Tu resumen developer — **100% Local-First**
+*Commits reales (públicos y privados), stack de IA, modo historia animado con música y 7 tarjetas PNG listas para compartir.*
+
+<br />
+
+[![Abrir Web Studio](https://img.shields.io/badge/▶_Abrir_Web_Studio-a3e635?style=for-the-badge&logoColor=09090b)](https://anderssonbeltremorillo.github.io/dev-wrapped/)
+[![Privacidad](https://img.shields.io/badge/100%25_Local--First-09090b?style=for-the-badge)](https://github.com/AnderssonBeltreMorillo/dev-wrapped#-arquitectura-de-seguridad)
+[![Cero Servidores](https://img.shields.io/badge/Cero_Servidores-6366f1?style=for-the-badge)](https://github.com/AnderssonBeltreMorillo/dev-wrapped#-arquitectura-de-seguridad)
+[![Licencia MIT](https://img.shields.io/badge/Licencia_MIT-f97316?style=for-the-badge)](./LICENSE)
+
+<br />
+
+**Web Studio** · **Agent Skill** *(OpenCode, Claude Code, Codex, Cursor)* · **CLI Universal**
+
+</div>
 
 ---
 
-## Pruébalo ahora (sin instalar nada)
+## ¿Qué hace diferente a `dev wrapped`?
 
-👉 **[Abrir dev wrapped — Web Studio](https://anderssonbeltremorillo.github.io/dev-wrapped/)**
+No es solo una gráfica de GitHub: mide cómo programamos **hoy**, combinando tu código real con tu flujo de IA y respetando al máximo tus repositorios privados.
 
-Funciona directo en tu celular (iPhone / Android) o computadora, **100% en la memoria de tu navegador** y sin servidores intermedios.
+* **Presentación Animada con Música:** Modo Historia a pantalla completa con transiciones cinéticas, sistema solar en movimiento y sintetizador nativo en el navegador (*Web Audio API*, cero archivos externos).
+* **Repos Privados Justos y Seguros:** Si el 80% de tu trabajo vive en repos privados, cuenta al 100%. Tú eliges con un toque si mostrar el nombre real o enmascararlo como `Proyecto Privado #ID`.
+* **Stack de IA Real:** Incluye tu **LLM #1**, tu **Agente de Código #1**, tu **IDE Principal** y (en modo Skill/CLI) tus **Prompts** y **Líneas de Código limpias (LOC)**.
+* **Cero Ruido:** Calcula rankings sobre **commits reales** e ignora repositorios de puros archivos o imágenes sin código.
+* **Listo para cualquier red:** Exporta las 7 tarjetas juntas en un toque en **`9:16`** (WhatsApp / IG Stories con guía de Zona Segura), **`4:5`** (Carrusel) o **`16:9`** (X / LinkedIn).
 
 ---
 
 ## Las 7 Tarjetas Oficiales
 
-1. **Edad de Developer & Arquetipo** — Calculada según tu antigüedad en GitHub, actividad, IDE y uso de IA (*Leyenda de Terminal*, *El Orquestador*, *Vibe Coder Certificado*, *Agente del Caos*, *Arquitecto Todoterreno*).
-2. **El Volumen** — Commits reales verificados (públicos + privados), métricas de repos activos / Prompts / LOC limpias y una frase comparativa picante.
-3. **Tu Obsesión #1** — Recibo técnico de tu proyecto más trabajado (cuenta repos privados y te permite enmascarar el nombre como `Proyecto Privado #ID` con un toque).
-4. **El Dream Team (IA + Tech)** — 5 tarjetas con logos vectoriales locales dedicadas a tu **LLM #1**, tu **Agente de Código #1** y tu **Top 3 de Tecnologías/Infraestructura**.
-5. **Top 5 Lenguajes & Top 5 Repositorios** — Ambos rankings normalizados sobre 100% basados en **commits reales** (ignora repos de puros archivos/imágenes sin código) e incluye tu **IDE Principal**.
-6. **Tu Universo Tech** — Mapa espacial orbital con estrellas y planetas representando todas las tecnologías que tocaron tu stack con sus logos vectoriales.
-7. **Resumen Final** — Tarjeta maestra estilo Bento lista para X, LinkedIn, Instagram o Estados de WhatsApp.
+| # | Tarjeta | Qué revela |
+| :-: | :--- | :--- |
+| **01** | **Edad de Developer** | Tu edad de ingeniería y arquetipo (*El Orquestador*, *Leyenda de Terminal*, *Vibe Coder*, *Agente del Caos*, *Arquitecto Todoterreno*). |
+| **02** | **El Volumen** | Commits verificados (públicos + privados), repos activos / Prompts / LOC y una frase comparativa picante. |
+| **03** | **Tu Obsesión #1** | Recibo técnico de tu proyecto más trabajado con código de barras y opción de anonimización instantánea. |
+| **04** | **El Dream Team** | Tu alineación titular con logos vectoriales: **LLM #1**, **Agente #1** y **Top 3 Tecnologías/Infra**. |
+| **05** | **Lenguajes & Repos** | Ambos rankings normalizados sobre **100%** por commits reales, más la insignia de tu **IDE Principal**. |
+| **06** | **Tu Universo Tech** | Mapa espacial orbital con estrellas y planetas representando cada tecnología que tocó tu stack. |
+| **07** | **Resumen Final** | Tarjeta maestra estilo Bento lista para compartir en X, LinkedIn, Instagram o Estados de WhatsApp. |
 
-### Temáticas, Ediciones y Formatos
+### Temáticas y Ediciones Atemporales
 * **7 Temáticas visuales:** `IDE Noir` (*Lime*, *Indigo*, *Coral*), `Primavera · Blossom`, `Verano · Solar`, `Océano · Cyan` y `Blueprint · Claro`.
-* **Ediciones atemporales:** Logo oficial `dev wrapped` adaptable a `Recap 2026`, `Primavera`, `Verano`, `Q1–Q4` o sin etiqueta.
-* **Formatos de exportación:** `9:16` (WhatsApp / IG Stories con guía de Zona Segura), `4:5` (Carrusel Instagram / LinkedIn) y `16:9` (X / LinkedIn). Permite guardar/compartir las **7 tarjetas juntas en un solo toque**.
+* **Logo atemporal `dev wrapped`:** Adaptable a cualquier temporada (`Recap 2026`, `Primavera`, `Verano`, `Q1–Q4` o sin etiqueta).
 
 ---
 
-## Cómo usar dev wrapped
+## Cómo usarlo
 
-### Opción 1: Web Studio (Celular o PC — sin terminal)
+### 1. Web Studio *(Celular o PC — sin instalar nada)*
+
 1. Entra a **[anderssonbeltremorillo.github.io/dev-wrapped](https://anderssonbeltremorillo.github.io/dev-wrapped/)**.
 2. Escribe tu usuario de GitHub, elige tu LLM #1, Agente #1 e IDE.
-3. *(Opcional)* Pega un token temporal para incluir tus **repositorios privados** (ver guía abajo).
-4. Toca **Generar mi Dev Wrapped** y descarga o comparte tus 7 tarjetas PNG.
+3. *(Opcional)* Agrega un token temporal para sumar tus **repositorios privados**.
+4. Toca **Generar mi Dev Wrapped**, disfruta el **Modo Historia animado** y guarda tus 7 PNGs.
 
-#### Cómo incluir repositorios privados en la Web (Token temporal)
-Si la mayor parte de tu trabajo vive en repos privados, genera un token temporal de solo 7 días en GitHub:
+<details>
+<summary><strong>🔒 Guía rápida: Cómo incluir tus repositorios privados (Token temporal de 7 días)</strong></summary>
 
-1. Abre **[github.com/settings/tokens](https://github.com/settings/tokens)** en tu navegador (Safari / Chrome).
+<br />
+
+1. Abre **[github.com/settings/tokens](https://github.com/settings/tokens)** en tu navegador.
 2. Toca **Generate new token → Generate new token (classic)**.
-3. En **Note** escribe `Dev Wrapped` y en **Expiration** elige **7 days**.
+3. En **Note** escribe `Dev Wrapped` y en **Expiration** selecciona **7 days**.
 4. Marca **únicamente** estos 2 permisos:
-   * **`repo`** (para leer commits y lenguajes de tus repos privados).
-   * **`read:user`** (dentro del bloque `user`, solo lectura de perfil).
-   * ⚠️ **No marques** `delete_repo`, `admin:org` ni ningún otro permiso administrativo.
+   * `repo` *(necesario para leer commits y lenguajes de tus repos privados)*.
+   * `read:user` *(dentro del bloque `user`, solo lectura de perfil)*.
+   * **Importante:** No marques `delete_repo`, `admin:org` ni ningún otro permiso administrativo.
 5. Toca **Generate token**, copia el código (`ghp_...`) y pégalo en el campo de repositorios privados de la Web Studio.
-6. Al terminar de guardar tus 7 tarjetas, vuelve a `github.com/settings/tokens` y pulsa **Delete** para revocar el token.
+6. Al terminar de guardar tus tarjetas, vuelve a `github.com/settings/tokens` y pulsa **Delete** para revocarlo.
 
-> **Privacidad de nombres:** En el panel de resultados puedes activar o desactivar con un toque la casilla **Ocultar nombres de repos privados (`Proyecto Privado #ID`)**. Tus métricas siempre suman al 100%, pero tú decides si el nombre real aparece en las tarjetas.
+> Tu token vive **únicamente en la memoria de tu pestaña** y se borra al cerrarla. En el resultado puedes activar o desactivar la casilla **Ocultar nombres de repos privados (`Proyecto Privado #ID`)**.
+
+</details>
 
 ---
 
-### Opción 2: Como Agent Skill (OpenCode, Claude Code, Codex, Cursor, Windsurf)
+### 2. Como Agent Skill *(OpenCode, Claude Code, Codex, Cursor, Windsurf)*
 
-Clona el repositorio en la carpeta de skills de tu agente para escanear también tus **Prompts locales, IDE real y Líneas de Código (LOC)**:
+Escanea también tus **Prompts locales, IDE real y Líneas de Código (LOC)** directo desde tu máquina:
 
 ```bash
 git clone [https://github.com/AnderssonBeltreMorillo/dev-wrapped.git](https://github.com/AnderssonBeltreMorillo/dev-wrapped.git) ~/.agents/skills/dev-wrapped
 cd ~/.agents/skills/dev-wrapped && npm install
 ```
 
-Luego abre tu agente de código y escribe:
+Abre tu agente de código y escribe:
 > *"Genera mi Dev Wrapped"*
 
 ---
 
-### Opción 3: CLI Universal (VS Code, JetBrains, Neovim, Zed o terminal)
+### 3. CLI Universal *(VS Code, JetBrains, Neovim, Zed o terminal)*
 
 ```bash
 git clone [https://github.com/AnderssonBeltreMorillo/dev-wrapped.git](https://github.com/AnderssonBeltreMorillo/dev-wrapped.git)
@@ -85,21 +105,23 @@ npm install
 npm run wrapped
 ```
 
-Tus 7 tarjetas PNG se guardarán localmente en `./output/` y también se generará `summary.json` (que puedes importar directo en la Web Studio si quieres probar temáticas visualmente).
+Tus 7 tarjetas PNG se guardarán en `./output/` junto a `summary.json`, que también puedes importar directo en la **Web Studio** para ver la presentación animada con tus datos locales completos.
 
 ---
 
-## Arquitectura de Seguridad (Cero Robo de Datos)
+## 🔒 Arquitectura de Seguridad
 
-* **100% Client-Side en Web:** La Web Studio incluye una política estricta `Content-Security-Policy` que bloquea cualquier conexión de red salvo `https://api.github.com`. Tu token vive solo en la memoria de la pestaña y desaparece al cerrarla.
-* **Sanitización en 2 fases (CLI / Skill):** Los scripts locales solo escriben conteos y porcentajes en `summary.json`. Tus prompts completos y código fuente jamás salen de tu disco.
-* **Guardia automática en CI/CD:** Cada Pull Request es auditado por `.github/workflows/security-guard.yml` para bloquear llamadas de red no autorizadas (`fetch`, `http`, `curl`, `wget`, `eval`).
-* **Núcleo protegido (`CODEOWNERS`):** Cualquier cambio en `SKILL.md`, `scripts/` o `.github/` requiere aprobación directa del propietario del repositorio.
+* **100% Client-Side en Web:** Política estricta `Content-Security-Policy` que bloquea cualquier petición de red fuera de `https://api.github.com`. Cero backend, cero analíticas, cero almacenamiento de tokens.
+* **Sanitización en 2 fases (CLI / Skill):** Los scripts locales solo exportan conteos y porcentajes agregados en `summary.json`. Tu código fuente y prompts jamás salen de tu disco.
+* **Guardia automática en CI/CD:** `.github/workflows/security-guard.yml` audita cada Pull Request para rechazar llamadas de red no autorizadas (`fetch`, `http`, `curl`, `wget`, `eval`).
+* **Núcleo protegido:** `CODEOWNERS` exige revisión directa del propietario en `SKILL.md`, `scripts/` y `.github/`.
 
 ---
 
-## Créditos
+<div align="center">
 
-Desarrollado por **[Andersson Beltre](https://github.com/AnderssonBeltreMorillo)** en colaboración con la comunidad **Hard Devs**.
+Creado por **[Andersson Beltre](https://github.com/AnderssonBeltreMorillo)** · Open-Source & 100% Local-First
 
-Si compartes tu Dev Wrapped en X, LinkedIn, Instagram o WhatsApp, deja una ⭐ en este repositorio para que más devs puedan generar el suyo.
+Si compartes tu **dev wrapped**, deja una ⭐ en este repositorio para que más developers puedan generar el suyo.
+
+</div>
