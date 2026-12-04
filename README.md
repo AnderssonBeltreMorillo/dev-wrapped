@@ -5,7 +5,7 @@
 # `</>` dev **wrapped**
 
 ### Tu resumen developer — **100% Local-First**
-*Commits reales (públicos y privados), stack de IA, modo historia animado con música y 7 tarjetas PNG listas para compartir.*
+*Commits reales (públicos y privados), stack de IA, modo historia animado con música y exportación a **7 tarjetas PNG** o **video animado (.mp4 / .webm)**.*
 
 <br />
 
@@ -26,11 +26,12 @@
 
 No es solo una gráfica de GitHub: mide cómo programamos **hoy**, combinando tu código real con tu flujo de IA y respetando al máximo tus repositorios privados.
 
-* **Presentación Animada con Música:** Modo Historia a pantalla completa con transiciones cinéticas, sistema solar en movimiento y sintetizador nativo en el navegador (*Web Audio API*, cero archivos externos).
+* **Modo Historia Animado + Exportación a Video:** Reproducción interactiva a pantalla completa con transiciones cinéticas, sistema solar en movimiento y sintetizador nativo (*Web Audio API*, cero archivos externos). Además, puedes **descargar la animación como video (`.mp4` en Safari / `.webm` en Chrome, Edge y Firefox)** con música incluida.
 * **Repos Privados Justos y Seguros:** Si el 80% de tu trabajo vive en repos privados, cuenta al 100%. Tú eliges con un toque si mostrar el nombre real o enmascararlo como `Proyecto Privado #ID`.
+* **Tu `@usuario` como protagonista:** Diseño limpio que destaca tu perfil en la parte superior de cada tarjeta y mantiene el crédito de desarrollo sutil al pie.
 * **Stack de IA Real:** Incluye tu **LLM #1**, tu **Agente de Código #1**, tu **IDE Principal** y (en modo Skill/CLI) tus **Prompts** y **Líneas de Código limpias (LOC)**.
 * **Cero Ruido:** Calcula rankings sobre **commits reales** e ignora repositorios de puros archivos o imágenes sin código.
-* **Listo para cualquier red:** Exporta las 7 tarjetas juntas en un toque en **`9:16`** (WhatsApp / IG Stories con guía de Zona Segura), **`4:5`** (Carrusel) o **`16:9`** (X / LinkedIn).
+* **Listo para cualquier red:** Exporta las **7 tarjetas PNG juntas** o el **video animado** en **`9:16`** (WhatsApp / IG Stories con guía de Zona Segura), **`4:5`** (Carrusel) o **`16:9`** (X / LinkedIn).
 
 ---
 
@@ -59,7 +60,7 @@ No es solo una gráfica de GitHub: mide cómo programamos **hoy**, combinando tu
 1. Entra a **[anderssonbeltremorillo.github.io/dev-wrapped](https://anderssonbeltremorillo.github.io/dev-wrapped/)**.
 2. Escribe tu usuario de GitHub, elige tu LLM #1, Agente #1 e IDE.
 3. *(Opcional)* Agrega un token temporal para sumar tus **repositorios privados**.
-4. Toca **Generar mi Dev Wrapped**, disfruta el **Modo Historia animado** y guarda tus 7 PNGs.
+4. Toca **Generar mi Dev Wrapped**, disfruta el **Modo Historia animado** y descarga tus **7 PNGs** o tu **Video Animado con música**.
 
 <details>
 <summary><strong>🔒 Guía rápida: Cómo incluir tus repositorios privados (Token temporal de 7 días)</strong></summary>
@@ -74,7 +75,7 @@ No es solo una gráfica de GitHub: mide cómo programamos **hoy**, combinando tu
    * `read:user` *(dentro del bloque `user`, solo lectura de perfil)*.
    * **Importante:** No marques `delete_repo`, `admin:org` ni ningún otro permiso administrativo.
 5. Toca **Generate token**, copia el código (`ghp_...`) y pégalo en el campo de repositorios privados de la Web Studio.
-6. Al terminar de guardar tus tarjetas, vuelve a `github.com/settings/tokens` y pulsa **Delete** para revocarlo.
+6. Al terminar de guardar tus tarjetas o video, vuelve a `github.com/settings/tokens` y pulsa **Delete** para revocarlo.
 
 > Tu token vive **únicamente en la memoria de tu pestaña** y se borra al cerrarla. En el resultado puedes activar o desactivar la casilla **Ocultar nombres de repos privados (`Proyecto Privado #ID`)**.
 
@@ -105,13 +106,13 @@ npm install
 npm run wrapped
 ```
 
-Tus 7 tarjetas PNG se guardarán en `./output/` junto a `summary.json`, que también puedes importar directo en la **Web Studio** para ver la presentación animada con tus datos locales completos.
+Tus 7 tarjetas PNG se guardarán en `./output/` junto a `summary.json`, que también puedes importar directo en la **Web Studio** para ver la presentación animada y exportar tu video con tus datos locales completos.
 
 ---
 
 ## 🔒 Arquitectura de Seguridad
 
-* **100% Client-Side en Web:** Política estricta `Content-Security-Policy` que bloquea cualquier petición de red fuera de `https://api.github.com`. Cero backend, cero analíticas, cero almacenamiento de tokens.
+* **100% Client-Side en Web:** Política estricta `Content-Security-Policy` que bloquea cualquier petición de red fuera de `https://api.github.com`. Tanto el audio sintetizado como la grabación de video (`MediaRecorder`) se procesan localmente en tu navegador. Cero backend, cero analíticas, cero almacenamiento de tokens.
 * **Sanitización en 2 fases (CLI / Skill):** Los scripts locales solo exportan conteos y porcentajes agregados en `summary.json`. Tu código fuente y prompts jamás salen de tu disco.
 * **Guardia automática en CI/CD:** `.github/workflows/security-guard.yml` audita cada Pull Request para rechazar llamadas de red no autorizadas (`fetch`, `http`, `curl`, `wget`, `eval`).
 * **Núcleo protegido:** `CODEOWNERS` exige revisión directa del propietario en `SKILL.md`, `scripts/` y `.github/`.
@@ -120,7 +121,7 @@ Tus 7 tarjetas PNG se guardarán en `./output/` junto a `summary.json`, que tamb
 
 <div align="center">
 
-Creado por **[Andersson Beltre](https://github.com/AnderssonBeltreMorillo)** · Open-Source & 100% Local-First
+Desarrollado por **[Andersson Beltre](https://github.com/AnderssonBeltreMorillo)** · Open-Source & 100% Local-First
 
 Si compartes tu **dev wrapped**, deja una ⭐ en este repositorio para que más developers puedan generar el suyo.
 
