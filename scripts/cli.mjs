@@ -29,7 +29,7 @@ async function main() {
   const rl = createInterface({ input, output });
 
   console.log("\n======================================================");
-  console.log("  DEV WRAPPED 2026 — Andersson Beltre × Hard Devs");
+  console.log("  DEV WRAPPED 2026 — Andersson Beltre");
   console.log("  100% Local-First · Cero Exfiltración de Datos");
   console.log("======================================================\n");
 
