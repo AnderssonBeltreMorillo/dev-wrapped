@@ -318,9 +318,9 @@
       margin-top: 10px;
       position: relative;
       z-index: 5;
+      opacity: 0.48;
     }
     .story-footer strong { color: var(--text); }
-    .story-footer span { color: var(--accent); }
 
     /* Animaciones cinéticas */
     .anim-up { opacity: 0; transform: translateY(24px); animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
@@ -495,7 +495,7 @@
         <div class="brand-mark">&lt;/&gt;</div>
         <div class="brand">
           <h1>dev<span>wrapped</span></h1>
-          <p>Creado por Andersson Beltre</p>
+          <p>Desarrollado por Andersson Beltre</p>
         </div>
       </div>
       <span class="badge">100% Local · Cero Servidores</span>
@@ -588,7 +588,7 @@
       <button id="btnDemo" class="btn btn-ghost">Solo quiero ver un ejemplo demo</button>
     </section>
 
-    <!-- PASO 2: RESULTADO CON MODO HISTORIA + EXPORTADOR PNG -->
+    <!-- PASO 2: RESULTADO CON MODO HISTORIA + EXPORTADOR PNG/VIDEO -->
     <section id="resultView" class="hidden">
       <div class="topbar">
         <div id="resultSummaryBar" class="topbar-info">Listo.</div>
@@ -628,7 +628,7 @@
             </label>
           </div>
 
-          <div class="section-title">Formato de exportación PNG</div>
+          <div class="section-title">Formato de exportación</div>
           <div class="pills" id="formatPills">
             <button class="pill active" data-fmt="9:16">9:16 Stories</button>
             <button class="pill" data-fmt="4:5">4:5 Carrusel</button>
@@ -685,6 +685,7 @@
             <button id="btnDownload" class="btn">Descargar esta PNG</button>
           </div>
           <button id="btnExportAll" class="btn btn-outline">Guardar / Compartir las 7 tarjetas juntas</button>
+          <button id="btnExportVideo" class="btn btn-outline">🎬 Descargar Video Animado (con música)</button>
         </div>
       </div>
     </section>
@@ -714,8 +715,8 @@
       </div>
 
       <div class="story-footer">
-        <strong>Andersson Beltre</strong>
-        <span>AnderssonBeltreMorillo/dev-wrapped</span>
+        <span>Desarrollado por <strong>Andersson Beltre</strong></span>
+        <span>dev-wrapped</span>
       </div>
     </div>
   </div>
@@ -1383,7 +1384,7 @@
 
         const summary = {
           year: 2026,
-          branding: { left: "Andersson Beltre", right: "github.com/AnderssonBeltreMorillo/dev-wrapped" },
+          branding: { left: "Desarrollado por Andersson Beltre", right: "github.com/AnderssonBeltreMorillo/dev-wrapped" },
           developer: dev, devAge: computeArchetype(dev, vol), volume: vol,
           obsession: { project: top1.rawName, rawProject: top1.rawName, maskedProject: top1.maskedName, isPrivate: Boolean(top1.isPrivate), primaryLanguage: top1.primaryLanguage || topLanguages[0]?.name || "Código", commits: top1.commits, prompts: promptsVal !== null ? Math.round((promptsVal * top1.percent) / 100) : null, loc: locVal !== null ? Math.round((locVal * top1.percent) / 100) : null, peakMonth: "2026", sharePercent: top1.percent },
           dreamTeam: [
@@ -1407,7 +1408,7 @@
     function loadDemo() {
       const demo = {
         year: 2026,
-        branding: { left: "Andersson Beltre", right: "github.com/AnderssonBeltreMorillo/dev-wrapped" },
+        branding: { left: "Desarrollado por Andersson Beltre", right: "github.com/AnderssonBeltreMorillo/dev-wrapped" },
         developer: { username: "AnderssonBeltreMorillo", tenureYears: 2, achievements: ["Cuenta desde 2025", "20 repos activos (incl. privados)"], primaryIde: "VS Code", favoriteLlm: "Gemini", primaryCodingAgent: "OpenCode", activeReposCount: 20, privateActiveCount: 12 },
         devAge: { devAge: "35", title: "El Orquestador", tagline: "No picas piedra línea por línea, pero sí que sabes dirigir agentes y llevar proyectos a producción." },
         volume: { commits: 141, prompts: null, loc: null, prs: 14, activeRepos: 20, roast: ROASTS.shakespeare },
@@ -1441,7 +1442,7 @@
         try {
           const data = JSON.parse(reader.result);
           if (!data.developer || !data.volume) throw new Error("Formato inválido");
-          data.branding = { left: "Andersson Beltre", right: "github.com/AnderssonBeltreMorillo/dev-wrapped" };
+          data.branding = { left: "Desarrollado por Andersson Beltre", right: "github.com/AnderssonBeltreMorillo/dev-wrapped" };
           if (Array.isArray(data.techUniverse)) data.techUniverse = data.techUniverse.map(prettifyTech);
           openResultView(data, `Importado <strong>summary.json</strong> de @${data.developer.username}`);
         } catch { setStatus("setupStatus", "Archivo summary.json inválido.", true); }
@@ -1465,7 +1466,6 @@
         this.timer = setInterval(() => {
           if (!this.playing || this.muted || !this.ctx) return;
           const now = this.ctx.currentTime;
-          // Arpegio synth suave
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
           const filt = this.ctx.createBiquadFilter();
@@ -1479,7 +1479,6 @@
           osc.connect(filt); filt.connect(gain); gain.connect(this.ctx.destination);
           osc.start(now); osc.stop(now + 0.26);
 
-          // Bajo cada 4 pasos
           if (this.step % 4 === 0) {
             const bOsc = this.ctx.createOscillator();
             const bGain = this.ctx.createGain();
@@ -1492,7 +1491,6 @@
             bOsc.start(now); bOsc.stop(now + 0.58);
           }
 
-          // Kick suave en tiempos pares
           if (this.step % 4 === 0 || this.step % 8 === 6) {
             const kOsc = this.ctx.createOscillator();
             const kGain = this.ctx.createGain();
@@ -1565,7 +1563,6 @@
       },
       showSlide(n) {
         this.idx = Math.max(0, Math.min(6, n));
-        // Barras superiores
         const barsEl = $("storyBars");
         barsEl.innerHTML = Array.from({ length: 7 }, (_, i) =>
           `<div class="story-bar ${i < this.idx ? "done" : i === this.idx ? "active" : ""}"><div class="story-bar-fill"></div></div>`
@@ -1758,19 +1755,34 @@
       ctx.strokeStyle = pal.grid; ctx.lineWidth = 1;
       for (let x = 0; x < w; x += 48) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
       for (let y = 0; y < h; y += 48) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+
       const topBar = ctx.createLinearGradient(0, 0, w, 0);
       topBar.addColorStop(0, pal.accent); topBar.addColorStop(1, pal.accent2 || pal.accent);
       ctx.fillStyle = topBar; ctx.fillRect(0, 0, w, 10);
+
       const halo = ctx.createRadialGradient(w * 0.86, h * 0.08, 10, w * 0.86, h * 0.08, w * 0.55);
       halo.addColorStop(0, pal.accentSoft); halo.addColorStop(1, "rgba(0,0,0,0)");
       ctx.fillStyle = halo; ctx.fillRect(0, 0, w, h);
 
+      // Logo dev wrapped (izquierda)
       const logoW = drawDevWrappedLogo(padX, padTop, pal, isWide);
-      const handleTxt = state.edition ? `@${state.summary.developer.username} · ${state.edition}` : `@${state.summary.developer.username}`;
-      ctx.font = `600 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.fillStyle = pal.muted; ctx.textAlign = "right"; ctx.textBaseline = "middle";
-      ctx.fillText(fitText(handleTxt, Math.max(160, w - padX * 2 - logoW - 14)), w - padX, padTop + (isWide ? 18 : 22));
 
+      // @usuario PROTAGONISTA (derecha, en pill destacada con alto contraste)
+      const handleTxt = `@${state.summary.developer.username}`;
+      const edTxt = state.edition ? ` · ${state.edition}` : "";
+      const fullHandle = handleTxt + edTxt;
+      ctx.font = `800 ${isWide ? 18 : 24}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      const maxHandleW = Math.max(200, w - padX * 2 - logoW - 20);
+      const shownHandle = fitText(fullHandle, maxHandleW - 28);
+      const pillW = ctx.measureText(shownHandle).width + 28;
+      const pillH = isWide ? 34 : 44;
+      fillStrokeBox(w - padX - pillW, padTop, pillW, pillH, pillH / 2, pal.surfaceAlt, pal.border, 1.5);
+      ctx.fillStyle = pal.text;
+      ctx.textAlign = "right";
+      ctx.textBaseline = "middle";
+      ctx.fillText(shownHandle, w - padX - 14, padTop + pillH / 2 + 1);
+
+      // Etiqueta de tarjeta
       const tagY = padTop + (isWide ? 46 : 62), tagH = isWide ? 32 : 40;
       ctx.font = `700 ${isWide ? 14 : 18}px ui-monospace, SFMono-Regular, Menlo, monospace`;
       const tagW = Math.min(ctx.measureText(cardTag).width + 30, w - padX * 2);
@@ -1778,13 +1790,18 @@
       ctx.fillStyle = pal.accent; ctx.textAlign = "left"; ctx.textBaseline = "middle";
       ctx.fillText(cardTag, padX + 15, tagY + tagH / 2);
 
+      // Pie de página SUTIL (opacidad reducida al 45%)
       const footerY = h - safeBottom;
+      ctx.save();
+      ctx.globalAlpha = 0.45;
       ctx.strokeStyle = pal.borderSoft; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(padX, footerY - (isWide ? 24 : 36)); ctx.lineTo(w - padX, footerY - (isWide ? 24 : 36)); ctx.stroke();
-      ctx.font = `700 ${isWide ? 16 : 20}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.fillStyle = pal.text; ctx.textAlign = "left"; ctx.fillText(state.summary.branding.left, padX, footerY);
-      ctx.font = `600 ${isWide ? 15 : 18}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-      ctx.fillStyle = pal.accent; ctx.textAlign = "right"; ctx.fillText(state.summary.branding.right, w - padX, footerY);
+      ctx.beginPath(); ctx.moveTo(padX, footerY - (isWide ? 22 : 34)); ctx.lineTo(w - padX, footerY - (isWide ? 22 : 34)); ctx.stroke();
+      ctx.font = `600 ${isWide ? 13 : 16}px ui-monospace, SFMono-Regular, Menlo, monospace`;
+      ctx.fillStyle = pal.muted; ctx.textAlign = "left";
+      ctx.fillText(state.summary.branding.left, padX, footerY);
+      ctx.textAlign = "right";
+      ctx.fillText(state.summary.branding.right, w - padX, footerY);
+      ctx.restore();
 
       if (state.showSafe && state.format === "9:16") {
         ctx.fillStyle = "rgba(251, 113, 133, 0.18)"; ctx.fillRect(0, h - 140, w, 140);
@@ -2087,6 +2104,137 @@
       setStatus("exportStatus", "[OK] Las 7 tarjetas PNG fueron descargadas.");
     }
 
+    async function exportVideo() {
+      if (!state.summary) return;
+      if (typeof MediaRecorder === "undefined" || !canvas.captureStream) {
+        return setStatus("exportStatus", "Tu navegador no soporta grabación de video local.", true);
+      }
+
+      const prevIdx = state.cardIndex;
+      const prevSafe = state.showSafe;
+      state.showSafe = false;
+      $("btnExportVideo").disabled = true;
+      $("btnExportAll").disabled = true;
+
+      const mimeCandidates = [
+        "video/mp4;codecs=avc1.42E01E,mp4a.40.2",
+        "video/mp4",
+        "video/webm;codecs=vp9,opus",
+        "video/webm;codecs=vp8,opus",
+        "video/webm"
+      ];
+      const mimeType = mimeCandidates.find((m) => MediaRecorder.isTypeSupported(m)) || "";
+      const ext = mimeType.includes("mp4") ? "mp4" : "webm";
+
+      const AC = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = AC ? new AC() : null;
+      const dest = audioCtx ? audioCtx.createMediaStreamDestination() : null;
+      let audioTimer = null;
+
+      if (audioCtx && dest) {
+        if (audioCtx.state === "suspended") await audioCtx.resume();
+        const notes = [261.63, 329.63, 392.0, 493.88, 523.25, 493.88, 392.0, 329.63, 220.0, 261.63, 329.63, 392.0];
+        const bass = [65.41, 65.41, 55.0, 55.0, 87.31, 87.31, 98.0, 98.0];
+        let step = 0;
+        audioTimer = setInterval(() => {
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.linearRampToValueAtTime(0.06, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+          osc.connect(gain); gain.connect(dest);
+          osc.start(now); osc.stop(now + 0.26);
+
+          if (step % 4 === 0) {
+            const b = audioCtx.createOscillator(), bg = audioCtx.createGain();
+            b.type = "sine";
+            b.frequency.setValueAtTime(bass[Math.floor(step / 4) % bass.length], now);
+            bg.gain.setValueAtTime(0.001, now);
+            bg.gain.linearRampToValueAtTime(0.1, now + 0.03);
+            bg.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
+            b.connect(bg); bg.connect(dest);
+            b.start(now); b.stop(now + 0.58);
+          }
+          step++;
+        }, 235);
+      }
+
+      const videoStream = canvas.captureStream(30);
+      const tracks = [...videoStream.getVideoTracks()];
+      if (dest) tracks.push(...dest.stream.getAudioTracks());
+      const combinedStream = new MediaStream(tracks);
+
+      const chunks = [];
+      const recorder = new MediaRecorder(combinedStream, mimeType ? { mimeType, videoBitsPerSecond: 4500000 } : undefined);
+      recorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) chunks.push(e.data); };
+
+      const stopped = new Promise((resolve) => { recorder.onstop = resolve; });
+      recorder.start(200);
+
+      const slideMs = 3000;
+      const fadeMs = 350;
+
+      try {
+        for (let i = 0; i < 7; i++) {
+          setStatus("exportStatus", `🎬 Grabando video... tarjeta ${i + 1}/7`);
+          state.cardIndex = i;
+          const start = performance.now();
+          while (performance.now() - start < slideMs) {
+            const elapsed = performance.now() - start;
+            render();
+
+            const pal = getPal();
+            if (elapsed < fadeMs) {
+              ctx.fillStyle = pal.bg;
+              ctx.globalAlpha = 1 - elapsed / fadeMs;
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.globalAlpha = 1;
+            }
+            const totalProgress = (i + elapsed / slideMs) / 7;
+            ctx.fillStyle = pal.accent;
+            ctx.fillRect(0, 0, canvas.width * totalProgress, 10);
+
+            await new Promise((r) => requestAnimationFrame(r));
+          }
+        }
+      } finally {
+        recorder.stop();
+        await stopped;
+        if (audioTimer) clearInterval(audioTimer);
+        if (audioCtx) audioCtx.close().catch(() => {});
+        state.cardIndex = prevIdx;
+        state.showSafe = prevSafe;
+        render();
+        $("btnExportVideo").disabled = false;
+        $("btnExportAll").disabled = false;
+      }
+
+      const blob = new Blob(chunks, { type: mimeType || `video/${ext}` });
+      const filename = `dev-wrapped-${state.summary.developer.username}.${ext}`;
+
+      if (navigator.canShare) {
+        const file = new File([blob], filename, { type: blob.type });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            setStatus("exportStatus", `¡Video .${ext} listo! Compártelo o guárdalo.`);
+            await navigator.share({ files: [file], title: "Mi Dev Wrapped" });
+            return;
+          } catch {}
+        }
+      }
+
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      setStatus("exportStatus", `[OK] Video descargado (${filename}).`);
+    }
+
     // Listeners principales
     $("btnGenerate").addEventListener("click", generateFromGitHub);
     $("btnDemo").addEventListener("click", loadDemo);
@@ -2103,6 +2251,7 @@
     $("btnShare").addEventListener("click", () => exportPng(true));
     $("btnDownload").addEventListener("click", () => exportPng(false));
     $("btnExportAll").addEventListener("click", exportAllCards);
+    $("btnExportVideo").addEventListener("click", exportVideo);
 
     $("inTheme").addEventListener("change", (e) => { state.theme = e.target.value; applyThemeCss(); render(); });
     $("inEdition").addEventListener("change", (e) => { state.edition = e.target.value; render(); });
